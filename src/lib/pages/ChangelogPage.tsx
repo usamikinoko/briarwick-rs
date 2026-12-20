@@ -11,7 +11,7 @@ export default function ChangelogPage() {
 
   return (
     <section class="relative flex min-h-0 flex-1 flex-col bg-surface" aria-label="开发日志">
-      <header class="absolute inset-x-0 top-0 z-10 flex h-11 items-center gap-3 border-b border-line bg-surface px-4">
+      <header class="absolute inset-x-0 top-0 z-10 flex h-10 items-center gap-3 border-b border-line bg-surface px-4">
         <h1 class="text-sm font-semibold leading-5 text-foreground">开发日志</h1>
         <Show when={changelog.status === 'ready'}>
           <Tooltip label="读取自根目录 update.yaml">
@@ -20,7 +20,7 @@ export default function ChangelogPage() {
         </Show>
       </header>
 
-      <div class="min-h-0 flex-1 overflow-y-auto pt-11">
+      <div class="min-h-0 flex-1 overflow-y-auto pt-10">
         <div class="mx-auto w-full max-w-[980px] px-6 py-8">
           <Show
             when={changelog.status === 'loading' && changelog.days.length === 0}

@@ -9,16 +9,18 @@ export function Switch(props: { checked: boolean; label: string; onchange: (next
       aria-label={props.label}
       disabled={props.disabled}
       class={cn(
-        'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border outline-none transition-colors',
+        'relative inline-flex h-5 w-8 shrink-0 items-center rounded-[3px] outline-none ring-1 ring-inset transition-colors',
         'focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50',
-        props.checked ? 'border-primary bg-primary' : 'border-line bg-muted'
+        props.checked ? 'bg-primary ring-primary' : 'bg-muted ring-line'
       )}
       onClick={() => props.onchange(!props.checked)}
     >
       <span
         class={cn(
-          'inline-block size-3.5 rounded-full bg-surface shadow-sm transition-transform',
-          props.checked ? 'translate-x-[18px]' : 'translate-x-[2px]'
+          'absolute left-1 top-1/2 size-3 -translate-y-1/2 rounded-[2px] shadow-sm transition-transform',
+          props.checked
+            ? 'translate-x-3 bg-primary-foreground'
+            : 'translate-x-0 bg-foreground/50'
         )}
       />
     </button>

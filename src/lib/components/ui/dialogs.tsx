@@ -69,7 +69,7 @@ export function NameDialog() {
               ref={input}
               value={value()}
               onInput={(event) => setValue(event.currentTarget.value)}
-              class="h-9 w-full rounded-[4px] border border-line bg-surface px-3 text-[13px] leading-5 text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/15"
+              class="h-7 w-full rounded-[4px] border border-line bg-surface px-2 text-[13px] leading-4 text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/15"
               placeholder={current().placeholder ?? '名称'}
               spellcheck={false}
               autocomplete="off"

@@ -10,7 +10,7 @@ use crate::util::natural_cmp;
 
 pub const IMAGE_EXTENSIONS: [&str; 7] = ["jpg", "jpeg", "png", "webp", "gif", "bmp", "avif"];
 const SKIP_DIRECTORIES: [&str; 3] = ["$recycle.bin", "system volume information", "node_modules"];
-const COUNT_TTL: Duration = Duration::from_secs(5);
+const COUNT_TTL: Duration = Duration::from_secs(30);
 const COUNT_CACHE_LIMIT: usize = 2000;
 const SIZE_CACHE_LIMIT: usize = 4000;
 

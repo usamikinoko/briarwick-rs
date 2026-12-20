@@ -28,7 +28,7 @@ export default function GeneralSection() {
         <Button
           variant="outline"
           size="icon"
-          class="size-8 shrink-0"
+          class="shrink-0"
           tooltip="打开数据目录"
           aria-label="打开数据目录"
           onClick={() => void bridge.system.openDataDir()}

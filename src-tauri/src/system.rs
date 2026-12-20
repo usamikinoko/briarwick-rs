@@ -1,7 +1,5 @@
 use serde::Serialize;
-use tauri::{AppHandle, Manager, State};
-
-use crate::app_state::AppState;
+use tauri::{AppHandle, Manager};
 
 #[derive(Debug, Clone, Serialize)]
 pub struct MemorySnapshot {
@@ -60,10 +58,7 @@ pub async fn system_open_data_dir(app: AppHandle) {
 }
 
 #[tauri::command]
-pub async fn imaging_copy(state: State<'_, AppState>, data: String) -> Result<bool, String> {
-    if !crate::modules::is_running(&state, "imaging") {
-        return Ok(false);
-    }
+pub async fn imaging_copy(data: String) -> Result<bool, String> {
     let result = (|| -> Result<(), String> {
         use base64::Engine;
         let bytes = base64::engine::general_purpose::STANDARD.decode(data.as_bytes()).map_err(|e| e.to_string())?;
@@ -89,10 +84,7 @@ pub fn copy_bytes_to_clipboard(bytes: &[u8]) -> Result<(), String> {
 }
 
 #[tauri::command]
-pub async fn imaging_paste(state: State<'_, AppState>) -> Result<Option<String>, String> {
-    if !crate::modules::is_running(&state, "imaging") {
-        return Ok(None);
-    }
+pub async fn imaging_paste() -> Result<Option<String>, String> {
     use base64::Engine;
     let mut clipboard = arboard::Clipboard::new().map_err(|e| e.to_string())?;
     let image = clipboard.get_image().map_err(|e| e.to_string())?;
@@ -110,10 +102,7 @@ pub struct ImageSource {
 }
 
 #[tauri::command]
-pub async fn imaging_copy_source(state: State<'_, AppState>, input: ImageSource) -> Result<bool, String> {
-    if !crate::modules::is_running(&state, "imaging") {
-        return Ok(false);
-    }
+pub async fn imaging_copy_source(input: ImageSource) -> Result<bool, String> {
     let src = input.src.trim().to_string();
     if src.is_empty() {
         return Ok(false);

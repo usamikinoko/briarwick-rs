@@ -16,8 +16,6 @@ import type {
   LogReport,
   MemorySnapshot,
   ModelSource,
-  ModulePowerEvent,
-  ModulePowerState,
   NoteImageResult,
   NotePruneResult,
   NoteReadResult,
@@ -194,9 +192,4 @@ export const bridge: BriarwickBridge = {
     summary: () => invoke<DashboardSummary>('dashboard_summary'),
     collect: () => invoke<DashboardSummary>('dashboard_collect')
   },
-  modules: {
-    status: (id) => invoke<ModulePowerState>('modules_status', { id }),
-    setPower: (id, enabled) => invoke<ModulePowerState>('modules_set_power', { id, enabled }),
-    onPowerChange: (listener) => listenEvent<ModulePowerEvent>('module-power-changed', listener)
-  }
 }

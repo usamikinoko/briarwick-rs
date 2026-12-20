@@ -85,7 +85,7 @@ export default function DashboardPage() {
 
   return (
     <section class="flex min-h-0 flex-1 flex-col bg-surface" aria-label="全量看板">
-      <header class="flex h-11 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
+      <header class="flex h-10 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
         <div class="flex min-w-0 items-center gap-2">
           <LayoutDashboard class="size-4 shrink-0 text-muted-foreground" strokeWidth={1.9} />
           <h1 class="shrink-0 text-sm font-semibold leading-5 text-foreground">全量看板</h1>
@@ -100,7 +100,7 @@ export default function DashboardPage() {
           <Button
             variant="outline"
             size="icon"
-            class="size-8 shrink-0"
+            class="shrink-0"
             tooltip={dashboard.collecting ? '正在统计…' : '立即统计'}
             aria-label={dashboard.collecting ? '正在统计' : '立即统计'}
             disabled={dashboard.collecting}
@@ -117,7 +117,7 @@ export default function DashboardPage() {
               <DropdownMenu.Trigger
                 as="button"
                 type="button"
-                class={cn(buttonVariants({ variant: 'outline', size: 'icon' }), 'size-8 shrink-0')}
+                class={cn(buttonVariants({ variant: 'outline', size: 'icon' }), 'shrink-0')}
                 aria-label="选择展示内容"
               >
                 <Ellipsis class="size-4" strokeWidth={1.9} />

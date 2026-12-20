@@ -78,10 +78,7 @@ export const IPC = {
   logStream: 'briarwick:log:stream',
   logPrune: 'briarwick:log:prune',
   dashboardSummary: 'briarwick:dashboard:summary',
-  dashboardCollect: 'briarwick:dashboard:collect',
-  moduleStatus: 'briarwick:module:status',
-  moduleSetPower: 'briarwick:module:set-power',
-  modulePowerChanged: 'briarwick:module:power-changed'
+  dashboardCollect: 'briarwick:dashboard:collect'
 } as const
 
 /** 窗口的可观测状态，也是渲染层需要回显的内容。 */
@@ -228,6 +225,8 @@ export interface UsageState {
   readonly primaryColor: string
   /** markdown 配色主题，取值是 styles/markdown 下的目录名。 */
   readonly markdownTheme: string
+  readonly notesFontSize: number
+  readonly journalFontSize: number
   /** 知识仓库：悬浮目录是否展开。 */
   readonly outline: boolean
   /** 知识仓库：是否显示行号。 */
@@ -363,6 +362,8 @@ export interface DashboardSummary {
 
 /** 正文列宽的可调区间：下限是原来的 720，上限再宽一行字就难以回视。 */
 export const EDITOR_WIDTH = { min: 720, max: 880, step: 20 } as const
+
+export const EDITOR_FONT = { min: 12, max: 24, step: 1, default: 14 } as const
 
 /** 正文里图像的显示高度上限：竖图不至于把一屏撑成一张，宽图仍按行宽铺满。 */
 export const IMAGE_HEIGHT = { min: 120, max: 640, step: 20 } as const
@@ -692,31 +693,6 @@ export interface NotesBridge {
   pruneAttachments(dryRun: boolean): Promise<NotePruneResult>
 }
 
-/** 可按需启停的模块：各自的通道与常驻资源只在开启期间存在。 */
-export const POWER_MODULE_IDS = ['imaging', 'models'] as const
-export type PowerModuleId = (typeof POWER_MODULE_IDS)[number]
-
-/** 模块开关状态：未启动时不注册模块通道，界面只看这一项。 */
-export interface ModulePowerState {
-  readonly running: boolean
-  /** 启动时刻（毫秒）；未启动为 0。 */
-  readonly since: number
-}
-
-/** 开关变化广播：一次只变一个模块。 */
-export interface ModulePowerEvent {
-  readonly id: PowerModuleId
-  readonly state: ModulePowerState
-}
-
-export interface ModulesBridge {
-  /** 读模块开关状态；模块没启动时也能调，它跑在常驻通道上。 */
-  status(id: PowerModuleId): Promise<ModulePowerState>
-  /** 开或关模块；关闭会先让模块内的任务收尾并释放资源。 */
-  setPower(id: PowerModuleId, enabled: boolean): Promise<ModulePowerState>
-  onPowerChange(listener: (event: ModulePowerEvent) => void): () => void
-}
-
 /**
  * 要把哪一张图复制进剪贴板。
  *
@@ -906,5 +882,4 @@ export interface BriarwickBridge {
     /** 立刻统计一次并回传结果，用于设置页与看板页的刷新。 */
     collect(): Promise<DashboardSummary>
   }
-  readonly modules: ModulesBridge
 }

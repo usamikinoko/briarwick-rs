@@ -14,7 +14,7 @@ export function OptionButton(props: {
     <button
       type="button"
       class={cn(
-        'flex h-8 min-w-0 flex-1 items-center justify-center gap-2 rounded-[4px] border px-3 text-[13px] font-medium outline-none transition-colors',
+        'flex h-6 min-w-0 flex-1 items-center justify-center gap-1 rounded-[4px] border px-2 text-[12px] leading-4 font-medium outline-none transition-colors',
         'focus-visible:ring-2 focus-visible:ring-ring/30',
         props.active
           ? 'border-ring bg-accent text-foreground'

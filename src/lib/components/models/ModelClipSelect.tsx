@@ -13,7 +13,7 @@ export default function ModelClipSelect(props: {
       <Tooltip label={`选择动画（共 ${props.clips.length} 段）`}>
         <DropdownMenu.Trigger
           type="button"
-          class="flex h-8 w-32 shrink-0 items-center justify-between gap-2 rounded-[4px] border border-line bg-surface pl-3 pr-2 text-[13px] leading-5 text-foreground outline-none transition-colors hover:border-input focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15 data-[expanded]:border-ring data-[expanded]:ring-2 data-[expanded]:ring-ring/15"
+          class="flex h-7 w-28 shrink-0 items-center justify-between gap-2 rounded-[4px] border border-line bg-surface px-2 text-[12px] leading-4 text-foreground outline-none transition-colors hover:border-input focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15 data-[expanded]:border-ring data-[expanded]:ring-2 data-[expanded]:ring-ring/15"
           aria-label="选择动画"
         >
           <span class="truncate">{props.clips[props.index] ?? ''}</span>

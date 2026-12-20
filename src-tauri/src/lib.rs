@@ -6,7 +6,6 @@ mod dashboard;
 mod library;
 mod logging;
 mod models;
-mod modules;
 mod notes;
 mod pastebin;
 mod paths;
@@ -34,8 +33,8 @@ pub fn run() {
                 let _ = window.set_focus();
             }
         }))
-        .register_uri_scheme_protocol("briar", protocol::handle_media)
-        .register_uri_scheme_protocol("briar-model", protocol::handle_model)
+        .register_asynchronous_uri_scheme_protocol("briar", protocol::handle_media)
+        .register_asynchronous_uri_scheme_protocol("briar-model", protocol::handle_model)
         .invoke_handler(tauri::generate_handler![
             commands::app_config_get,
             commands::app_config_update,
@@ -65,8 +64,6 @@ pub fn run() {
             system::imaging_copy_source,
             system::imaging_save,
             models::models_pick,
-            modules::modules_status,
-            modules::modules_set_power,
             library::library_listing,
             library::library_create_folder,
             library::library_rename_folder,

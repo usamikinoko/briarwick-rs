@@ -37,7 +37,6 @@ export default function LogPruneButton() {
     <Button
       variant="ghost"
       size="icon"
-      class="size-8"
       tooltip={busy() ? '正在清理…' : `清理 ${LOG_KEEP_DAYS} 天前的日志`}
       disabled={busy()}
       onClick={() => void prune()}

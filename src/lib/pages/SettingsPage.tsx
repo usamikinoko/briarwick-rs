@@ -29,7 +29,7 @@ export default function SettingsPage() {
 
   return (
     <section class="flex min-h-0 flex-1 flex-col bg-surface" aria-label="设置">
-      <header class="flex h-11 shrink-0 items-center border-b border-line px-4">
+      <header class="flex h-10 shrink-0 items-center border-b border-line px-4">
         <h1 class="text-sm font-semibold leading-5 text-foreground">设置</h1>
       </header>
 
@@ -66,7 +66,7 @@ export default function SettingsPage() {
       </div>
 
       <Show when={editable()}>
-        <footer class="flex h-14 shrink-0 items-center justify-between gap-4 border-t border-line px-4">
+        <footer class="flex h-10 shrink-0 items-center justify-between gap-4 border-t border-line px-4">
           <p
             class={cn(
               'text-[13px] leading-5',
@@ -83,7 +83,7 @@ export default function SettingsPage() {
             <Button
               variant="outline"
               size="sm"
-              class="min-w-16 px-4"
+              class="min-w-16"
               disabled={!dirty()}
               onClick={cancelDraft}
             >
@@ -92,7 +92,7 @@ export default function SettingsPage() {
             <Button
               variant="solid"
               size="sm"
-              class="min-w-16 px-4"
+              class="min-w-16"
               disabled={!dirty() || saveState() === 'saving'}
               onClick={() => void commitDraft()}
             >

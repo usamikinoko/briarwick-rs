@@ -30,6 +30,8 @@ pub struct UsageState {
     pub theme: String,
     pub primary_color: String,
     pub markdown_theme: String,
+    pub notes_font_size: i64,
+    pub journal_font_size: i64,
     pub outline: bool,
     pub line_numbers: bool,
     pub blank_line_height: bool,
@@ -65,6 +67,8 @@ impl Default for UsageState {
             theme: "light".into(),
             primary_color: DEFAULT_PRIMARY_COLOR.into(),
             markdown_theme: "default".into(),
+            notes_font_size: 14,
+            journal_font_size: 14,
             outline: true,
             line_numbers: true,
             blank_line_height: false,
@@ -197,6 +201,13 @@ fn markdown_theme_of(value: Option<&Value>) -> String {
     }
 }
 
+fn clamp_value(value: Option<&Value>, fallback: i64, min: i64, max: i64) -> i64 {
+    match number_of(value) {
+        Some(parsed) if parsed.is_finite() => (parsed.round() as i64).clamp(min, max),
+        _ => fallback,
+    }
+}
+
 fn clamp_step(value: Option<&Value>, fallback: i64, min: i64, max: i64, step: i64) -> i64 {
     match number_of(value) {
         Some(parsed) if parsed.is_finite() => {
@@ -281,6 +292,8 @@ fn normalize(raw: &Value) -> UsageState {
         theme: theme_of(get("theme")),
         primary_color: primary_color_of(get("primaryColor")),
         markdown_theme: markdown_theme_of(get("markdownTheme")),
+        notes_font_size: clamp_value(get("notesFontSize"), 14, 12, 24),
+        journal_font_size: clamp_value(get("journalFontSize"), 14, 12, 24),
         outline: bool_of(get("outline"), defaults.outline),
         line_numbers: bool_of(get("lineNumbers"), defaults.line_numbers),
         blank_line_height: bool_of(get("blankLineHeight"), defaults.blank_line_height),

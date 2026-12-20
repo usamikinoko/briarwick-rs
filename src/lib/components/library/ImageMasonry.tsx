@@ -7,8 +7,6 @@ import ImageCard from './ImageCard'
 export default function ImageMasonry(props: {
   images: readonly LibraryImage[]
   columns: number
-  revealed: boolean
-  delayOf: (path: string) => number
   onMenu: (event: MouseEvent, image: LibraryImage) => void
   onOpen: (image: LibraryImage) => void
 }) {
@@ -54,8 +52,6 @@ export default function ImageMasonry(props: {
                 <ImageCard
                   masonry
                   image={image}
-                  revealed={props.revealed}
-                  delay={props.delayOf(image.path)}
                   onMenu={(event) => props.onMenu(event, image)}
                   onOpen={props.onOpen}
                 />

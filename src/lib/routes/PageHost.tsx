@@ -2,7 +2,6 @@ import { createResource, Show, type Component } from 'solid-js'
 import { Dynamic } from 'solid-js/web'
 import { LoaderCircle } from 'lucide-solid'
 import type { PageId } from '$lib/routes/nav'
-import { isPowerModule, moduleRunning } from '$lib/stores/modules.svelte'
 import { route } from '$lib/stores/route.svelte'
 
 const loaders: Record<PageId, () => Promise<{ default: Component }>> = {
@@ -43,13 +42,12 @@ const WARM_PAGES: readonly PageId[] = ['workspace', 'notes', 'images']
 
 export function prefetchPage(id: PageId): void {
   if (HEAVY_PAGES.has(id)) return
-  if (isPowerModule(id) && !moduleRunning(id)) return
   void loadPage(id)
 }
 
 export function prefetchPages(current: PageId): void {
   const idle = window.requestIdleCallback ?? ((callback: () => void) => window.setTimeout(callback, 600))
-  const queue = WARM_PAGES.filter((id) => id !== current && (!isPowerModule(id) || moduleRunning(id)))
+  const queue = WARM_PAGES.filter((id) => id !== current)
   const next = (): void => {
     const id = queue.shift()
     if (!id) return

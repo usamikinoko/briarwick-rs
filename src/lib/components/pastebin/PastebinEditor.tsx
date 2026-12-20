@@ -93,7 +93,7 @@ export default function PastebinEditor(props: {
       <div class="flex min-h-0 min-w-0 flex-1 flex-col">
         <div class="flex shrink-0 items-center gap-2 px-4 py-2">
           <input
-            class="h-8 min-w-0 flex-1 border-0 bg-transparent p-0 text-[14px] font-semibold text-foreground outline-none placeholder:font-normal placeholder:text-muted-foreground/60"
+            class="h-7 min-w-0 flex-1 border-0 bg-transparent p-0 text-[14px] font-semibold text-foreground outline-none placeholder:font-normal placeholder:text-muted-foreground/60"
             placeholder="标题（留空则取正文首行）"
             value={title()}
             onInput={(event) => setTitle(event.currentTarget.value)}
@@ -151,7 +151,7 @@ export default function PastebinEditor(props: {
                 <button
                   type="button"
                   class={cn(
-                    'rounded-[4px] px-2 py-1 text-[11px] leading-none transition-colors',
+                    'flex h-6 items-center rounded-[4px] px-2 text-[11px] leading-none transition-colors',
                     kind() === value
                       ? 'bg-surface text-foreground shadow-sm'
                       : 'text-muted-foreground hover:text-foreground'
@@ -187,7 +187,7 @@ export default function PastebinEditor(props: {
           aria-label="贴文内容"
         ></textarea>
 
-        <div class="flex h-9 shrink-0 items-center justify-between gap-3 border-t border-line px-4">
+        <div class="flex h-10 shrink-0 items-center justify-between gap-3 border-t border-line px-4">
           <p class="truncate text-[11px] text-muted-foreground">
             {content().length} 字
             {props.entry
@@ -200,7 +200,7 @@ export default function PastebinEditor(props: {
             <Button
               variant={dirty() ? 'solid' : 'outline'}
               size="sm"
-              class="h-8 min-w-16 px-3"
+              class="min-w-16 px-2"
               disabled={!canSave()}
               onClick={() => void saveNow(false)}
             >

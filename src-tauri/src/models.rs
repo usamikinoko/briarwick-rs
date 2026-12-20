@@ -4,9 +4,7 @@ use std::sync::Mutex;
 
 use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 use serde::Serialize;
-use tauri::State;
 
-use crate::app_state::AppState;
 use crate::paths::path_is_inside;
 
 const REGISTRY_LIMIT: usize = 8;
@@ -20,12 +18,6 @@ pub struct ModelSource {
 }
 
 static ROOTS: Mutex<Option<Vec<(String, String)>>> = Mutex::new(None);
-
-pub fn clear_model_roots() {
-    if let Ok(mut guard) = ROOTS.lock() {
-        *guard = Some(Vec::new());
-    }
-}
 
 pub fn register_model_root(dir: &str) -> String {
     let token = uuid::Uuid::new_v4().simple().to_string()[..12].to_string();
@@ -59,26 +51,22 @@ pub fn locate_model(token: &str, requested: &str) -> Option<PathBuf> {
 }
 
 #[tauri::command]
-pub async fn models_pick(state: State<'_, AppState>) -> Result<Option<ModelSource>, String> {
-    if !crate::modules::is_running(&state, "models") {
-        return Ok(None);
-    }
-    let Some(path) = rfd::FileDialog::new()
+pub async fn models_pick() -> Option<ModelSource> {
+    let path = rfd::FileDialog::new()
         .set_title("选择 glTF 模型")
         .add_filter("glTF 模型", &["gltf", "glb"])
-        .pick_file() else { return Ok(None) };
+        .pick_file()?;
     let extension = path.extension().map(|ext| ext.to_string_lossy().to_lowercase()).unwrap_or_default();
     if extension != "gltf" && extension != "glb" {
         crate::logging::log_warn("models", &format!("不支持的文件类型：{}", path.display()));
-        return Ok(None);
+        return None;
     }
-    let Ok(meta) = fs::metadata(&path) else { return Ok(None) };
+    let meta = fs::metadata(&path).ok()?;
     if !meta.is_file() {
-        return Ok(None);
+        return None;
     }
     let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-    let Some(parent) = path.parent() else { return Ok(None) };
-    let parent = parent.to_string_lossy().to_string();
+    let parent = path.parent()?.to_string_lossy().to_string();
     let token = register_model_root(&parent);
     let encoded = utf8_percent_encode(&name, NON_ALPHANUMERIC).to_string();
     let base = if cfg!(target_os = "windows") {
@@ -86,10 +74,10 @@ pub async fn models_pick(state: State<'_, AppState>) -> Result<Option<ModelSourc
     } else {
         "briar-model://localhost"
     };
-    Ok(Some(ModelSource {
+    Some(ModelSource {
         path: path.to_string_lossy().to_string(),
         name,
         size: meta.len(),
         url: format!("{base}/{token}/{encoded}"),
-    }))
+    })
 }

@@ -1,5 +1,4 @@
 import { createSignal } from 'solid-js'
-import { setModuleCleanup } from '$lib/stores/modules.svelte'
 import { convertSession } from './convert-session.svelte'
 import { cropSession } from './crop-session.svelte'
 import { historyStore } from './history-store.svelte'
@@ -18,7 +17,7 @@ export const imagingView = {
   }
 }
 
-function disposeImaging(): void {
+export function disposeImaging(): void {
   cropSession.clear()
   cropSession.busy = false
   stitchSession.clear()
@@ -32,5 +31,3 @@ function disposeImaging(): void {
   historyStore.reset()
   imagingView.tool = 'crop'
 }
-
-setModuleCleanup('imaging', disposeImaging)

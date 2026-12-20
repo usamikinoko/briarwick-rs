@@ -35,7 +35,7 @@ export interface NavItem {
 export const NAV_ITEMS: readonly NavItem[] = [
   { id: 'dashboard', label: '全局总览', icon: LayoutDashboard },
   { id: 'notes', label: '知识仓库', icon: BookOpen },
-  { id: 'journal', label: '日记本', icon: Feather },
+  { id: 'journal', label: '流年碎记', icon: Feather },
   { id: 'images', label: '图库管理', icon: Image },
   { id: 'imaging', label: '图像编辑', icon: WandSparkles },
   { id: 'models', label: '模型展示', icon: Box },

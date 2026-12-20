@@ -16,7 +16,7 @@ export default function PrimaryColorSelect(props: {
     <div class="flex shrink-0 items-center gap-2">
       <DropdownMenu.Root>
         <DropdownMenu.Trigger
-          class="flex h-9 w-32 shrink-0 items-center justify-between gap-2 rounded-[4px] border border-line bg-surface pl-3 pr-2 text-[13px] leading-5 text-foreground outline-none transition-colors hover:border-line-strong focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15 data-[expanded]:border-ring data-[expanded]:ring-2 data-[expanded]:ring-ring/15"
+          class="flex h-7 w-28 shrink-0 items-center justify-between gap-2 rounded-[4px] border border-line bg-surface px-2 text-[12px] leading-4 text-foreground outline-none transition-colors hover:border-line-strong focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15 data-[expanded]:border-ring data-[expanded]:ring-2 data-[expanded]:ring-ring/15"
           aria-label="主题色"
         >
           <span class="flex min-w-0 items-center gap-2">
@@ -53,11 +53,11 @@ export default function PrimaryColorSelect(props: {
       <Tooltip label="自定义颜色" class="shrink-0">
         <button
           type="button"
-          class="grid size-9 shrink-0 place-items-center rounded-[4px] border border-line bg-surface text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15"
+          class="grid size-7 shrink-0 place-items-center rounded-[4px] border border-line bg-surface text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15"
           aria-label="自定义颜色"
           onClick={props.oncustom}
         >
-          <Palette class="size-4" strokeWidth={1.9} />
+          <Palette class="size-3.5" strokeWidth={1.9} />
         </button>
       </Tooltip>
     </div>

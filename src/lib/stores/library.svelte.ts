@@ -46,7 +46,6 @@ const [busy, setBusy] = createSignal(false)
 const [rootListing, setRootListing] = createSignal<LibraryListing | null>(null)
 const [children, setChildren] = createSignal<Record<string, readonly LibraryFolder[]>>({})
 const [expanded, setExpanded] = createSignal<Record<string, boolean>>({})
-const [revealedDirs, setRevealedDirs] = createSignal<Set<string>>(new Set())
 
 let token = 0
 
@@ -180,13 +179,6 @@ async function load(path: string): Promise<LibraryOutcome | null> {
     if (lowered(outcome.listing.path) === lowered(outcome.listing.rootDir)) {
       setRootListing(outcome.listing)
     }
-    const key = lowered(outcome.listing.path)
-    setRevealedDirs((previous) => {
-      if (previous.has(key)) return previous
-      const next = new Set(previous)
-      next.add(key)
-      return next
-    })
     return outcome
   } catch {
     if (current === token) {
@@ -352,11 +344,6 @@ export const library = {
   },
   get currentPath(): string {
     return listing()?.path ?? ''
-  },
-  get currentRevealed(): boolean {
-    const path = listing()?.path ?? ''
-    if (!path) return false
-    return revealedDirs().has(lowered(path))
   },
   get folders(): LibraryFolder[] {
     return sortedFolders(listing()?.folders ?? [], sort())

@@ -1,7 +1,6 @@
 import { render } from 'solid-js/web'
 import App from './App'
 import { bindAppConfig } from '$lib/stores/app-config.svelte'
-import { syncModulePower } from '$lib/stores/modules.svelte'
 import { route } from '$lib/stores/route.svelte'
 import { sidebar } from '$lib/stores/sidebar.svelte'
 import { theme } from '$lib/stores/theme.svelte'
@@ -29,7 +28,6 @@ async function boot(): Promise<void> {
   route.restore()
   sidebar.restore()
   await bindAppConfig()
-  await syncModulePower()
   render(() => <App />, target as HTMLElement)
 }
 

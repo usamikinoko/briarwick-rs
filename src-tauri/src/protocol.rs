@@ -1,11 +1,21 @@
 use std::fs;
 use std::path::Path;
+use std::sync::{Arc, OnceLock};
 
 use tauri::http::{header, Method, Response, StatusCode};
-use tauri::UriSchemeContext;
+use tauri::{AppHandle, UriSchemeContext, UriSchemeResponder};
+use tokio::sync::Semaphore;
 
+use crate::library::thumbnails::ensure_thumbnail;
 use crate::paths::app_root_dir;
 use crate::util::mime_for_extension;
+
+const THUMBNAIL_CONCURRENCY: usize = 3;
+
+fn thumbnail_limiter() -> &'static Arc<Semaphore> {
+    static LIMITER: OnceLock<Arc<Semaphore>> = OnceLock::new();
+    LIMITER.get_or_init(|| Arc::new(Semaphore::new(THUMBNAIL_CONCURRENCY)))
+}
 
 fn not_found() -> Response<Vec<u8>> {
     Response::builder().status(StatusCode::NOT_FOUND).body(b"not found".to_vec()).unwrap_or_default()
@@ -15,7 +25,7 @@ fn forbidden() -> Response<Vec<u8>> {
     Response::builder().status(StatusCode::FORBIDDEN).body(b"forbidden".to_vec()).unwrap_or_default()
 }
 
-fn file_response(path: &Path) -> Response<Vec<u8>> {
+fn file_response(path: &Path, cache_control: &str) -> Response<Vec<u8>> {
     match fs::read(path) {
         Ok(data) => {
             let ext = path.extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_default();
@@ -24,7 +34,7 @@ fn file_response(path: &Path) -> Response<Vec<u8>> {
                 .status(StatusCode::OK)
                 .header(header::CONTENT_TYPE, mime)
                 .header(header::CONTENT_LENGTH, data.len().to_string())
-                .header(header::CACHE_CONTROL, "no-store")
+                .header(header::CACHE_CONTROL, cache_control)
                 .header(header::ACCESS_CONTROL_ALLOW_ORIGIN, "*")
                 .body(data)
                 .unwrap_or_default()
@@ -36,9 +46,16 @@ fn file_response(path: &Path) -> Response<Vec<u8>> {
 pub fn handle_media(
     ctx: UriSchemeContext<'_, tauri::Wry>,
     request: tauri::http::Request<Vec<u8>>,
-) -> Response<Vec<u8>> {
-    let uri = request.uri();
-    let full = uri.to_string();
+    responder: UriSchemeResponder,
+) {
+    let app = ctx.app_handle().clone();
+    let full = request.uri().to_string();
+    tauri::async_runtime::spawn(async move {
+        responder.respond(handle_media_inner(app, full).await);
+    });
+}
+
+async fn handle_media_inner(app: AppHandle, full: String) -> Response<Vec<u8>> {
     let parsed = match url::Url::parse(&full) {
         Ok(url) => url,
         Err(_) => return not_found(),
@@ -67,18 +84,45 @@ pub fn handle_media(
     };
 
     if width > 0 {
-        let app = ctx.app_handle();
-        if let Some(thumbnail) = crate::library::thumbnails::ensure_thumbnail(app, &file, width) {
-            return file_response(&thumbnail);
+        let semaphore = thumbnail_limiter().clone();
+        let permit = semaphore.acquire_owned().await.ok();
+        let file_for_task = file.clone();
+        let app_for_task = app.clone();
+        let thumbnail = tauri::async_runtime::spawn_blocking(move || {
+            let _permit = permit;
+            ensure_thumbnail(&app_for_task, &file_for_task, width)
+        })
+        .await
+        .ok()
+        .flatten();
+        if let Some(thumbnail) = thumbnail {
+            return tauri::async_runtime::spawn_blocking(move || {
+                file_response(&thumbnail, "private, max-age=31536000, immutable")
+            })
+            .await
+            .unwrap_or_else(|_| not_found());
         }
     }
-    file_response(Path::new(&file))
+
+    tauri::async_runtime::spawn_blocking(move || file_response(Path::new(&file), "private, max-age=300"))
+        .await
+        .unwrap_or_else(|_| not_found())
 }
 
 pub fn handle_model(
     _ctx: UriSchemeContext<'_, tauri::Wry>,
     request: tauri::http::Request<Vec<u8>>,
-) -> Response<Vec<u8>> {
+    responder: UriSchemeResponder,
+) {
+    tauri::async_runtime::spawn(async move {
+        let response = tauri::async_runtime::spawn_blocking(move || handle_model_inner(request))
+            .await
+            .unwrap_or_else(|_| forbidden());
+        responder.respond(response);
+    });
+}
+
+fn handle_model_inner(request: tauri::http::Request<Vec<u8>>) -> Response<Vec<u8>> {
     if request.method() == Method::OPTIONS {
         return Response::builder()
             .status(StatusCode::NO_CONTENT)

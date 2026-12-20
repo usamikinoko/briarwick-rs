@@ -8,14 +8,14 @@ export default function SettingsNav() {
   const active = () => preference.settingsSection
 
   return (
-    <aside class="flex w-52 shrink-0 flex-col" aria-label="设置分类">
+    <aside class="flex w-60 shrink-0 flex-col" aria-label="设置分类">
       <nav class="flex flex-col gap-1">
         <For each={SETTINGS_SECTIONS}>
           {(section) => (
             <button
               type="button"
               class={cn(
-                'flex h-9 w-full items-center gap-2 rounded-[4px] px-3 text-left text-[13px] outline-none transition-colors',
+                'flex h-8 w-full items-center gap-2 rounded-[4px] px-3 text-left text-[13px] outline-none transition-colors',
                 'focus-visible:ring-2 focus-visible:ring-ring/30',
                 active() === section.id
                   ? 'bg-accent font-medium text-foreground'

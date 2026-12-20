@@ -1,4 +1,4 @@
-import { EDITOR_WIDTH, IMAGE_HEIGHT, type NoteScope } from '@ipc/contract'
+import { EDITOR_FONT, EDITOR_WIDTH, IMAGE_HEIGHT, type NoteScope } from '@ipc/contract'
 import { preference, rememberUsage } from './usage.svelte'
 
 function clampWidth(value: number): number {
@@ -56,6 +56,13 @@ export const notesPrefs = {
   },
   set imageMaxHeight(next: number) {
     rememberUsage({ imageMaxHeight: clampHeight(next) })
+  },
+  fontSize(scope: NoteScope): number {
+    return scope === 'notes' ? preference.notesFontSize : preference.journalFontSize
+  },
+  setFontSize(scope: NoteScope, next: number): void {
+    const value = Math.min(Math.max(Math.round(next), EDITOR_FONT.min), EDITOR_FONT.max)
+    rememberUsage(scope === 'notes' ? { notesFontSize: value } : { journalFontSize: value })
   },
   imageLayout(scope: NoteScope): boolean {
     return scope === 'notes' ? preference.notesImageLayout : preference.journalImageLayout

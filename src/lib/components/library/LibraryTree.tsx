@@ -255,8 +255,8 @@ export default function LibraryTree() {
   }
 
   return (
-    <aside class="flex h-full w-52 shrink-0 flex-col border-r border-line bg-surface" aria-label="文件树">
-      <header class="flex h-11 shrink-0 items-center justify-center gap-1 border-b border-line px-2">
+    <aside class="flex h-full w-60 shrink-0 flex-col border-r border-line bg-surface" aria-label="文件树">
+      <header class="flex h-10 shrink-0 items-center justify-center gap-1 border-b border-line px-2">
         <Button
           size="icon"
           class="text-muted-foreground"

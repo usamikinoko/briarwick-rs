@@ -9,7 +9,6 @@ import { ModelViewer, type ModelViewSnapshot } from './model-viewer'
 import { nextStageTheme, type StageTheme } from './stage-themes'
 import type { ModelStats } from './stats'
 import { background } from '$lib/stores/background.svelte'
-import { setModuleCleanup } from '$lib/stores/modules.svelte'
 
 export type ModelStatus = 'empty' | 'loading' | 'ready' | 'error'
 
@@ -202,7 +201,7 @@ async function loadModel(): Promise<void> {
 
 function presentStage(): void {
   const host = stageHost
-  if (!host) return
+  if (!host || !modelView.source) return
 
   const current = ensureEngine()
   if (!current.element.isConnected) host.appendChild(current.element)
@@ -211,25 +210,32 @@ function presentStage(): void {
   void loadModel()
 }
 
-function releaseEngine(): void {
+function releaseModelResources(): void {
   const current = engine()
-  if (!current) return
-
-  if (current.loadedUrl) savedView = current.snapshotView()
+  if (current) {
+    if (current.loadedUrl) savedView = current.snapshotView()
+    current.element.remove()
+    current.dispose()
+    setEngineState(null)
+  }
   loadToken += 1
-  setEngineState(null)
-  current.element.remove()
-  current.dispose()
+  modelView.playing = false
+  modelView.stats = null
+  modelView.clips = []
+  modelView.clipIndex = 0
+  modelView.progress = 0
+  modelView.detail = ''
+  modelView.status = modelView.source ? 'loading' : 'empty'
 }
 
 background.onHidden(() => engine()?.suspend())
 background.onVisible(() => {
-  if (!stageHost) return
+  if (!stageHost || !modelView.source) return
   const current = engine()
   if (current) current.resume()
   else presentStage()
 })
-background.onIdle(releaseEngine)
+background.onIdle(releaseModelResources)
 
 export function mountModelStage(host: HTMLElement): () => void {
   stageHost = host
@@ -237,15 +243,13 @@ export function mountModelStage(host: HTMLElement): () => void {
     engine()?.resize(entry.contentRect.width, entry.contentRect.height)
   })
   observer.observe(host)
-  presentStage()
+  if (modelView.source) presentStage()
 
   return () => {
     if (stageHost === host) stageHost = null
     observer.disconnect()
-    const current = engine()
-    if (!current) return
-    current.suspend()
-    current.element.remove()
+    releaseModelResources()
+    leaveFullscreen()
   }
 }
 
@@ -274,7 +278,10 @@ export async function pickModel(): Promise<void> {
 
   resetControls()
   modelView.source = picked
-  await loadModel()
+  modelView.status = 'loading'
+  if (!stageHost) return
+  if (engine()) await loadModel()
+  else presentStage()
 }
 
 export function cycleMode(): void {
@@ -326,7 +333,7 @@ export function selectAnimation(index: number): void {
 export function clearModel(): void {
   resetControls()
   modelView.source = null
-  modelView.status = 'empty'
+  releaseModelResources()
 }
 
 export function toggleFullscreen(): void {
@@ -344,19 +351,3 @@ export function leaveFullscreen(): void {
   if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined)
   modelView.fullscreen = false
 }
-
-function disposeModels(): void {
-  resetControls()
-  const current = engine()
-  setEngineState(null)
-  stageHost = null
-  if (current) {
-    current.element.remove()
-    current.dispose()
-  }
-  leaveFullscreen()
-  modelView.source = null
-  modelView.status = 'empty'
-}
-
-setModuleCleanup('models', disposeModels)

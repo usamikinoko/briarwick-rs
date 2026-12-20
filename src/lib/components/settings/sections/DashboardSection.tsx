@@ -31,7 +31,7 @@ export default function DashboardSection() {
         <Button
           variant="outline"
           size="icon"
-          class="size-8"
+          class="shrink-0"
           tooltip={dashboard.collecting ? '正在统计…' : '立即统计'}
           aria-label={dashboard.collecting ? '正在统计' : '立即统计'}
           disabled={dashboard.collecting}

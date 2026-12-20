@@ -124,6 +124,32 @@
     user-select: text;
   }
 
+  input[type='range'] {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 20px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  input[type='range']::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: hsl(var(--line));
+  }
+
+  input[type='range']::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    margin-top: -4px;
+    border: 0;
+    border-radius: 2px;
+    background: hsl(var(--primary));
+    box-shadow: 0 1px 2px hsl(0 0% 0% / 0.2);
+  }
+
   * {
     scrollbar-width: thin;
     scrollbar-color: hsl(var(--line)) transparent;

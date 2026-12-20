@@ -8,10 +8,10 @@ export default function ModelSlider(props: {
   onChange: (next: number) => void
 }) {
   return (
-    <div class="flex h-8 w-32 shrink-0 items-center gap-2 rounded-[4px] border border-line bg-surface px-3">
+    <div class="flex h-7 w-28 shrink-0 items-center gap-2 rounded-[4px] border border-line bg-surface px-2">
       <input
         type="range"
-        class="h-8 min-w-0 flex-1 cursor-pointer accent-primary outline-none"
+        class="h-5 min-w-0 flex-1 cursor-pointer outline-none"
         min={props.min}
         max={props.max}
         step={props.step}

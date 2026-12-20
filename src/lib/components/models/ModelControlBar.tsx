@@ -70,13 +70,13 @@ export default function ModelControlBar() {
   }
 
   return (
-    <div class="flex h-11 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
+    <div class="flex h-10 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
       <div class="flex min-w-0 flex-1 items-center gap-2">
         <Tooltip label={path() || '选择 glTF 模型文件'} class="w-full min-w-0 max-w-[420px]">
           <button
             type="button"
             class={cn(
-              'flex h-8 w-full min-w-0 max-w-[420px] items-center gap-2 rounded-[4px] border border-line bg-surface px-3 text-[13px] leading-5',
+              'flex h-7 w-full min-w-0 max-w-[420px] items-center gap-2 rounded-[4px] border border-line bg-surface px-2 text-[12px] leading-4',
               'outline-none transition-colors hover:border-input focus-visible:ring-2 focus-visible:ring-ring/30'
             )}
             onClick={() => void pickModel()}
@@ -94,7 +94,7 @@ export default function ModelControlBar() {
         <Button
           variant="solid"
           size="icon"
-          class="size-8 shrink-0"
+          class="shrink-0"
           disabled={modelView.status === 'loading'}
           tooltip="选择 glTF 模型"
           onClick={() => void pickModel()}
@@ -105,7 +105,7 @@ export default function ModelControlBar() {
         <Button
           variant="outline"
           size="icon"
-          class="size-8 shrink-0"
+          class="shrink-0"
           disabled={!modelView.source}
           tooltip="清空模型"
           onClick={clearModel}

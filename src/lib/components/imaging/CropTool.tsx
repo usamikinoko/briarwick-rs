@@ -23,7 +23,7 @@ export default function CropTool() {
 
   return (
     <div class="flex min-h-0 flex-1">
-      <aside class="flex w-52 shrink-0 flex-col border-r border-line" aria-label="裁剪参数">
+      <aside class="flex w-60 shrink-0 flex-col border-r border-line" aria-label="裁剪参数">
         <div class="min-h-0 flex-1 overflow-y-auto">
           <CropPanel session={session} />
         </div>
@@ -32,7 +32,7 @@ export default function CropTool() {
       <div class="flex min-h-0 min-w-0 flex-1 flex-col">
         <CropStage session={session} />
 
-        <footer class="flex h-11 shrink-0 items-center justify-between gap-4 border-t border-line px-4">
+        <footer class="flex h-10 shrink-0 items-center justify-between gap-4 border-t border-line px-4">
           <span class="truncate text-[12px] tabular-nums text-muted-foreground">{info()}</span>
 
           <div class="flex shrink-0 items-center gap-2">

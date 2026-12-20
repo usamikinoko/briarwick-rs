@@ -15,7 +15,7 @@
 .note-editor {
   // 正文行高只在这一处定值：滚动区、行号栏、空行都按它换算，
   // 以后调字号或行距只动这一行，三者不会各自飘。
-  --note-line: 24px;
+  --note-line: calc(var(--note-font-size, 14px) * 12 / 7);
 
   min-width: 0;
   flex: 1;
@@ -38,7 +38,7 @@
     justify-content: center;
     padding: 16px 48px 160px 0;
     font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-    font-size: 14px;
+    font-size: var(--note-font-size, 14px);
     font-weight: 400;
     line-height: var(--note-line);
     overflow-y: auto;

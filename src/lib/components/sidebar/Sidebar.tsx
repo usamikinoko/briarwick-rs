@@ -9,7 +9,7 @@ export function Sidebar() {
     <aside
       class={cn(
         'flex shrink-0 flex-col border-r border-line bg-surface transition-[width] duration-200 ease-out',
-        sidebar.collapsed ? 'w-14' : 'w-52'
+        sidebar.collapsed ? 'w-14' : 'w-60'
       )}
       aria-label="左侧导航"
     >

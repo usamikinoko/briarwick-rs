@@ -43,7 +43,7 @@ export default function NotesTabs(props: { store: NotesStore }) {
 
   return (
     <div
-      class="flex h-11 shrink-0 items-center gap-1 overflow-x-auto border-b border-line px-2"
+      class="flex h-10 shrink-0 items-center gap-1 overflow-x-auto border-b border-line px-2"
       role="tablist"
       aria-label="打开的笔记"
       tabindex="-1"

@@ -1,6 +1,7 @@
 import { createSignal } from 'solid-js'
 import {
   DEFAULT_PRIMARY_COLOR,
+  EDITOR_FONT,
   EDITOR_WIDTH,
   type LibraryLayout,
   type LibrarySort,
@@ -22,6 +23,8 @@ const FALLBACK: UsageState = {
   theme: 'light',
   primaryColor: DEFAULT_PRIMARY_COLOR,
   markdownTheme: 'default',
+  notesFontSize: EDITOR_FONT.default,
+  journalFontSize: EDITOR_FONT.default,
   outline: true,
   lineNumbers: true,
   blankLineHeight: false,
@@ -79,6 +82,12 @@ export const preference = {
   },
   get markdownTheme(): string {
     return state().markdownTheme
+  },
+  get notesFontSize(): number {
+    return state().notesFontSize
+  },
+  get journalFontSize(): number {
+    return state().journalFontSize
   },
   get outline(): boolean {
     return state().outline

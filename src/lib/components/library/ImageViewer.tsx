@@ -13,10 +13,8 @@ const SCALE_STEP = 0.25
 
 export default function ImageViewer() {
   const image = () => imageViewer.image
-  const full = createMemo(() => {
-    const current = image()
-    return current ? mediaUrl(current.path, 2048, current.modifiedAt) : ''
-  })
+  const [source, setSource] = createSignal('')
+  const [phase, setPhase] = createSignal<'idle' | 'preview' | 'full'>('idle')
 
   const [scale, setScale] = createSignal(1)
   const [offset, setOffset] = createSignal({ x: 0, y: 0 })
@@ -29,17 +27,45 @@ export default function ImageViewer() {
 
   let imageEl: HTMLImageElement | undefined
   let rafId = 0
+  let generation = 0
   let pending = { x: 0, y: 0 }
 
   createEffect(() => {
-    image()
+    const current = image()
+    const key = current ? `${current.path}|${current.modifiedAt}` : ''
+    void key
+    generation += 1
     setScale(1)
     setOffset({ x: 0, y: 0 })
+    setPhase('idle')
+    setSource(current ? mediaUrl(current.path, 400, current.modifiedAt) : '')
   })
 
   onCleanup(() => {
+    generation += 1
     if (rafId) cancelAnimationFrame(rafId)
   })
+
+  function onImageLoad(): void {
+    if (phase() !== 'idle') return
+    setPhase('preview')
+    const current = image()
+    if (!current) return
+    const id = generation
+    const target = mediaUrl(current.path, 2048, current.modifiedAt)
+    if (target === source()) {
+      setPhase('full')
+      return
+    }
+    const loader = new Image()
+    loader.decoding = 'async'
+    loader.onload = () => {
+      if (id !== generation) return
+      setPhase('full')
+      setSource(target)
+    }
+    loader.src = target
+  }
 
   function reset(): void {
     setScale(1)
@@ -152,15 +178,18 @@ export default function ImageViewer() {
             >
               <img
                 ref={imageEl}
-                src={full()}
+                src={source()}
                 alt={current().name}
                 draggable="false"
+                decoding="async"
+                data-phase={phase()}
                 class="absolute left-1/2 top-1/2 max-h-[calc(100%-24px)] max-w-[calc(100%-24px)] select-none object-contain will-change-transform"
                 style={{ transform: transformText(), transition: 'transform 75ms ease-out' }}
+                onLoad={onImageLoad}
               />
             </div>
 
-            <div class="flex shrink-0 flex-col gap-3 border-t border-line bg-surface px-4 py-3">
+            <div class="flex shrink-0 flex-col gap-2 border-t border-line bg-surface px-4 py-2">
               <div class="flex items-center gap-3">
                 <p class="min-w-0 flex-1 truncate text-[13px] font-medium text-foreground">{current().name}</p>
                 <span class="shrink-0 font-mono text-[12px] tabular-nums text-muted-foreground">
@@ -194,7 +223,7 @@ export default function ImageViewer() {
                     max={SCALE_MAX * 100}
                     step={SCALE_STEP * 100}
                     value={scalePercent()}
-                    class="h-1 w-32 cursor-pointer accent-[hsl(var(--primary))]"
+                    class="w-32"
                     aria-label="图像缩放"
                     onInput={(event) => {
                       setScale(Number(event.currentTarget.value) / 100)

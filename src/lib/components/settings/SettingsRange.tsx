@@ -13,7 +13,7 @@ export default function SettingsRange(props: {
     <div class="flex w-full min-w-0 items-center gap-3">
       <input
         type="range"
-        class="h-8 min-w-0 flex-1 cursor-pointer accent-primary outline-none focus-visible:ring-2 focus-visible:ring-ring/25"
+        class="h-5 min-w-0 flex-1 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
         min={props.min}
         max={props.max}
         step={props.step}
@@ -21,7 +21,7 @@ export default function SettingsRange(props: {
         aria-label={props.ariaLabel}
         onInput={(event) => props.onchange(Number(event.currentTarget.value))}
       />
-      <span class="w-11 shrink-0 text-right font-mono text-[12px] tabular-nums text-muted-foreground">
+      <span class="w-10 shrink-0 text-right font-mono text-[12px] leading-4 tabular-nums text-muted-foreground">
         {props.value}
         {unit()}
       </span>

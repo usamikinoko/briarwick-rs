@@ -16,7 +16,6 @@ export default function ModelAction(props: {
       variant="ghost"
       size="icon"
       class={cn(
-        'size-8',
         props.active && 'bg-accent text-foreground hover:bg-accent/80 hover:text-foreground'
       )}
       aria-pressed={props.pressed}

@@ -9,7 +9,7 @@ export function SidebarHeader() {
   return (
     <div
       class={cn(
-        'flex h-11 shrink-0 items-center border-b border-line',
+        'flex h-10 shrink-0 items-center border-b border-line',
         sidebar.collapsed ? 'justify-center px-2' : 'gap-2 px-3'
       )}
     >

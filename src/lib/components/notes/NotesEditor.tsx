@@ -266,7 +266,8 @@ export default function NotesEditor(props: {
           ref={(element) => (host = element)}
           style={{
             '--note-width': `${notesPrefs.width}px`,
-            '--note-image-max': `${notesPrefs.imageMaxHeight}px`
+            '--note-image-max': `${notesPrefs.imageMaxHeight}px`,
+            '--note-font-size': `${notesPrefs.fontSize(props.store.scope)}px`
           }}
           data-blank-extra={notesPrefs.blankLineHeight}
         ></div>

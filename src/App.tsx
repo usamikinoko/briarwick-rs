@@ -12,14 +12,12 @@ import { bindFlushRequests } from '$lib/bridge/flush'
 import { bridge } from '$lib/bridge'
 import { bindBackgroundPolicy } from '$lib/stores/background.svelte'
 import { bindMemoryMeter } from '$lib/stores/memory.svelte'
-import { bindModulePower } from '$lib/stores/modules.svelte'
 import { route } from '$lib/stores/route.svelte'
 import { bindWindowState } from '$lib/stores/window-state.svelte'
 
 export default function App() {
   onMount(() => {
     const releaseBackground = bindBackgroundPolicy()
-    const releaseModulePower = bindModulePower()
     const releaseWindowState = bindWindowState()
     const releaseMemoryMeter = bindMemoryMeter()
     const releaseReporter = attachLogReporter()
@@ -30,7 +28,6 @@ export default function App() {
 
     onCleanup(() => {
       releaseBackground()
-      releaseModulePower()
       releaseWindowState()
       releaseMemoryMeter()
       releaseReporter()

@@ -333,12 +333,12 @@ export default function NotesTree(props: { store: NotesStore }) {
   return (
     <aside
       class={cn(
-        'flex h-full w-52 shrink-0 flex-col border-r border-line bg-surface',
+        'flex h-full w-60 shrink-0 flex-col border-r border-line bg-surface',
         dragging() && 'select-none'
       )}
       aria-label={props.store.label}
     >
-      <header class="flex h-11 shrink-0 items-center justify-center gap-1 border-b border-line px-2">
+      <header class="flex h-10 shrink-0 items-center justify-center gap-1 border-b border-line px-2">
         <Button
           size="icon"
           class="text-muted-foreground"

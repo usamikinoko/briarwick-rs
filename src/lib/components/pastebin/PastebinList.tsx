@@ -17,7 +17,7 @@ export default function PastebinList(props: {
   const activeId = () => props.activeId ?? null
 
   return (
-    <aside class="flex w-52 shrink-0 flex-col border-r border-line bg-surface" aria-label="贴文列表">
+    <aside class="flex w-60 shrink-0 flex-col border-r border-line bg-surface" aria-label="贴文列表">
       <div class="border-b border-line p-2">
         <div class="relative">
           <Search
@@ -25,7 +25,7 @@ export default function PastebinList(props: {
             strokeWidth={1.9}
           />
           <input
-            class="h-8 w-full rounded-[4px] border border-line bg-surface pl-8 pr-8 text-[13px] text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-line-strong focus:ring-2 focus:ring-ring/25"
+            class="h-6 w-full rounded-[4px] border border-line bg-surface pl-7 pr-7 text-[12px] leading-4 text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-line-strong focus:ring-2 focus:ring-ring/25"
             placeholder="搜索标题或内容"
             value={props.query}
             aria-label="搜索贴文"

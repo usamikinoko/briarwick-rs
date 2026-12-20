@@ -14,7 +14,7 @@ export default function SettingsRow(props: {
   return (
     <div
       class={cn(
-        'grid grid-cols-[152px_minmax(0,1fr)] items-center gap-4 border-line px-4 py-3',
+        'grid grid-cols-[152px_minmax(0,1fr)] items-center gap-4 border-line px-4 py-2',
         !props.last && 'border-b'
       )}
     >
@@ -33,7 +33,7 @@ export default function SettingsRow(props: {
         </Show>
       </div>
 
-      <div class="flex min-h-8 min-w-0 items-center justify-end gap-2">{props.children}</div>
+      <div class="flex min-h-6 min-w-0 items-center justify-end gap-2">{props.children}</div>
     </div>
   )
 }

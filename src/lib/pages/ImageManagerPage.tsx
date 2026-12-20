@@ -44,8 +44,6 @@ import { route } from '$lib/stores/route.svelte'
 import { cn } from '$lib/utils/cn'
 import { observeWidth } from '$lib/utils/observe-width'
 
-const REVEAL_INTERVAL = 250
-
 export default function ImageManagerPage() {
   onMount(() => void openLibrary())
 
@@ -154,30 +152,20 @@ export default function ImageManagerPage() {
     contextMenu.show(event, blankMenu())
   }
 
-  const revealDelays = createMemo(() => {
-    const images = library.images
-    const delays = new Map<string, number>()
-    images.forEach((image, index) => {
-      const base = index * REVEAL_INTERVAL
-      delays.set(image.path, base + Math.random() * REVEAL_INTERVAL)
-    })
-    return delays
-  })
-
   return (
     <section class="flex min-h-0 flex-1 flex-col bg-surface" aria-label="图像管理">
       <div class="flex min-h-0 flex-1">
         <div
           class={cn(
             'min-h-0 overflow-hidden transition-[width] duration-200 ease-out',
-            library.treeOpen ? 'w-52' : 'w-0'
+            library.treeOpen ? 'w-60' : 'w-0'
           )}
         >
           <LibraryTree />
         </div>
 
         <div class="flex min-h-0 min-w-0 flex-1 flex-col">
-          <header class="flex h-11 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
+          <header class="flex h-10 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
             <div class="flex min-w-0 items-center gap-1">
               <Show when={!library.treeOpen}>
                 <Button
@@ -196,7 +184,7 @@ export default function ImageManagerPage() {
               <Button
                 variant="outline"
                 size="icon"
-                class="size-8"
+                class="shrink-0"
                 tooltip={library.cardSizeLabel}
                 onClick={() => cycleCardSize()}
               >
@@ -205,7 +193,7 @@ export default function ImageManagerPage() {
               <Button
                 variant="outline"
                 size="icon"
-                class="size-8"
+                class="shrink-0"
                 tooltip={
                   library.layout === 'masonry'
                     ? library.canMasonry
@@ -225,7 +213,7 @@ export default function ImageManagerPage() {
               <Button
                 variant="outline"
                 size="icon"
-                class="size-8"
+                class="shrink-0"
                 disabled={!library.listing}
                 tooltip="上传图片"
                 onClick={() => void uploadImages()}
@@ -235,7 +223,7 @@ export default function ImageManagerPage() {
               <Button
                 variant="outline"
                 size="icon"
-                class="size-8"
+                class="shrink-0"
                 disabled={!library.listing}
                 tooltip="粘贴图片"
                 onClick={() => void pasteImage()}
@@ -274,8 +262,6 @@ export default function ImageManagerPage() {
                 <ImageMasonry
                   images={library.images}
                   columns={columns()}
-                  revealed={library.currentRevealed}
-                  delayOf={(path) => revealDelays().get(path) ?? 0}
                   onMenu={(event, image) => contextMenu.show(event, imageMenu(image))}
                   onOpen={(item) => imageViewer.open(item)}
                 />
@@ -302,8 +288,6 @@ export default function ImageManagerPage() {
                     {(image) => (
                       <ImageCard
                         image={image}
-                        revealed={library.currentRevealed}
-                        delay={revealDelays().get(image.path) ?? 0}
                         onMenu={(event) => contextMenu.show(event, imageMenu(image))}
                         onOpen={(item) => imageViewer.open(item)}
                       />

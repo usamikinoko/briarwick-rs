@@ -9,7 +9,7 @@ import { setSyncField, type SyncTarget } from '$lib/stores/settings-draft.svelte
 
 const MB = 1024 * 1024
 const fieldButton =
-  'grid size-7 place-items-center rounded-[4px] text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30'
+  'grid size-6 place-items-center rounded-[4px] text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30'
 
 export default function SyncSettings(props: {
   target: SyncTarget

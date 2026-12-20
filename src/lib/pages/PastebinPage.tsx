@@ -97,7 +97,7 @@ export default function PastebinPage() {
 
   return (
     <section class="flex min-h-0 flex-1 flex-col bg-surface" aria-label="贴文简仓">
-      <header class="flex h-11 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
+      <header class="flex h-10 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
         <div class="flex items-baseline gap-2">
           <h1 class="text-sm font-semibold leading-5 text-foreground">贴文简仓</h1>
           <span class="text-[12px] text-muted-foreground">
@@ -108,7 +108,7 @@ export default function PastebinPage() {
         <Button
           variant="solid"
           size="icon"
-          class="size-8"
+          class="shrink-0"
           tooltip="新建贴文（Ctrl+N）"
           aria-label="新建贴文"
           onClick={() => void startNew()}

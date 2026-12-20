@@ -1,4 +1,4 @@
-import { EDITOR_WIDTH, IMAGE_HEIGHT, type NoteScope } from '@ipc/contract'
+import { EDITOR_FONT, EDITOR_WIDTH, IMAGE_HEIGHT, type NoteScope } from '@ipc/contract'
 import HotkeySettings from '$lib/components/settings/HotkeySettings'
 import SettingsGroup from '$lib/components/settings/SettingsGroup'
 import SettingsRange from '$lib/components/settings/SettingsRange'
@@ -73,6 +73,17 @@ export default function EditorPrefsGroup(props: { scope: NoteScope }) {
             step={EDITOR_WIDTH.step}
             ariaLabel="正文宽度（像素）"
             onchange={(next) => (notesPrefs.width = next)}
+          />
+        </SettingsRow>
+
+        <SettingsRow label="字体大小" hint="调整编辑器正文的显示字号，范围 12px 到 24px。">
+          <SettingsRange
+            value={notesPrefs.fontSize(props.scope)}
+            min={EDITOR_FONT.min}
+            max={EDITOR_FONT.max}
+            step={EDITOR_FONT.step}
+            ariaLabel="编辑器字体大小（像素）"
+            onchange={(next) => notesPrefs.setFontSize(props.scope, next)}
           />
         </SettingsRow>
 
