@@ -184,20 +184,20 @@ export default function UpscaleStage(props: { session: UpscaleSession }) {
       <Show when={!source()}>
         <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2">
           <ImagePlus class="size-8 text-muted-foreground/25" strokeWidth={1.4} />
-          <p class="text-[12.5px] text-muted-foreground/70">还没有图像</p>
+          <p class="text-[13px] text-muted-foreground/70">还没有图像</p>
         </div>
       </Show>
 
       <Show when={result()}>
-        <span class="pointer-events-none absolute left-3 top-2.5 rounded bg-surface/85 px-1.5 py-0.5 text-[10.5px] text-muted-foreground">原图</span>
-        <span class="pointer-events-none absolute right-3 top-2.5 rounded bg-surface/85 px-1.5 py-0.5 text-[10.5px] text-primary">
+        <span class="pointer-events-none absolute left-3 top-2 rounded-[4px] bg-surface/85 px-2 py-1 text-[12px] leading-4 text-muted-foreground">原图</span>
+        <span class="pointer-events-none absolute right-3 top-2 rounded-[4px] bg-surface/85 px-2 py-1 text-[12px] leading-4 text-foreground">
           提升 {props.session.factor}×
         </span>
       </Show>
 
       <Show when={props.session.busy}>
         <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div class="rounded-lg border border-line bg-surface/95 px-4 py-3 shadow-sm">
+          <div class="rounded-[4px] border border-line bg-surface/95 px-4 py-3 shadow-sm">
             <ProgressBar value={props.session.progress} label="正在提升清晰度" />
           </div>
         </div>

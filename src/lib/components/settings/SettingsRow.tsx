@@ -14,20 +14,20 @@ export default function SettingsRow(props: {
   return (
     <div
       class={cn(
-        'grid grid-cols-[140px_minmax(0,1fr)] items-center gap-5 border-line px-4 py-2.5',
+        'grid grid-cols-[152px_minmax(0,1fr)] items-center gap-4 border-line px-4 py-3',
         !props.last && 'border-b'
       )}
     >
       <div class="flex min-w-0 items-center gap-1">
-        <span class="truncate text-[12.5px] text-foreground">{props.label}</span>
+        <span class="truncate text-[13px] font-medium leading-5 text-foreground">{props.label}</span>
         <Show when={hint()}>
           <Tooltip label={hint()} class="shrink-0">
             <button
               type="button"
-              class="grid size-4 shrink-0 cursor-help place-items-center rounded-[4px] text-muted-foreground/45 outline-none transition-colors hover:text-muted-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+              class="grid size-4 shrink-0 cursor-help place-items-center rounded-[4px] text-muted-foreground/50 outline-none transition-colors hover:text-muted-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30"
               aria-label={hint()}
             >
-              <Info class="size-[12px]" strokeWidth={2} />
+              <Info class="size-3.5" strokeWidth={2} />
             </button>
           </Tooltip>
         </Show>

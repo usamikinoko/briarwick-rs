@@ -11,7 +11,7 @@ export function MenuBar() {
 
   return (
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger class={buttonVariants({ variant: 'ghost', size: 'sm', class: 'h-6 px-2 text-[12px]' })}>
+      <DropdownMenu.Trigger class={buttonVariants({ variant: 'ghost', size: 'sm', class: 'px-2' })}>
         应用
       </DropdownMenu.Trigger>
       <DropdownMenu.Content>

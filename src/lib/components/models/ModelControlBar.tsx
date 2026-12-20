@@ -70,14 +70,14 @@ export default function ModelControlBar() {
   }
 
   return (
-    <div class="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-line px-3">
-      <div class="flex min-w-0 flex-1 items-center gap-1.5">
+    <div class="flex h-11 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
+      <div class="flex min-w-0 flex-1 items-center gap-2">
         <Tooltip label={path() || '选择 glTF 模型文件'} class="w-full min-w-0 max-w-[420px]">
           <button
             type="button"
             class={cn(
-              'flex h-8 w-full min-w-0 max-w-[420px] items-center gap-2 rounded-md border border-line bg-background/60 px-2.5 text-[12px]',
-              'outline-none transition-colors hover:border-line-strong focus-visible:ring-2 focus-visible:ring-ring/40'
+              'flex h-8 w-full min-w-0 max-w-[420px] items-center gap-2 rounded-[4px] border border-line bg-surface px-3 text-[13px] leading-5',
+              'outline-none transition-colors hover:border-input focus-visible:ring-2 focus-visible:ring-ring/30'
             )}
             onClick={() => void pickModel()}
           >
@@ -99,7 +99,7 @@ export default function ModelControlBar() {
           tooltip="选择 glTF 模型"
           onClick={() => void pickModel()}
         >
-          <FolderOpen class="size-[15px]" strokeWidth={2} />
+          <FolderOpen class="size-4" strokeWidth={2} />
         </Button>
 
         <Button
@@ -110,7 +110,7 @@ export default function ModelControlBar() {
           tooltip="清空模型"
           onClick={clearModel}
         >
-          <Eraser class="size-[15px]" strokeWidth={1.9} />
+          <Eraser class="size-4" strokeWidth={1.9} />
         </Button>
       </div>
 

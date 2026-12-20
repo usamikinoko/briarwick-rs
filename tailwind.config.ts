@@ -14,10 +14,12 @@ export default {
           DEFAULT: withOpacity('--surface'),
           raised: withOpacity('--surface-raised')
         },
+        card: withOpacity('--surface'),
         line: {
           DEFAULT: withOpacity('--line'),
           strong: withOpacity('--line-strong')
         },
+        input: withOpacity('--line-strong'),
         muted: {
           DEFAULT: withOpacity('--muted'),
           foreground: withOpacity('--muted-foreground')
@@ -48,19 +50,21 @@ export default {
         ring: withOpacity('--ring')
       },
       borderRadius: {
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)'
+        DEFAULT: '4px',
+        lg: '4px',
+        md: '4px',
+        sm: '3px',
+        xl: '6px',
+        '2xl': '8px'
       },
       fontFamily: {
-        sans: [
-          'Inter',
-          'PingFang SC',
-          'PingFang SC Variable',
-          'Microsoft YaHei',
-          'sans-serif'
-        ],
+        sans: ['Inter', 'PingFang SC', 'Microsoft YaHei', 'sans-serif'],
         mono: ['Cascadia Mono', 'JetBrains Mono', 'SF Mono', 'Consolas', 'monospace']
+      },
+      boxShadow: {
+        soft: '0 1px 2px 0 rgb(0 0 0 / 0.05)',
+        floating: '0 4px 10px -4px rgb(0 0 0 / 0.12), 0 1px 2px 0 rgb(0 0 0 / 0.05)',
+        prompt: '0 2px 8px -2px rgb(0 0 0 / 0.08), 0 1px 2px 0 rgb(0 0 0 / 0.04)'
       },
       zIndex: {
         chrome: '40',

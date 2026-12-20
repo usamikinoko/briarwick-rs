@@ -12,18 +12,18 @@ export default function SettingsSwitch(props: {
       aria-checked={props.checked}
       aria-label={props.label}
       class={cn(
-        'relative h-[18px] w-[32px] shrink-0 rounded-full outline-none transition-colors',
-        'focus-visible:ring-2 focus-visible:ring-ring/50',
-        props.checked ? 'bg-primary' : 'bg-foreground/20'
+        'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border outline-none transition-colors',
+        'focus-visible:ring-2 focus-visible:ring-ring/40',
+        props.checked ? 'border-primary bg-primary' : 'border-line bg-muted'
       )}
       onClick={() => props.onchange(!props.checked)}
     >
       <span
         class={cn(
-          'absolute top-[2px] size-[14px] rounded-full bg-white shadow-sm transition-[left] duration-150 ease-out',
-          props.checked ? 'left-[16px]' : 'left-[2px]'
+          'inline-block size-3.5 rounded-full bg-surface shadow-sm transition-transform',
+          props.checked ? 'translate-x-[18px]' : 'translate-x-[2px]'
         )}
-      ></span>
+      />
     </button>
   )
 }

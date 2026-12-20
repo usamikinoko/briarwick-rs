@@ -11,7 +11,7 @@ export default function LevelFilter() {
           const tone = LEVEL_TONES[level]
           const checked = () => logFeed.activeLevels.has(level)
           return (
-            <label class="flex cursor-pointer select-none items-center gap-1.5">
+            <label class="flex cursor-pointer select-none items-center gap-2">
               <input
                 type="checkbox"
                 class="size-3.5 cursor-pointer rounded-[3px] accent-primary"

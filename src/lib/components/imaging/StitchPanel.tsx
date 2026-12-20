@@ -38,7 +38,7 @@ export default function StitchPanel(props: { session: StitchSession }) {
         <div class="flex gap-2">
           <Button
             variant="outline"
-            size="md"
+            size="sm"
             class="flex-1"
             disabled={props.session.busy || props.session.full}
             onClick={() => picker?.click()}
@@ -48,7 +48,7 @@ export default function StitchPanel(props: { session: StitchSession }) {
           </Button>
           <Button
             variant="outline"
-            size="md"
+            size="sm"
             class="flex-1"
             disabled={props.session.busy || props.session.full}
             onClick={() => void props.session.paste()}
@@ -66,18 +66,18 @@ export default function StitchPanel(props: { session: StitchSession }) {
       </PanelSection>
 
       <PanelSection title="拼接布局">
-        <div class="flex gap-1.5">
+        <div class="flex gap-2">
           <For each={STITCH_LAYOUTS}>
             {(layout) => (
               <Tooltip label={layout.name} class="flex-1 min-w-0">
                 <button
                   type="button"
                   class={cn(
-                    'grid h-8 min-w-0 flex-1 place-items-center rounded-md border outline-none transition-colors',
+                    'grid h-8 min-w-0 flex-1 place-items-center rounded-[4px] border outline-none transition-colors',
                     'focus-visible:ring-2 focus-visible:ring-ring/25',
                     props.session.layout === layout.id
-                      ? 'border-primary/50 bg-primary/[0.08] text-primary'
-                      : 'border-line bg-surface text-muted-foreground/60 hover:border-line-strong hover:bg-foreground/[0.03] hover:text-foreground'
+                      ? 'border-ring bg-accent text-foreground'
+                      : 'border-line bg-surface text-muted-foreground hover:border-input hover:bg-accent/60 hover:text-foreground'
                   )}
                   aria-label={layout.name}
                   aria-pressed={props.session.layout === layout.id}
@@ -99,7 +99,7 @@ export default function StitchPanel(props: { session: StitchSession }) {
 
       <PanelSection title="输出">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[12.5px] text-muted-foreground">压缩图像</span>
+          <span class="text-[13px] text-muted-foreground">压缩图像</span>
           <Switch
             checked={params().compress}
             label="压缩图像"

@@ -14,10 +14,10 @@ export default function LogMonitorPage() {
 
   return (
     <section class="flex min-h-0 flex-1 flex-col bg-surface" aria-label="日志监控">
-      <header class="flex h-11 shrink-0 items-center justify-between gap-4 border-b border-line px-3">
+      <header class="flex h-11 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
         <LevelFilter />
         <div class="flex shrink-0 items-center gap-3">
-          <p class="text-[11px] text-muted-foreground/70">当天日志 · 点击复制单行，Shift 点击复制一段</p>
+          <p class="text-[12px] text-muted-foreground">当天日志 · 点击复制单行，Shift 点击复制一段</p>
           <LogPruneButton />
         </div>
       </header>

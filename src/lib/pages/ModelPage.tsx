@@ -39,10 +39,10 @@ export default function ModelPage() {
 
   return (
     <section class="relative flex min-h-0 flex-1 flex-col bg-surface" aria-label="模型展示">
-      <header class="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-line px-3">
+      <header class="flex h-11 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
         <div class="flex min-w-0 items-center gap-2">
-          <Box class="size-[15px] shrink-0 text-muted-foreground" strokeWidth={1.9} />
-          <h1 class="shrink-0 text-[13px] font-semibold text-foreground">模型展示</h1>
+          <Box class="size-4 shrink-0 text-muted-foreground" strokeWidth={1.9} />
+          <h1 class="shrink-0 text-sm font-semibold leading-5 text-foreground">模型展示</h1>
           <ModulePowerBadge id="models" />
         </div>
 

@@ -9,7 +9,7 @@ use tauri::AppHandle;
 
 use crate::paths::data_dir;
 
-pub const DEFAULT_PRIMARY_COLOR: &str = "232 72% 52%";
+pub const DEFAULT_PRIMARY_COLOR: &str = "0 0% 41%";
 pub const EDITOR_WIDTH_MIN: i64 = 720;
 pub const EDITOR_WIDTH_MAX: i64 = 880;
 pub const EDITOR_WIDTH_STEP: i64 = 20;

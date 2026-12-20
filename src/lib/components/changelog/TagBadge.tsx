@@ -7,7 +7,7 @@ export default function TagBadge(props: { tag: string }) {
     <Show when={props.tag}>
       <span
         class={cn(
-          'inline-flex h-[18px] shrink-0 items-center rounded border px-1.5 text-[11px] leading-none',
+          'inline-flex h-5 shrink-0 items-center rounded-[3px] border px-2 text-[11px] leading-none',
           tagTone(props.tag)
         )}
       >

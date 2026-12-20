@@ -36,9 +36,9 @@
   // 其余名字留给 macOS 等装了完整字重的环境。
   .cm-scroller {
     justify-content: center;
-    padding: 18px 50px 160px 0;
-    font-family: '萍方-简', 'PingFang SC', '苹方-简', 'Microsoft YaHei', '微软雅黑', sans-serif;
-    font-size: 16px;
+    padding: 16px 48px 160px 0;
+    font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-size: 14px;
     font-weight: 400;
     line-height: var(--note-line);
     overflow-y: auto;
@@ -73,13 +73,13 @@
 
   // 行号在正文左侧外侧，右对齐，不占正文宽度
   .cm-gutters {
-    min-width: 38px;
+    min-width: 40px;
     margin-right: 16px;
     border: 0;
     background: transparent;
     color: hsl(var(--muted-foreground) / 0.45);
     font-family: 'Cascadia Mono', 'JetBrains Mono', 'SF Mono', Consolas, monospace;
-    font-size: 10.5px;
+    font-size: 11px;
     line-height: var(--note-line);
     font-variant-numeric: tabular-nums;
     -webkit-user-select: none;
@@ -91,7 +91,7 @@
     display: flex;
     align-items: flex-start;
     justify-content: flex-end;
-    min-width: 38px;
+    min-width: 40px;
     padding: 0 4px 0 0;
   }
 

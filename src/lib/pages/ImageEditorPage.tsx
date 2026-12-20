@@ -26,33 +26,33 @@ export default function ImageEditorPage() {
 
   return (
     <section class="flex min-h-0 flex-1 flex-col bg-surface" aria-label="图像编辑">
-      <header class="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-line px-3">
+      <header class="flex h-11 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
         <div class="flex min-w-0 items-center gap-2">
-          <WandSparkles class="size-[15px] shrink-0 text-muted-foreground" strokeWidth={1.9} />
-          <h1 class="shrink-0 text-[13px] font-semibold text-foreground">图像编辑</h1>
+          <WandSparkles class="size-4 shrink-0 text-muted-foreground" strokeWidth={1.9} />
+          <h1 class="shrink-0 text-sm font-semibold leading-5 text-foreground">图像编辑</h1>
           <ModulePowerBadge id="imaging" />
         </div>
 
-        <div class="flex shrink-0 items-center gap-1.5">
+        <div class="flex shrink-0 items-center gap-2">
           <Show when={running()}>
-            <nav class="flex items-center gap-1.5" aria-label="图像编辑子模块">
+            <nav class="flex items-center gap-2" aria-label="图像编辑子模块">
               <For each={IMAGING_TOOLS}>
                 {(tool) => (
                   <Tooltip label={tool.label}>
                     <button
                       type="button"
                       class={cn(
-                        'grid size-8 place-items-center rounded-md border outline-none transition-colors',
+                        'grid size-8 place-items-center rounded-[4px] border outline-none transition-colors',
                         'focus-visible:ring-2 focus-visible:ring-ring/40',
                         active() === tool.id
-                          ? 'border-primary/55 bg-primary/[0.07] text-primary'
+                          ? 'border-ring bg-accent text-foreground'
                           : 'border-line text-muted-foreground hover:border-line-strong hover:text-foreground'
                       )}
                       aria-label={tool.label}
                       aria-current={active() === tool.id ? 'page' : undefined}
                       onClick={() => select(tool.id)}
                     >
-                      <Dynamic component={tool.icon} class="size-[15px]" strokeWidth={1.9} />
+                      <Dynamic component={tool.icon} class="size-4" strokeWidth={1.9} />
                     </button>
                   </Tooltip>
                 )}

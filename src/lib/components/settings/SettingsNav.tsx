@@ -8,23 +8,23 @@ export default function SettingsNav() {
   const active = () => preference.settingsSection
 
   return (
-    <aside class="flex w-[232px] shrink-0 flex-col border-r border-line" aria-label="设置分区">
-      <nav class="flex flex-col gap-0.5 p-2">
+    <aside class="flex w-52 shrink-0 flex-col" aria-label="设置分类">
+      <nav class="flex flex-col gap-1">
         <For each={SETTINGS_SECTIONS}>
           {(section) => (
             <button
               type="button"
               class={cn(
-                'flex h-8 w-full items-center gap-2.5 rounded-md px-2.5 text-[12.5px] outline-none transition-colors',
-                'focus-visible:ring-2 focus-visible:ring-ring/50',
+                'flex h-9 w-full items-center gap-2 rounded-[4px] px-3 text-left text-[13px] outline-none transition-colors',
+                'focus-visible:ring-2 focus-visible:ring-ring/30',
                 active() === section.id
-                  ? 'bg-primary/10 font-medium text-primary'
-                  : 'text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground'
+                  ? 'bg-accent font-medium text-foreground'
+                  : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground'
               )}
               aria-current={active() === section.id ? 'true' : undefined}
               onClick={() => rememberUsage({ settingsSection: section.id })}
             >
-              <Dynamic component={section.icon} class="size-[15px] shrink-0" strokeWidth={1.9} />
+              <Dynamic component={section.icon} class="size-4 shrink-0" strokeWidth={1.9} />
               <span class="truncate">{section.label}</span>
             </button>
           )}

@@ -88,14 +88,14 @@ export default function ModelStage() {
       aria-label="模型展示区"
     >
       <div
-        class="pointer-events-none absolute inset-x-0 top-0 h-[90px]"
+        class="pointer-events-none absolute inset-x-0 top-0 h-24"
         style="background: var(--stage-shade)"
       />
 
       <Show when={modelView.status === 'loading'}>
         <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div class="rounded-xl border border-[var(--stage-border)] bg-[var(--stage-panel)] px-4 py-3">
-            <div class="flex w-[184px] flex-col gap-1.5">
+          <div class="rounded-[4px] border border-[var(--stage-border)] bg-[var(--stage-panel)] px-4 py-3">
+            <div class="flex w-44 flex-col gap-2">
               <div class="flex items-center justify-between gap-3 text-[11px] tabular-nums text-muted-foreground">
                 <span class="truncate">正在载入模型</span>
                 <span class="shrink-0">{percent()}%</span>
@@ -113,15 +113,15 @@ export default function ModelStage() {
 
       <Show when={modelView.status === 'error'}>
         <div class="absolute inset-0 flex items-center justify-center px-6">
-          <div class="flex max-w-[320px] flex-col items-center gap-2 rounded-xl border border-[var(--stage-border)] bg-[var(--stage-panel)] px-5 py-4 text-center">
+          <div class="flex max-w-80 flex-col items-center gap-2 rounded-[4px] border border-[var(--stage-border)] bg-[var(--stage-panel)] px-4 py-4 text-center">
             <CircleX class="size-6 text-[var(--stage-label)]" strokeWidth={1.6} />
-            <p class="text-[12.5px] font-medium text-[var(--stage-title)]">无法载入该模型</p>
+            <p class="text-[13px] font-medium text-[var(--stage-title)]">无法载入该模型</p>
             <Show when={modelView.detail}>
               <p class="line-clamp-2 break-all text-[11px] leading-relaxed text-[var(--stage-detail)]">
                 {modelView.detail}
               </p>
             </Show>
-            <Button variant="outline" size="md" class="mt-1" onClick={() => void pickModel()}>
+            <Button variant="outline" size="sm" class="mt-1" onClick={() => void pickModel()}>
               重新选择
             </Button>
           </div>
@@ -129,8 +129,8 @@ export default function ModelStage() {
       </Show>
 
       <Show when={rows().length > 0}>
-        <div class="pointer-events-none absolute bottom-4 left-4 max-w-[320px] rounded-xl border border-[var(--stage-border)] bg-[var(--stage-panel)] px-3 py-2.5">
-          <div class="grid grid-cols-[14px_auto_1fr] items-center gap-x-2 gap-y-1.5 text-[11.5px] text-[var(--stage-label)]">
+        <div class="pointer-events-none absolute bottom-4 left-4 max-w-80 rounded-[4px] border border-[var(--stage-border)] bg-[var(--stage-panel)] px-3 py-2">
+          <div class="grid grid-cols-[14px_auto_1fr] items-center gap-x-2 gap-y-2 text-[12px] text-[var(--stage-label)]">
             <For each={rows()}>
               {(row) => (
                 <>
@@ -144,8 +144,8 @@ export default function ModelStage() {
         </div>
       </Show>
 
-      <div class="pointer-events-none absolute right-4 bottom-4 rounded-xl border border-[var(--stage-border)] bg-[var(--stage-panel)] px-3 py-2.5">
-        <ul class="flex flex-col gap-1.5 text-[11.5px] text-[var(--stage-label)]">
+      <div class="pointer-events-none absolute right-4 bottom-4 rounded-[4px] border border-[var(--stage-border)] bg-[var(--stage-panel)] px-3 py-2">
+        <ul class="flex flex-col gap-2 text-[12px] text-[var(--stage-label)]">
           <li class="flex items-center gap-2">
             <MousePointer2 class="size-3.5 shrink-0" strokeWidth={1.8} />
             <span>左键拖动</span>

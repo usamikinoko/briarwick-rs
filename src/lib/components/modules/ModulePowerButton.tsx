@@ -18,9 +18,9 @@ export function ModulePowerButton(props: { id: PowerModuleId; label: string }) {
       onClick={() => void toggleModulePower(props.id)}
     >
       {running() ? (
-        <PowerOff class="size-[15px]" strokeWidth={1.9} />
+        <PowerOff class="size-4" strokeWidth={1.9} />
       ) : (
-        <Power class="size-[15px]" strokeWidth={1.9} />
+        <Power class="size-4" strokeWidth={1.9} />
       )}
     </Button>
   )

@@ -6,7 +6,7 @@ import { SidebarNavItem } from './SidebarNavItem'
 
 export function SidebarNav(props: { items: readonly NavItem[]; label: string; class?: string }) {
   return (
-    <nav class={cn('flex flex-col gap-0.5', props.class)} aria-label={props.label}>
+    <nav class={cn('flex flex-col gap-1', props.class)} aria-label={props.label}>
       <For each={props.items}>
         {(item) => (
           <SidebarNavItem

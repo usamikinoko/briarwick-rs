@@ -42,7 +42,7 @@ export default function LogPruneButton() {
       disabled={busy()}
       onClick={() => void prune()}
     >
-      <Trash2 class="size-[14px]" strokeWidth={1.9} />
+      <Trash2 class="size-3.5" strokeWidth={1.9} />
     </Button>
   )
 }

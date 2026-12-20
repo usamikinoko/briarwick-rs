@@ -17,15 +17,15 @@ export default function PastebinList(props: {
   const activeId = () => props.activeId ?? null
 
   return (
-    <aside class="flex w-[248px] shrink-0 flex-col border-r border-line bg-surface" aria-label="贴文列表">
+    <aside class="flex w-52 shrink-0 flex-col border-r border-line bg-surface" aria-label="贴文列表">
       <div class="border-b border-line p-2">
         <div class="relative">
           <Search
-            class="pointer-events-none absolute left-2 top-1/2 size-[13px] -translate-y-1/2 text-muted-foreground/70"
+            class="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground/70"
             strokeWidth={1.9}
           />
           <input
-            class="h-7 w-full rounded-md border border-line bg-surface pl-7 pr-7 text-[12px] text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-line-strong focus:ring-2 focus:ring-ring/25"
+            class="h-8 w-full rounded-[4px] border border-line bg-surface pl-8 pr-8 text-[13px] text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-line-strong focus:ring-2 focus:ring-ring/25"
             placeholder="搜索标题或内容"
             value={props.query}
             aria-label="搜索贴文"
@@ -36,21 +36,21 @@ export default function PastebinList(props: {
           <Show when={props.query}>
             <button
               type="button"
-              class="absolute right-1 top-1/2 grid size-5 -translate-y-1/2 place-items-center rounded-[4px] text-muted-foreground/70 transition-colors hover:bg-foreground/[0.06] hover:text-foreground"
+              class="absolute right-1 top-1/2 grid size-5 -translate-y-1/2 place-items-center rounded-[4px] text-muted-foreground/70 transition-colors hover:bg-accent/60 hover:text-foreground"
               aria-label="清空搜索"
               onClick={() => props.onQuery('')}
             >
-              <X class="size-[12px]" strokeWidth={2.2} />
+              <X class="size-3" strokeWidth={2.2} />
             </button>
           </Show>
         </div>
       </div>
 
-      <div class="min-h-0 flex-1 overflow-y-auto p-1.5" role="listbox" aria-label="贴文">
+      <div class="min-h-0 flex-1 overflow-y-auto p-2" role="listbox" aria-label="贴文">
         <Show when={props.creating}>
-          <div class="mb-0.5 rounded-md border border-dashed border-line-strong/50 bg-muted/40 px-2 py-1.5">
-            <p class="truncate text-[12.5px] font-medium text-foreground">新贴文</p>
-            <p class="mt-0.5 text-[10.5px] text-muted-foreground">尚未保存</p>
+          <div class="mb-1 rounded-[4px] border border-dashed border-line-strong/50 bg-muted/40 px-2 py-2">
+            <p class="truncate text-[13px] font-medium text-foreground">新贴文</p>
+            <p class="mt-1 text-[11px] text-muted-foreground">尚未保存</p>
           </div>
         </Show>
 
@@ -59,33 +59,33 @@ export default function PastebinList(props: {
             <button
               type="button"
               class={cn(
-                'group mb-0.5 flex w-full flex-col gap-1 rounded-md px-2 py-1.5 text-left outline-none transition-colors',
-                entry.id === activeId() ? 'bg-accent' : 'hover:bg-foreground/[0.045]'
+                'group mb-1 flex w-full flex-col gap-1 rounded-[4px] px-2 py-2 text-left outline-none transition-colors',
+                entry.id === activeId() ? 'bg-accent' : 'hover:bg-accent/60'
               )}
               role="option"
               aria-selected={entry.id === activeId()}
               onClick={() => props.onSelect(entry.id)}
               onContextMenu={(event) => props.onMenu(entry, event)}
             >
-              <span class="flex w-full items-center gap-1.5">
-                <span class="min-w-0 flex-1 truncate text-[12.5px] font-medium text-foreground">
+              <span class="flex w-full items-center gap-2">
+                <span class="min-w-0 flex-1 truncate text-[13px] font-medium text-foreground">
                   {entry.title}
                 </span>
                 <Show when={entry.pinned}>
-                  <Pin class="size-3 shrink-0 text-primary/70" strokeWidth={2} />
+                  <Pin class="size-3 shrink-0 text-foreground/70" strokeWidth={2} />
                 </Show>
               </span>
 
-              <span class="flex w-full items-center gap-1.5">
+              <span class="flex w-full items-center gap-2">
                 <span
                   class={cn(
-                    'rounded border px-1 py-px text-[9.5px] leading-none',
+                    'rounded border px-1 py-px text-[11px] leading-none',
                     KIND_META[entry.kind].badge
                   )}
                 >
                   {KIND_META[entry.kind].label}
                 </span>
-                <span class="truncate text-[10px] text-muted-foreground">
+                <span class="truncate text-[11px] text-muted-foreground">
                   {formatRelative(entry.updatedAt)}
                 </span>
               </span>
@@ -94,7 +94,7 @@ export default function PastebinList(props: {
         </For>
 
         <Show when={props.entries.length === 0}>
-          <p class="px-2 py-8 text-center text-[11.5px] leading-relaxed text-muted-foreground">
+          <p class="px-2 py-8 text-center text-[12px] leading-relaxed text-muted-foreground">
             {props.query ? '没有匹配的贴文' : '还没有贴文，点右上角「新建」'}
           </p>
         </Show>

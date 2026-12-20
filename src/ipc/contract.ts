@@ -281,6 +281,7 @@ export type ThemeMode = 'light' | 'dark'
  * 亮色基准保证压在纯白按钮上时白字仍可读；暗色下由渲染层自动提亮。
  */
 export const PRIMARY_COLORS = [
+  { id: 'neutral', name: '中性', value: '0 0% 41%' },
   { id: 'red', name: '红', value: '0 70% 52%' },
   { id: 'orange', name: '橙', value: '24 82% 48%' },
   { id: 'yellow', name: '黄', value: '43 88% 42%' },
@@ -291,7 +292,7 @@ export const PRIMARY_COLORS = [
 ] as const
 
 /** 默认主题色：与外观分区的蓝色一致。 */
-export const DEFAULT_PRIMARY_COLOR = '232 72% 52%'
+export const DEFAULT_PRIMARY_COLOR = '0 0% 41%'
 
 /** 设置页左侧导航的分区。 */
 export type SettingsSectionId =

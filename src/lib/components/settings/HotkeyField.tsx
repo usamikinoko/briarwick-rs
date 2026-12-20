@@ -32,11 +32,11 @@ export default function HotkeyField(props: { id: string; label: string }) {
     <button
       type="button"
       class={cn(
-        'h-7 w-[104px] shrink-0 rounded-md border bg-surface px-2 text-[11.5px] tabular-nums outline-none transition-colors',
+        'h-8 w-28 shrink-0 rounded-[4px] border bg-surface px-2 text-[12px] tabular-nums outline-none transition-colors',
         listening()
-          ? 'border-primary/60 bg-primary/[0.06] text-primary'
-          : 'border-line text-foreground hover:border-line-strong focus-visible:border-line-strong focus-visible:ring-2 focus-visible:ring-ring/25',
-        !listening() && !chord() && 'text-muted-foreground/60'
+          ? 'border-ring bg-accent text-foreground ring-2 ring-ring/15'
+          : 'border-line text-foreground hover:border-line-strong focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15',
+        !listening() && !chord() && 'text-muted-foreground'
       )}
       aria-label={`${props.label}快捷键`}
       onClick={() => setListening(true)}

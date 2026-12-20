@@ -42,13 +42,13 @@ export default function NotesWorkspace(props: {
                   class="size-8 text-muted-foreground/40"
                   strokeWidth={1.4}
                 />
-                <p class="text-[12.5px] text-muted-foreground">
+                <p class="text-[13px] text-muted-foreground">
                   {props.store.reason === 'no-root'
                     ? `还没有设置${props.store.label}目录`
                     : '目录不存在或无法访问'}
                 </p>
                 <Show when={props.store.reason === 'no-root'}>
-                  <Button variant="outline" size="md" onClick={() => route.go('settings')}>
+                  <Button variant="outline" size="sm" onClick={() => route.go('settings')}>
                     前往设置
                   </Button>
                 </Show>
@@ -65,8 +65,8 @@ export default function NotesWorkspace(props: {
                     strokeWidth={1.3}
                   />
                   <div>
-                    <p class="text-[13px] font-medium text-foreground">{props.title}</p>
-                    <p class="mx-auto mt-1 max-w-[320px] text-[11.5px] leading-relaxed text-muted-foreground">
+                    <p class="text-sm font-medium text-foreground">{props.title}</p>
+                    <p class="mx-auto mt-1 max-w-80 text-[13px] leading-5 text-muted-foreground">
                       {props.hint}
                     </p>
                   </div>

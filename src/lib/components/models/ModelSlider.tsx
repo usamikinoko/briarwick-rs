@@ -8,7 +8,7 @@ export default function ModelSlider(props: {
   onChange: (next: number) => void
 }) {
   return (
-    <div class="flex h-8 w-[132px] shrink-0 items-center gap-1.5 rounded-md border border-line bg-surface px-2.5">
+    <div class="flex h-8 w-32 shrink-0 items-center gap-2 rounded-[4px] border border-line bg-surface px-3">
       <input
         type="range"
         class="h-8 min-w-0 flex-1 cursor-pointer accent-primary outline-none"
@@ -19,7 +19,7 @@ export default function ModelSlider(props: {
         aria-label={props.ariaLabel}
         onInput={(event) => props.onChange(Number(event.currentTarget.value))}
       />
-      <span class="w-7 shrink-0 text-right font-mono text-[10.5px] tabular-nums text-muted-foreground">
+      <span class="w-8 shrink-0 text-right font-mono text-[12px] tabular-nums text-muted-foreground">
         {props.value}
         {props.suffix ?? ''}
       </span>

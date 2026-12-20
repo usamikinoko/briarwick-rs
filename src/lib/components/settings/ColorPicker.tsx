@@ -81,12 +81,12 @@ export default function ColorPicker(props: {
 
   return (
     <div
-      class="fixed inset-0 z-overlay flex items-center justify-center bg-foreground/15 backdrop-blur-[2px]"
+      class="fixed inset-0 z-overlay flex items-center justify-center bg-black/30 backdrop-blur-[2px]"
       role="presentation"
       onClick={(event) => event.target === event.currentTarget && props.oncancel()}
     >
       <div
-        class="w-[300px] rounded-xl border border-line bg-surface p-4 shadow-xl shadow-black/10"
+        class="w-72 rounded-[4px] border border-line bg-surface p-4 shadow-floating"
         role="dialog"
         aria-label="自定义主题色"
       >
@@ -96,7 +96,7 @@ export default function ColorPicker(props: {
           ref={(el) => {
             box = el
           }}
-          class="relative mt-3 h-40 w-full cursor-crosshair touch-none rounded-md"
+          class="relative mt-3 h-40 w-full cursor-crosshair touch-none rounded-[4px]"
           style={`background:
         linear-gradient(to top, #000, hsl(0 0% 0% / 0)),
         linear-gradient(to right, #fff, hsl(0 0% 100% / 0)),
@@ -145,13 +145,13 @@ export default function ColorPicker(props: {
           ></span>
         </div>
 
-        <div class="mt-4 flex items-center gap-2.5">
+        <div class="mt-4 flex items-center gap-3">
           <span
-            class="size-8 shrink-0 rounded-md border border-line"
+            class="size-8 shrink-0 rounded-[4px] border border-line"
             style={`background: ${hex()}`}
           ></span>
           <input
-            class="h-8 w-[118px] min-w-0 rounded-md border border-line bg-surface px-2 font-mono text-[11.5px] uppercase tabular-nums text-foreground outline-none transition-colors placeholder:text-muted-foreground/50 focus-visible:border-line-strong focus-visible:ring-2 focus-visible:ring-ring/25"
+            class="h-9 w-28 min-w-0 rounded-[4px] border border-line bg-surface px-3 font-mono text-[13px] uppercase tabular-nums text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15"
             value={draft()}
             aria-label="十六进制色号"
             placeholder="#66CCFF"
@@ -170,14 +170,14 @@ export default function ColorPicker(props: {
               confirm()
             }}
           />
-          <p class="min-w-0 truncate text-[10.5px] text-muted-foreground">3 位或 6 位</p>
+          <p class="min-w-0 truncate text-[12px] leading-4 text-muted-foreground">3 位或 6 位</p>
         </div>
 
         <div class="mt-4 flex justify-end gap-2">
-          <Button variant="outline" size="md" class="min-w-[60px]" onClick={props.oncancel}>
+          <Button variant="outline" size="sm" class="min-w-16 px-4" onClick={props.oncancel}>
             取消
           </Button>
-          <Button variant="solid" size="md" class="min-w-[60px]" onClick={confirm}>
+          <Button variant="solid" size="sm" class="min-w-16 px-4" onClick={confirm}>
             确定
           </Button>
         </div>

@@ -58,10 +58,10 @@ export default function NotesTabs(props: { store: NotesStore }) {
           return (
             <div
               class={cn(
-                'group flex h-8 shrink-0 items-center gap-1 rounded-md pl-2.5 pr-1 text-[12px] transition-colors',
+                'group flex h-8 shrink-0 items-center gap-1 rounded-[4px] pl-3 pr-1 text-[13px] transition-colors',
                 active()
-                  ? 'bg-primary/[0.09] font-medium text-primary'
-                  : 'text-muted-foreground hover:bg-foreground/[0.045] hover:text-foreground',
+                  ? 'bg-accent font-medium text-foreground'
+                  : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground',
                 dragging() === tab.path && 'opacity-55'
               )}
             >
@@ -84,13 +84,13 @@ export default function NotesTabs(props: { store: NotesStore }) {
 
               <button
                 class={cn(
-                  'grid size-[18px] shrink-0 place-items-center rounded-[4px] text-muted-foreground/50 opacity-0 transition-all hover:bg-foreground/[0.08] hover:text-foreground group-hover:opacity-100 focus-visible:opacity-100',
+                  'grid size-5 shrink-0 place-items-center rounded-[4px] text-muted-foreground/50 opacity-0 transition-all hover:bg-accent/60 hover:text-foreground group-hover:opacity-100 focus-visible:opacity-100',
                   active() && 'opacity-100'
                 )}
                 aria-label={`关闭 ${tab.name}`}
                 onClick={() => void props.store.close(tab.path)}
               >
-                <X class="size-[12px]" strokeWidth={2} />
+                <X class="size-3" strokeWidth={2} />
               </button>
             </div>
           )

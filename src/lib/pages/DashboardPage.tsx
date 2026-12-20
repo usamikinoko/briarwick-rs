@@ -85,10 +85,10 @@ export default function DashboardPage() {
 
   return (
     <section class="flex min-h-0 flex-1 flex-col bg-surface" aria-label="全量看板">
-      <header class="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-line px-4">
+      <header class="flex h-11 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
         <div class="flex min-w-0 items-center gap-2">
-          <LayoutDashboard class="size-[15px] shrink-0 text-muted-foreground" strokeWidth={1.9} />
-          <h1 class="shrink-0 text-[13px] font-semibold text-foreground">全量看板</h1>
+          <LayoutDashboard class="size-4 shrink-0 text-muted-foreground" strokeWidth={1.9} />
+          <h1 class="shrink-0 text-sm font-semibold leading-5 text-foreground">全量看板</h1>
           <Show when={collectedAt() > 0}>
             <span class="truncate text-[11px] text-muted-foreground">
               上次统计 {formatStamp(collectedAt())}
@@ -96,7 +96,7 @@ export default function DashboardPage() {
           </Show>
         </div>
 
-        <div class="flex shrink-0 items-center gap-1.5">
+        <div class="flex shrink-0 items-center gap-2">
           <Button
             variant="outline"
             size="icon"
@@ -107,7 +107,7 @@ export default function DashboardPage() {
             onClick={() => void recollect()}
           >
             <RefreshCw
-              class={`size-[14px] ${dashboard.collecting ? 'animate-spin' : ''}`}
+              class={`size-3.5 ${dashboard.collecting ? 'animate-spin' : ''}`}
               strokeWidth={1.9}
             />
           </Button>
@@ -120,10 +120,10 @@ export default function DashboardPage() {
                 class={cn(buttonVariants({ variant: 'outline', size: 'icon' }), 'size-8 shrink-0')}
                 aria-label="选择展示内容"
               >
-                <Ellipsis class="size-[15px]" strokeWidth={1.9} />
+                <Ellipsis class="size-4" strokeWidth={1.9} />
               </DropdownMenu.Trigger>
             </Tooltip>
-            <DropdownMenu.Content align="end" class="w-[136px]">
+            <DropdownMenu.Content align="end" class="w-36">
               <For each={VIEWS}>
                 {(view) => (
                   <DropdownMenu.CheckboxItem
@@ -143,7 +143,7 @@ export default function DashboardPage() {
       <div class="min-h-0 flex-1 overflow-y-auto">
         <div
           class={cn(
-            'mx-auto flex w-full max-w-[1040px] flex-col gap-6 px-6 py-5',
+            'mx-auto flex w-full max-w-[980px] flex-col gap-6 px-6 py-8',
             empty() && 'h-full justify-center items-center'
           )}
         >
@@ -153,7 +153,7 @@ export default function DashboardPage() {
               <Show
                 when={ready()}
                 keyed
-                fallback={<p class="py-10 text-center text-[12px] text-muted-foreground">正在读取看板…</p>}
+                fallback={<p class="py-8 text-center text-[13px] text-muted-foreground">正在读取看板…</p>}
               >
                 {(info) => (
                   <Show
@@ -272,14 +272,14 @@ export default function DashboardPage() {
                   >
                     <div class="flex flex-col items-center gap-3 text-center">
                       <Inbox class="size-8 text-muted-foreground/40" strokeWidth={1.4} />
-                      <p class="text-[12.5px] text-muted-foreground">无可展示数据</p>
+                      <p class="text-[13px] text-muted-foreground">无可展示数据</p>
                     </div>
                   </Show>
                 )}
               </Show>
             }
           >
-            <p class="py-10 text-center text-[12px] text-muted-foreground">
+            <p class="py-8 text-center text-[13px] text-muted-foreground">
               看板数据读取失败，稍后再试或点右上角重新统计。
             </p>
           </Show>

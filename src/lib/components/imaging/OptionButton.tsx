@@ -14,11 +14,11 @@ export function OptionButton(props: {
     <button
       type="button"
       class={cn(
-        'flex h-8 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-md border px-2.5 text-[12.5px] font-medium outline-none transition-colors',
-        'focus-visible:ring-2 focus-visible:ring-ring/25',
+        'flex h-8 min-w-0 flex-1 items-center justify-center gap-2 rounded-[4px] border px-3 text-[13px] font-medium outline-none transition-colors',
+        'focus-visible:ring-2 focus-visible:ring-ring/30',
         props.active
-          ? 'border-primary/50 bg-primary/[0.08] text-primary'
-          : 'border-line bg-surface text-muted-foreground hover:border-line-strong hover:bg-foreground/[0.03] hover:text-foreground',
+          ? 'border-ring bg-accent text-foreground'
+          : 'border-line bg-surface text-muted-foreground hover:border-input hover:bg-accent/60 hover:text-foreground',
         props.class
       )}
       aria-pressed={props.active ?? false}

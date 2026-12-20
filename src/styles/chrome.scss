@@ -1,44 +1,35 @@
 @use './animations' as motion;
 
-// 窗口外框样式。
-// 布局与配色交给 Tailwind，这里只处理它表达不了的部分：
-// 原生拖拽区、跨进程窗口控件、以及需要精细控制的层级与过渡。
-
-$control-width: 46px;
-
 .titlebar {
-  // 整条标题栏默认是拖拽区，空白区域因此可以直接拖动窗口
   -webkit-app-region: drag;
-  background-image: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(0 0% 98%) 100%);
+  background-color: hsl(var(--background));
 
-  // 可交互元素必须退出拖拽区，否则点击会被窗口拖拽吞掉
   :is(button, a, input, select, textarea, [role='menu'], [data-no-drag]) {
     -webkit-app-region: no-drag;
   }
 }
 
-// 品牌图标：黑底火苗，亮色界面上需要一圈细边才不至于糊进白底
 .brand-mark {
   display: block;
   flex-shrink: 0;
   overflow: hidden;
-  border-radius: 6px;
-  box-shadow:
-    0 0 0 1px hsl(0 0% 82%),
-    0 1px 2px hsl(0 0% 40% / 0.18);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px hsl(var(--line)), 0 1px 2px hsl(0 0% 40% / 0.12);
 }
 
 .titlebar__divider {
   width: 1px;
   height: 12px;
-  margin-inline: 5px;
+  margin-inline: 4px;
   background-color: hsl(var(--line));
 }
 
 .win-control {
   display: grid;
   place-items: center;
-  width: $control-width;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
   color: hsl(var(--muted-foreground));
   transition:
     color motion.$duration-quick ease,
@@ -46,31 +37,30 @@ $control-width: 46px;
 
   &:hover {
     color: hsl(var(--foreground));
-    background-color: hsl(var(--foreground) / 0.07);
+    background-color: hsl(var(--accent));
   }
 
   &:active {
-    background-color: hsl(var(--foreground) / 0.12);
+    background-color: hsl(var(--accent) / 0.8);
   }
 
   &:focus-visible {
-    outline: 2px solid hsl(var(--ring) / 0.7);
+    outline: 2px solid hsl(var(--ring) / 0.5);
     outline-offset: -2px;
   }
 
-  // 关闭键沿用系统语义：悬停即染红，避免误点
   &--close:hover {
-    color: #fff;
-    background-color: hsl(358 68% 50%);
+    color: hsl(var(--destructive-foreground));
+    background-color: hsl(var(--destructive));
   }
 
   &--close:active {
-    color: #fff;
-    background-color: hsl(358 68% 44%);
+    color: hsl(var(--destructive-foreground));
+    background-color: hsl(var(--destructive) / 0.9);
   }
 
   &--close:focus-visible {
-    outline-color: hsl(358 68% 58%);
+    outline-color: hsl(var(--destructive) / 0.5);
   }
 }
 
@@ -79,20 +69,17 @@ $control-width: 46px;
   border-top: 1px solid hsl(var(--line));
 }
 
-// 悬浮提示：深色小气泡，贴着控件出现，上下方向由 action 运行时判定
 .bw-tip {
   position: fixed;
   z-index: 60;
   max-width: 260px;
-  padding: 5px 9px;
-  border-radius: 7px;
+  padding: 4px 8px;
+  border-radius: 4px;
   background-color: hsl(var(--tip) / 0.97);
-  box-shadow:
-    0 6px 18px hsl(0 0% 12% / 0.2),
-    0 0 0 1px hsl(var(--tip) / 0.9);
+  box-shadow: 0 4px 10px -4px hsl(0 0% 0% / 0.18), 0 0 0 1px hsl(var(--tip) / 0.9);
   color: hsl(var(--tip-foreground));
-  font-size: 11.5px;
-  line-height: 1.45;
+  font-size: 12px;
+  line-height: 16px;
   text-align: center;
   pointer-events: none;
   opacity: 0;
@@ -103,7 +90,6 @@ $control-width: 46px;
   &::after {
     content: '';
     position: absolute;
-    /* 箭头位置由脚本按控件中心算出，贴边内收时也不会指偏 */
     left: var(--tip-arrow-x, 50%);
     width: 0;
     height: 0;
@@ -135,42 +121,8 @@ $control-width: 46px;
   }
 }
 
-// 主区域滚动条：细、淡、悬停才明显，不抢内容的注意力
-* {
-  scrollbar-width: thin;
-  scrollbar-color: hsl(var(--line-strong) / 0.55) transparent;
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: hsl(var(--line-strong) / 0.5);
-  border: 3px solid transparent;
-  border-radius: 999px;
-  background-clip: content-box;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background-color: hsl(var(--line-strong) / 0.8);
-}
-
-// 暗色下的外框：标题栏单独覆盖一层，状态栏沿用令牌纯色
 html[data-theme='dark'] {
-  .titlebar {
-    background-image: linear-gradient(180deg, hsl(0 0% 16%) 0%, hsl(0 0% 11%) 100%);
-  }
-
-  // 黑底火苗在深色界面上不需要那一圈浅边，换成一点内发光般的描边
   .brand-mark {
-    box-shadow:
-      0 0 0 1px hsl(0 0% 32%),
-      0 1px 3px hsl(0 0% 0% / 0.55);
+    box-shadow: 0 0 0 1px hsl(var(--line)), 0 1px 3px hsl(0 0% 0% / 0.45);
   }
 }

@@ -21,7 +21,7 @@ export default function SettingsRange(props: {
         aria-label={props.ariaLabel}
         onInput={(event) => props.onchange(Number(event.currentTarget.value))}
       />
-      <span class="w-11 shrink-0 text-right font-mono text-[11.5px] tabular-nums text-muted-foreground">
+      <span class="w-11 shrink-0 text-right font-mono text-[12px] tabular-nums text-muted-foreground">
         {props.value}
         {unit()}
       </span>

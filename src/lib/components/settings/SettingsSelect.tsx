@@ -14,18 +14,18 @@ export default function SettingsSelect(props: {
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger
-        class="flex h-8 w-[152px] shrink-0 items-center justify-between gap-2 rounded-md border border-line bg-surface pl-2.5 pr-2 text-[12px] text-foreground outline-none transition-colors hover:border-line-strong focus-visible:border-line-strong focus-visible:ring-2 focus-visible:ring-ring/25"
+        class="flex h-9 w-40 shrink-0 items-center justify-between gap-2 rounded-[4px] border border-line bg-surface pl-3 pr-2 text-[13px] leading-5 text-foreground outline-none transition-colors hover:border-line-strong focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15 data-[expanded]:border-ring data-[expanded]:ring-2 data-[expanded]:ring-ring/15"
         aria-label={props.ariaLabel}
       >
         <span class="truncate">{current().name}</span>
-        <ChevronDown class="size-3.5 shrink-0 text-muted-foreground/70" strokeWidth={1.9} />
+        <ChevronDown class="size-3.5 shrink-0 text-muted-foreground" strokeWidth={1.9} />
       </DropdownMenu.Trigger>
 
-      <DropdownMenu.Content class="min-w-[152px]">
+      <DropdownMenu.Content class="min-w-40">
         <For each={props.options}>
           {(option) => (
             <DropdownMenu.Item
-              class="justify-between gap-3 px-2.5"
+              class="justify-between gap-3"
               onSelect={() => props.onchange(option.id)}
             >
               <span>{option.name}</span>

@@ -29,9 +29,7 @@ export function ContextMenu() {
   createEffect(() => {
     if (!contextMenu.open) return
     const close = (event: Event) => {
-      if (event instanceof KeyboardEvent) {
-        if (event.key === 'Escape') contextMenu.hide()
-      }
+      if (event instanceof KeyboardEvent && event.key === 'Escape') contextMenu.hide()
     }
     const onResize = () => contextMenu.hide()
     window.addEventListener('keydown', close)
@@ -58,7 +56,7 @@ export function ContextMenu() {
           <div
             ref={panel}
             class={cn(
-              'fixed z-[69] min-w-[152px] overflow-hidden rounded-xl border border-line bg-popover p-1.5 shadow-xl shadow-black/15',
+              'fixed z-[69] min-w-[148px] overflow-hidden rounded-[4px] border border-line bg-popover p-1 text-popover-foreground shadow-floating',
               !placed() && 'invisible'
             )}
             style={{ left: `${position().left}px`, top: `${position().top}px` }}
@@ -74,8 +72,8 @@ export function ContextMenu() {
                     role="menuitem"
                     disabled={item.disabled}
                     class={cn(
-                      'flex h-7 w-full items-center gap-2 rounded-lg px-2 text-left text-[12.5px] leading-none text-popover-foreground transition-colors hover:bg-accent hover:text-accent-foreground',
-                      item.disabled && 'pointer-events-none opacity-45'
+                      'flex h-8 w-full items-center gap-2 rounded-[4px] px-2 text-left text-[13px] leading-none text-popover-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent',
+                      item.disabled && 'pointer-events-none opacity-50'
                     )}
                     onClick={() => {
                       if (item.disabled) return
@@ -84,9 +82,9 @@ export function ContextMenu() {
                     }}
                   >
                     {Icon ? (
-                      <Icon class="size-[13px] shrink-0 text-muted-foreground" strokeWidth={1.9} />
+                      <Icon class="size-3.5 shrink-0 text-muted-foreground" strokeWidth={1.9} />
                     ) : (
-                      <span class="size-[13px] shrink-0" aria-hidden="true" />
+                      <span class="size-3.5 shrink-0" aria-hidden="true" />
                     )}
                     <span class="truncate">{item.label}</span>
                   </button>

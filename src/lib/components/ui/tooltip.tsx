@@ -21,13 +21,13 @@ export function Tooltip(props: {
 
   return (
     <Show when={label()} fallback={props.children}>
-      <KTooltip placement={placement()} gutter={7} openDelay={320} closeDelay={0}>
+      <KTooltip placement={placement()} gutter={4} openDelay={300} closeDelay={0}>
         <KTooltip.Trigger as="span" class={cn('inline-flex', props.class)}>
           {props.children}
         </KTooltip.Trigger>
         <KTooltip.Portal>
           <KTooltip.Content
-            class="z-[90] max-w-[260px] rounded-lg bg-tip px-2.5 py-1.5 text-[11.5px] leading-relaxed text-tip-foreground shadow-lg outline-none"
+            class="z-[90] max-w-[260px] rounded-[4px] bg-tip px-2 py-1 text-[12px] leading-4 text-tip-foreground shadow-floating outline-none"
             style={{ 'transform-origin': 'var(--kb-popper-content-transform-origin)' }}
           >
             {label()}

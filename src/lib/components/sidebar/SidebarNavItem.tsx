@@ -68,13 +68,13 @@ export function SidebarNavItem(props: { item: NavItem; active: boolean; onClick:
       <button
         type="button"
         class={cn(
-          'relative flex h-8 w-full items-center gap-2.5 rounded-lg text-[12.5px] outline-none transition-colors',
-          'focus-visible:ring-2 focus-visible:ring-ring/50',
-          sidebar.collapsed ? 'justify-center px-0' : 'px-2.5',
+          'relative flex h-8 w-full items-center gap-2 rounded-[4px] text-[13px] outline-none transition-colors',
+          'focus-visible:ring-2 focus-visible:ring-ring/40',
+          sidebar.collapsed ? 'justify-center px-0' : 'px-3',
           open()
             ? props.active
-              ? 'bg-primary/10 font-medium text-primary'
-              : 'text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground'
+              ? 'bg-accent font-medium text-foreground'
+              : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground'
             : 'cursor-default text-muted-foreground/40'
         )}
         aria-label={props.item.label}
@@ -88,7 +88,7 @@ export function SidebarNavItem(props: { item: NavItem; active: boolean; onClick:
       >
         <Show when={props.item.icon}>{(icon) => {
           const I = icon()
-          return <I class="size-[15px] shrink-0" strokeWidth={1.9} />
+          return <I class="size-4 shrink-0" strokeWidth={1.9} />
         }}</Show>
         {!sidebar.collapsed && <span class="min-w-0 flex-1 truncate text-left">{props.item.label}</span>}
       </button>

@@ -30,14 +30,14 @@ export default function SettingsPage() {
   return (
     <section class="flex min-h-0 flex-1 flex-col bg-surface" aria-label="设置">
       <header class="flex h-11 shrink-0 items-center border-b border-line px-4">
-        <h1 class="text-[13px] font-semibold text-foreground">设置</h1>
+        <h1 class="text-sm font-semibold leading-5 text-foreground">设置</h1>
       </header>
 
-      <div class="flex min-h-0 flex-1">
-        <SettingsNav />
+      <div class="min-h-0 flex-1 overflow-y-auto">
+        <div class="mx-auto flex w-full max-w-[980px] items-start gap-8 px-6 py-8">
+          <SettingsNav />
 
-        <div class="min-h-0 flex-1 overflow-y-auto">
-          <div class="mx-auto flex w-full max-w-[620px] flex-col gap-5 px-6 py-6">
+          <div class="flex min-w-0 flex-1 flex-col gap-6">
             <Switch fallback={<SectionPlaceholder title={sectionLabel(section())} />}>
               <Match when={section() === 'general'}>
                 <GeneralSection />
@@ -69,7 +69,7 @@ export default function SettingsPage() {
         <footer class="flex h-14 shrink-0 items-center justify-between gap-4 border-t border-line px-4">
           <p
             class={cn(
-              'text-[11.5px]',
+              'text-[13px] leading-5',
               saveState() === 'error' ? 'text-destructive' : 'text-muted-foreground'
             )}
             aria-live="polite"
@@ -82,8 +82,8 @@ export default function SettingsPage() {
           <div class="flex items-center gap-2">
             <Button
               variant="outline"
-              size="md"
-              class="min-w-[68px]"
+              size="sm"
+              class="min-w-16 px-4"
               disabled={!dirty()}
               onClick={cancelDraft}
             >
@@ -91,8 +91,8 @@ export default function SettingsPage() {
             </Button>
             <Button
               variant="solid"
-              size="md"
-              class="min-w-[68px]"
+              size="sm"
+              class="min-w-16 px-4"
               disabled={!dirty() || saveState() === 'saving'}
               onClick={() => void commitDraft()}
             >

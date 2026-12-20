@@ -60,7 +60,7 @@ export default function AttachmentCleanup(props: { scope: NoteScope }) {
   }
 
   return (
-    <Button variant="outline" size="md" disabled={busy()} onClick={() => void run()}>
+    <Button variant="outline" size="sm" disabled={busy()} onClick={() => void run()}>
       {busy() ? '正在检查…' : '检查并清理'}
     </Button>
   )

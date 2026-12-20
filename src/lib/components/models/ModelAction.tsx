@@ -17,14 +17,14 @@ export default function ModelAction(props: {
       size="icon"
       class={cn(
         'size-8',
-        props.active && 'bg-primary/[0.09] text-primary hover:bg-primary/[0.14] hover:text-primary'
+        props.active && 'bg-accent text-foreground hover:bg-accent/80 hover:text-foreground'
       )}
       aria-pressed={props.pressed}
       tooltip={props.label}
       disabled={props.disabled ?? false}
       onClick={() => props.onClick()}
     >
-      <Dynamic component={props.icon} class="size-[15px]" strokeWidth={1.9} />
+      <Dynamic component={props.icon} class="size-4" strokeWidth={1.9} />
     </Button>
   )
 }

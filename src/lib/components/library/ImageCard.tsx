@@ -81,7 +81,7 @@ export default function ImageCard(props: {
       tabindex="0"
       aria-label={`查看 ${props.image.name}`}
       class={cn(
-        'group relative cursor-pointer overflow-hidden rounded-lg border border-line bg-muted/30 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50',
+        'group relative cursor-pointer overflow-hidden rounded-[4px] border border-line bg-muted/30 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50',
         props.masonry ? 'w-full' : 'aspect-square',
         dragging() && 'opacity-40'
       )}

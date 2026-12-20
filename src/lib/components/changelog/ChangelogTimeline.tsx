@@ -4,7 +4,7 @@ import ChangelogDayGroup from './ChangelogDayGroup'
 
 export default function ChangelogTimeline(props: { days: readonly ChangelogDay[] }) {
   return (
-    <div class="flex flex-col gap-7">
+    <div class="flex flex-col gap-6">
       <For each={props.days}>{(day) => <ChangelogDayGroup day={day} />}</For>
     </div>
   )

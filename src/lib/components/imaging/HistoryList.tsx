@@ -15,16 +15,16 @@ export function HistoryList(props: {
   }
 
   return (
-    <div class="flex flex-col gap-0.5">
+    <div class="flex flex-col gap-1">
       <Show when={props.items.length === 0}>
-        <p class="px-1 py-1.5 text-[11px] text-muted-foreground/60">还没有上传记录</p>
+        <p class="px-2 py-2 text-[12px] leading-4 text-muted-foreground">还没有上传记录</p>
       </Show>
 
       <For each={props.items}>
         {(item) => (
           <button
             type="button"
-            class="flex items-center gap-2 rounded-md px-1 py-1 text-left outline-none transition-colors hover:bg-foreground/5 focus-visible:bg-foreground/5"
+            class="flex items-center gap-2 rounded-[4px] p-2 text-left outline-none transition-colors hover:bg-accent/60 focus-visible:bg-accent/60"
             onClick={() => props.onOpen(item.id)}
             onContextMenu={(event) => onMenu(event, item.id)}
           >
@@ -35,8 +35,8 @@ export function HistoryList(props: {
               draggable={false}
             />
             <span class="flex min-w-0 flex-col">
-              <span class="truncate text-[11.5px] tabular-nums text-foreground">{item.width}×{item.height}</span>
-              <span class="truncate text-[10.5px] tabular-nums text-muted-foreground/80">{shortDate(item.at)}</span>
+              <span class="truncate text-[13px] tabular-nums text-foreground">{item.width}×{item.height}</span>
+              <span class="truncate text-[12px] tabular-nums text-muted-foreground">{shortDate(item.at)}</span>
             </span>
           </button>
         )}

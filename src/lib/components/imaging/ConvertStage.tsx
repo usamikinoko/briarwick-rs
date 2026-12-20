@@ -75,13 +75,13 @@ export default function ConvertStage(props: { session: ConvertSession }) {
       <Show when={!picture()}>
         <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2">
           <ImagePlus class="size-8 text-muted-foreground/25" strokeWidth={1.4} />
-          <p class="text-[12.5px] text-muted-foreground/70">还没有图像</p>
+          <p class="text-[13px] text-muted-foreground/70">还没有图像</p>
         </div>
       </Show>
 
       <Show when={props.session.busy}>
         <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div class="rounded-lg border border-line bg-surface/95 px-4 py-3 shadow-sm">
+          <div class="rounded-[4px] border border-line bg-surface/95 px-4 py-3 shadow-sm">
             <ProgressBar value={props.session.progress} label="正在转换格式" />
           </div>
         </div>

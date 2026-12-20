@@ -46,7 +46,7 @@ export default function UpscalePanel(props: { session: UpscaleSession }) {
         <div class="flex gap-2">
           <Button
             variant="outline"
-            size="md"
+            size="sm"
             class="flex-1"
             disabled={props.session.busy}
             onClick={() => picker?.click()}
@@ -56,7 +56,7 @@ export default function UpscalePanel(props: { session: UpscaleSession }) {
           </Button>
           <Button
             variant="outline"
-            size="md"
+            size="sm"
             class="flex-1"
             disabled={props.session.busy}
             onClick={() => void props.session.paste()}
@@ -89,7 +89,7 @@ export default function UpscalePanel(props: { session: UpscaleSession }) {
 
       <PanelSection title="输出">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[12.5px] text-muted-foreground">压缩体积</span>
+          <span class="text-[13px] text-muted-foreground">压缩体积</span>
           <Switch
             checked={params().compress}
             label="压缩体积"

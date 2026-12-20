@@ -26,53 +26,53 @@ function MessageBox(props: { item: MessageItem }) {
       <div class="min-h-0 overflow-hidden">
         <div
           class={cn(
-            'group relative mb-2 overflow-hidden rounded-xl border border-line bg-surface shadow-[0_2px_6px_rgba(0,0,0,0.06),0_8px_20px_-8px_rgba(0,0,0,0.14)]',
+            'group relative mb-2 overflow-hidden rounded-[4px] border border-line bg-surface px-3 py-2 shadow-floating',
             'transition-[opacity,transform] duration-200 ease-out',
-            shown() ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none translate-y-[6px] opacity-0'
+            shown() ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none translate-y-2 opacity-0'
           )}
         >
-          <div class="flex items-start gap-2.5 py-2.5 pl-3 pr-2">
-            <span class="mt-[1px] shrink-0">
+          <div class="flex items-start gap-2 pr-6">
+            <span class="mt-1 shrink-0">
               <Show
                 when={props.item.tone === 'success'}
                 fallback={
                   <Show
                     when={props.item.tone === 'error'}
-                    fallback={<Info class="size-[14px] text-muted-foreground" strokeWidth={2} />}
+                    fallback={<Info class="size-4 text-muted-foreground" strokeWidth={2} />}
                   >
-                    <CircleAlert class="size-[14px] text-destructive" strokeWidth={2} />
+                    <CircleAlert class="size-4 text-destructive" strokeWidth={2} />
                   </Show>
                 }
               >
-                <CircleCheck class="size-[14px] text-primary" strokeWidth={2} />
+                <CircleCheck class="size-4 text-foreground" strokeWidth={2} />
               </Show>
             </span>
             <div class="min-w-0 flex-1">
               <div class="flex items-baseline gap-2">
-                <p class="min-w-0 truncate text-[12.5px] font-medium text-foreground">{props.item.title}</p>
+                <p class="min-w-0 truncate text-[13px] font-medium leading-5 text-foreground">{props.item.title}</p>
                 <Show when={props.item.timing || props.item.elapsed > 0}>
-                  <span class="ml-auto shrink-0 font-mono text-[10.5px] tabular-nums text-muted-foreground">
+                  <span class="ml-auto shrink-0 font-mono text-[11px] tabular-nums leading-4 text-muted-foreground">
                     {elapsedText()}
                   </span>
                 </Show>
               </div>
               <Show when={props.item.description}>
-                <p class="mt-1 whitespace-pre-line break-words text-[11.5px] leading-[17px] text-muted-foreground">
+                <p class="mt-1 whitespace-pre-line break-words text-[12px] leading-4 text-muted-foreground">
                   {props.item.description}
                 </p>
               </Show>
             </div>
-            <button
-              type="button"
-              class="grid size-5 shrink-0 place-items-center rounded-md text-muted-foreground/60 opacity-0 transition-[opacity,background-color,color] duration-150 hover:bg-foreground/[0.06] hover:text-foreground group-hover:opacity-100 focus-visible:opacity-100"
-              aria-label="关闭提示"
-              onClick={() => dismissMessage(props.item.id)}
-            >
-              <X class="size-[12px]" strokeWidth={2.2} />
-            </button>
           </div>
+          <button
+            type="button"
+            class="absolute right-2 top-2 grid size-5 place-items-center rounded-[3px] text-muted-foreground opacity-0 outline-none transition hover:bg-accent hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/40 group-hover:opacity-100"
+            aria-label="关闭提示"
+            onClick={() => dismissMessage(props.item.id)}
+          >
+            <X class="size-3" strokeWidth={2.2} />
+          </button>
           <Show when={determinate() || props.item.duration > 0}>
-            <div class="absolute inset-x-0 bottom-0 h-[2px] bg-foreground/[0.07]">
+            <div class="absolute inset-x-0 bottom-0 h-1 bg-accent/60">
               <Show
                 when={determinate()}
                 fallback={
@@ -95,7 +95,7 @@ function MessageBox(props: { item: MessageItem }) {
 export function MessageStack() {
   return (
     <div
-      class="pointer-events-none fixed bottom-10 right-3 z-message flex w-[318px] flex-col items-stretch"
+      class="pointer-events-none fixed bottom-4 right-4 z-message flex w-80 max-w-[calc(100vw-32px)] flex-col items-stretch"
       role="region"
       aria-label="消息提示"
       aria-live="polite"

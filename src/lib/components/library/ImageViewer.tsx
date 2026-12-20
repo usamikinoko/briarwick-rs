@@ -139,7 +139,7 @@ export default function ImageViewer() {
         >
           <div class="absolute inset-0 bg-black/55" aria-hidden="true" onClick={() => imageViewer.close()} />
 
-          <div class="relative z-10 flex h-[82vh] w-[min(860px,88vw)] flex-col overflow-hidden rounded-xl border border-white/10 bg-surface shadow-2xl shadow-black/40">
+          <div class="relative z-10 flex h-[82vh] w-[min(860px,88vw)] flex-col overflow-hidden rounded-[4px] border border-white/10 bg-surface shadow-2xl shadow-black/40">
             <div
               class="relative min-h-0 flex-1 overflow-hidden bg-stage"
               role="img"
@@ -160,28 +160,28 @@ export default function ImageViewer() {
               />
             </div>
 
-            <div class="flex shrink-0 flex-col gap-2.5 border-t border-line bg-surface px-4 py-3">
+            <div class="flex shrink-0 flex-col gap-3 border-t border-line bg-surface px-4 py-3">
               <div class="flex items-center gap-3">
                 <p class="min-w-0 flex-1 truncate text-[13px] font-medium text-foreground">{current().name}</p>
-                <span class="shrink-0 font-mono text-[11.5px] tabular-nums text-muted-foreground">
+                <span class="shrink-0 font-mono text-[12px] tabular-nums text-muted-foreground">
                   {formatFileSize(current().size)}
                 </span>
               </div>
 
               <div class="flex items-center gap-2">
                 <Button variant="outline" size="icon" tooltip="打开图片位置" onClick={() => void revealInFolder()}>
-                  <FolderOpen class="size-[14px]" strokeWidth={1.9} />
+                  <FolderOpen class="size-3.5" strokeWidth={1.9} />
                 </Button>
                 <Button variant="outline" size="icon" tooltip="复制图像" onClick={() => void copy()}>
-                  <Copy class="size-[14px]" strokeWidth={1.9} />
+                  <Copy class="size-3.5" strokeWidth={1.9} />
                 </Button>
                 <Button variant="outline" size="icon" tooltip="图像复位" onClick={reset}>
-                  <RotateCcw class="size-[14px]" strokeWidth={1.9} />
+                  <RotateCcw class="size-3.5" strokeWidth={1.9} />
                 </Button>
 
                 <div class="ml-auto flex items-center gap-2">
                   <button
-                    class="grid size-6 shrink-0 place-items-center rounded-[4px] text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground disabled:opacity-40"
+                    class="grid size-6 shrink-0 place-items-center rounded-[4px] text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground disabled:opacity-40"
                     aria-label="缩小"
                     disabled={!canGoSmaller()}
                     onClick={() => nudge(-SCALE_STEP)}
@@ -201,7 +201,7 @@ export default function ImageViewer() {
                     }}
                   />
                   <button
-                    class="grid size-6 shrink-0 place-items-center rounded-[4px] text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground disabled:opacity-40"
+                    class="grid size-6 shrink-0 place-items-center rounded-[4px] text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground disabled:opacity-40"
                     aria-label="放大"
                     disabled={!canGoLarger()}
                     onClick={() => nudge(SCALE_STEP)}

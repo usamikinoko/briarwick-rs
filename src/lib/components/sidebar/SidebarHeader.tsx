@@ -10,15 +10,15 @@ export function SidebarHeader() {
     <div
       class={cn(
         'flex h-11 shrink-0 items-center border-b border-line',
-        sidebar.collapsed ? 'justify-center px-2' : 'gap-2.5 px-3'
+        sidebar.collapsed ? 'justify-center px-2' : 'gap-2 px-3'
       )}
     >
       {!sidebar.collapsed && (
         <>
-          <AppLogo class="size-7" />
+          <AppLogo class="size-6" />
           <div class="min-w-0 flex-1">
-            <p class="truncate text-[13px] font-semibold leading-tight text-foreground">{appConfig.name}</p>
-            <p class="mt-[3px] truncate font-mono text-[10px] leading-none tracking-tight text-muted-foreground">
+            <p class="truncate text-sm font-semibold leading-tight text-foreground">{appConfig.name}</p>
+            <p class="mt-1 truncate font-mono text-[11px] leading-none tracking-tight text-muted-foreground">
               v{appConfig.version}
             </p>
           </div>
@@ -33,9 +33,9 @@ export function SidebarHeader() {
         onClick={() => sidebar.toggle()}
       >
         {sidebar.collapsed ? (
-          <PanelLeftOpen class="size-[15px]" strokeWidth={1.9} />
+          <PanelLeftOpen class="size-4" strokeWidth={1.9} />
         ) : (
-          <PanelLeftClose class="size-[15px]" strokeWidth={1.9} />
+          <PanelLeftClose class="size-4" strokeWidth={1.9} />
         )}
       </Button>
     </div>

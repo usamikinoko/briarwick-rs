@@ -2,7 +2,7 @@ export function ProgressBar(props: { value?: number; label?: string }) {
   const percent = () => Math.round(Math.min(1, Math.max(0, props.value ?? 0)) * 100)
 
   return (
-    <div class="flex w-[184px] flex-col gap-1.5">
+    <div class="flex w-44 flex-col gap-2">
       <div class="flex items-center justify-between gap-3 text-[11px] tabular-nums text-muted-foreground">
         <span class="truncate">{props.label ?? '正在处理'}</span>
         <span class="shrink-0">{percent()}%</span>

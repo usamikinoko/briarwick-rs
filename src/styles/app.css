@@ -18,89 +18,81 @@
   font-display: swap;
 }
 
-/* 设计令牌：HSL 三元组，供 Tailwind 的 hsl(var(--x) / alpha) 组合使用。
-   亮色主题下 region 之间靠 --line 拉出对比：界面是纯白，主区域是浅灰，
-   分隔线取中性偏深的灰，既不刺眼又能一眼看清区块边界。 */
 @layer base {
   :root {
     color-scheme: light;
 
-    --background: 0 0% 96.5%;
-    --foreground: 0 0% 15%;
+    --background: 0 0% 94%;
+    --foreground: 0 0% 11%;
 
-    --surface: 0 0% 100%;
+    --surface: 0 0% 99%;
     --surface-raised: 0 0% 100%;
 
-    --line: 0 0% 75%;
-    --line-strong: 0 0% 58%;
+    --line: 0 0% 85%;
+    --line-strong: 0 0% 72%;
 
-    --muted: 0 0% 94%;
-    --muted-foreground: 0 0% 42%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 41%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 15%;
+    --popover-foreground: 0 0% 11%;
 
-    --primary: 232 72% 52%;
+    --primary: 0 0% 41%;
     --primary-foreground: 0 0% 100%;
 
-    --accent: 0 0% 93%;
-    --accent-foreground: 0 0% 15%;
+    --accent: 0 0% 87%;
+    --accent-foreground: 0 0% 9%;
 
-    --destructive: 358 68% 48%;
+    --destructive: 0 58% 54%;
     --destructive-foreground: 0 0% 100%;
 
-    /* 日志等级专用色：文字要压在纯白行底上，所以取值比标签底色更深 */
-    --info: 212 88% 42%;
-    --warn: 28 88% 33%;
+    --info: 212 72% 44%;
+    --warn: 28 80% 38%;
 
-    /* 悬浮气泡：深色底压在白界面之上，保持轻量而不抢注意力 */
-    --tip: 0 0% 20%;
+    --tip: 0 0% 16%;
     --tip-foreground: 0 0% 100%;
 
-    --ring: 232 72% 52%;
-    --radius: 0.625rem;
+    --ring: 0 0% 41%;
+    --radius: 0.25rem;
 
-    /* 编辑器光标与图像查看区的底色：前者要压在正文上，后者是中性的看片台 */
-    --caret: 0 0% 15%;
+    --caret: 0 0% 11%;
     --stage: 0 0% 94%;
   }
 
-  /* 暗色主题：只换令牌，组件一律走 hsl(var(--x))，不必逐处写两套样式 */
   html[data-theme='dark'] {
     color-scheme: dark;
 
     --background: 0 0% 9%;
-    --foreground: 0 0% 91%;
+    --foreground: 0 0% 93%;
 
-    --surface: 0 0% 12%;
+    --surface: 0 0% 13%;
     --surface-raised: 0 0% 15%;
 
-    --line: 0 0% 25%;
-    --line-strong: 0 0% 38%;
+    --line: 0 0% 20%;
+    --line-strong: 0 0% 30%;
 
-    --muted: 0 0% 17%;
-    --muted-foreground: 0 0% 62%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 60%;
 
     --popover: 0 0% 14%;
-    --popover-foreground: 0 0% 91%;
+    --popover-foreground: 0 0% 93%;
 
-    /* 主题色在深色底上要提亮，按钮文字反过来压深才有对比 */
-    --primary: 232 74% 68%;
-    --primary-foreground: 232 40% 12%;
+    --primary: 0 0% 66%;
+    --primary-foreground: 0 0% 10%;
 
-    --accent: 0 0% 19%;
-    --accent-foreground: 0 0% 91%;
+    --accent: 0 0% 18%;
+    --accent-foreground: 0 0% 96%;
 
-    --destructive: 358 60% 56%;
+    --destructive: 0 65% 62%;
     --destructive-foreground: 0 0% 100%;
 
-    --info: 212 72% 66%;
+    --info: 212 70% 66%;
     --warn: 32 80% 60%;
 
     --tip: 0 0% 26%;
     --tip-foreground: 0 0% 96%;
 
-    --ring: 232 74% 68%;
+    --ring: 0 0% 66%;
 
     --caret: 0 0% 90%;
     --stage: 0 0% 16%;
@@ -108,24 +100,50 @@
 
   * {
     @apply border-line;
+    box-sizing: border-box;
   }
 
   html,
   body,
   #app {
-    @apply h-full;
+    @apply h-full w-full;
+    margin: 0;
   }
 
   body {
     @apply bg-background font-sans text-foreground antialiased;
+    font-size: 14px;
+    line-height: 1.5;
     overflow: hidden;
     user-select: none;
     -webkit-user-select: none;
   }
 
-  /* 输入类控件恢复文字选中，其余界面（标题栏、侧边栏、状态栏）保持不可选 */
-  :is(input, textarea) {
+  :is(input, textarea, [contenteditable='true']) {
     -webkit-user-select: text;
     user-select: text;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--line)) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background-color: hsl(var(--line));
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground));
   }
 }

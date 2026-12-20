@@ -9,10 +9,10 @@ export function WindowControlButton(props: {
   children?: JSX.Element
 }) {
   return (
-    <Tooltip label={props.label} placement="bottom" class="self-stretch">
+    <Tooltip label={props.label} placement="bottom">
       <button
         type="button"
-        class={cn('win-control h-full', props.variant === 'close' && 'win-control--close')}
+        class={cn('win-control', props.variant === 'close' && 'win-control--close')}
         aria-label={props.label}
         onClick={props.onClick}
       >

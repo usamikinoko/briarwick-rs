@@ -106,11 +106,11 @@ export default function NotesToolbar(props: {
               <span class="note-tool__glyph">H</span>
             </DropdownMenu.Trigger>
           </Tooltip>
-          <DropdownMenu.Content class="max-h-[288px] w-[132px] overflow-y-auto">
+          <DropdownMenu.Content class="max-h-[288px] w-32 overflow-y-auto">
             <For each={[0, 1, 2, 3, 4, 5, 6]}>
               {(level) => (
                 <DropdownMenu.Item
-                  class="justify-between gap-3 px-2.5"
+                  class="justify-between gap-3 px-3"
                   onSelect={() => setHeading(level)}
                 >
                   <span>{level === 0 ? '正文' : `标题 ${level}`}</span>
@@ -194,7 +194,7 @@ export default function NotesToolbar(props: {
               ></span>
             </DropdownMenu.Trigger>
           </Tooltip>
-          <DropdownMenu.Content class="w-[152px]">
+          <DropdownMenu.Content class="w-40">
             <For each={HIGHLIGHT_COLORS}>
               {(entry) => (
                 <DropdownMenu.Item
@@ -245,7 +245,7 @@ export default function NotesToolbar(props: {
               <Ellipsis />
             </DropdownMenu.Trigger>
           </Tooltip>
-          <DropdownMenu.Content class="w-[164px]">
+          <DropdownMenu.Content class="w-40">
             <DropdownMenu.CheckboxItem
               checked={props.tocOpen}
               onCheckedChange={() => props.onToggleToc()}

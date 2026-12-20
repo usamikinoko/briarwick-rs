@@ -24,7 +24,7 @@ export default function ConvertTool() {
 
   return (
     <div class="flex min-h-0 flex-1">
-      <aside class="flex w-[232px] shrink-0 flex-col border-r border-line" aria-label="转换参数">
+      <aside class="flex w-52 shrink-0 flex-col border-r border-line" aria-label="转换参数">
         <div class="min-h-0 flex-1 overflow-y-auto">
           <ConvertPanel session={session} />
         </div>
@@ -33,17 +33,17 @@ export default function ConvertTool() {
       <div class="flex min-h-0 min-w-0 flex-1 flex-col">
         <ConvertStage session={session} />
 
-        <footer class="flex h-11 shrink-0 items-center justify-between gap-3 border-t border-line px-3">
-          <span class="truncate text-[11.5px] tabular-nums text-muted-foreground">{info()}</span>
+        <footer class="flex h-11 shrink-0 items-center justify-between gap-4 border-t border-line px-4">
+          <span class="truncate text-[12px] tabular-nums text-muted-foreground">{info()}</span>
 
           <div class="flex shrink-0 items-center gap-2">
-            <Button variant="outline" size="md" disabled={empty()} onClick={() => session.clear()}>
+            <Button variant="outline" size="sm" disabled={empty()} onClick={() => session.clear()}>
               <Trash class="size-3.5" strokeWidth={1.9} />
               清空
             </Button>
             <Button
               variant="outline"
-              size="md"
+              size="sm"
               disabled={empty() || session.busy}
               onClick={() => void session.convert()}
             >
@@ -52,7 +52,7 @@ export default function ConvertTool() {
             </Button>
             <Button
               variant="outline"
-              size="md"
+              size="sm"
               disabled={!session.result || session.busy}
               onClick={() => void session.copy()}
             >
@@ -61,7 +61,7 @@ export default function ConvertTool() {
             </Button>
             <Button
               variant="solid"
-              size="md"
+              size="sm"
               disabled={!session.result || session.busy}
               onClick={() => void session.save()}
             >

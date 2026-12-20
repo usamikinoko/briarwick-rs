@@ -21,7 +21,7 @@
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   overflow: hidden;
   font-size: 12px;
   line-height: 1;
@@ -35,8 +35,8 @@
 .note-crumb__icon {
   width: 14px;
   height: 14px;
-  margin-right: 3px;
-  color: hsl(var(--muted-foreground) / 0.7);
+  margin-right: 4px;
+  color: hsl(var(--muted-foreground));
 }
 
 .note-crumb__sep {
@@ -71,13 +71,13 @@
 .note-tools {
   display: flex;
   align-items: center;
-  gap: 1px;
+  gap: 4px;
 }
 
 .note-tools__sep {
   width: 1px;
   height: 16px;
-  margin: 0 5px;
+  margin: 0 4px;
   background: hsl(var(--line) / 0.5);
 }
 
@@ -85,21 +85,21 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
   color: hsl(var(--muted-foreground));
   transition:
     background-color 120ms ease,
     color 120ms ease;
 
   &:hover:not(:disabled) {
-    background: hsl(var(--foreground) / 0.06);
+    background: hsl(var(--accent));
     color: hsl(var(--foreground));
   }
 
   &:active:not(:disabled) {
-    background: hsl(var(--foreground) / 0.1);
+    background: hsl(var(--accent) / 0.8);
   }
 
   &:disabled {
@@ -115,8 +115,8 @@
 
   // 选区已经带有这个语法：底色点亮，图标也换成主题色
   &[data-active='true'] {
-    background: hsl(var(--primary) / 0.1);
-    color: hsl(var(--primary));
+    background: hsl(var(--accent));
+    color: hsl(var(--foreground));
   }
 
   // 图标统一成同一套：16px 方框、一笔 2.2（按 24 视图缩到 16px 约 1.47px）。
@@ -148,7 +148,7 @@
   bottom: 6px;
   left: 50%;
   width: 11px;
-  height: 2.5px;
+  height: 2px;
   border-radius: 1px;
   transform: translateX(-50%);
 }
@@ -158,7 +158,7 @@
   display: flex;
   align-items: center;
   justify-self: end;
-  gap: 2px;
+  gap: 4px;
 }
 
 // ── 字数卡片 ──────────────────────────────────────────────────────────
@@ -171,14 +171,14 @@
   z-index: 4;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 5px 10px;
+  gap: 12px;
+  padding: 4px 12px;
   border: 1px solid hsl(var(--line) / 0.45);
-  border-radius: 8px;
+  border-radius: 4px;
   background: hsl(var(--surface) / 0.92);
-  box-shadow: 0 4px 14px hsl(0 0% 10% / 0.06);
+  box-shadow: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
   color: hsl(var(--muted-foreground) / 0.75);
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1;
   // 只是读数：指针穿过去，滚到底也照样能选中它背后的正文
   pointer-events: none;
@@ -187,12 +187,12 @@
 .note-stats__item {
   display: inline-flex;
   align-items: baseline;
-  gap: 3px;
+  gap: 4px;
   font-variant-numeric: tabular-nums;
 
   b {
     color: hsl(var(--foreground) / 0.72);
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 600;
   }
 }
@@ -209,14 +209,14 @@
   z-index: 5;
   display: flex;
   flex-direction: column;
-  width: 46px;
+  width: 48px;
   max-width: calc(100% - 24px);
   max-height: min(54%, 420px);
-  padding: 5px 4px 6px;
+  padding: 4px;
   border: 1px solid hsl(var(--line) / 0.5);
-  border-radius: 10px;
+  border-radius: 4px;
   background: hsl(var(--surface) / 0.97);
-  box-shadow: 0 6px 18px hsl(0 0% 10% / 0.07);
+  box-shadow: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
   // 宽度是唯一会动的几何量：右边缘钉在 12px 不动，只从左边长出来，
   // 所以展开时不会有「整块往左挪」的错觉
   transition:
@@ -228,10 +228,10 @@
   // 鼠标进来时完全不透明：要读标题、要点击，就别再跟正文叠色
   &:hover,
   &:focus-within {
-    width: 196px;
+    width: 192px;
     border-color: hsl(var(--line) / 0.62);
     background: hsl(var(--surface) / 0.98);
-    box-shadow: 0 12px 30px hsl(0 0% 10% / 0.13);
+    box-shadow: 0 4px 10px -4px hsl(0 0% 0% / 0.12), 0 1px 2px 0 hsl(0 0% 0% / 0.05);
   }
 }
 
@@ -240,19 +240,19 @@
   display: flex;
   flex: none;
   align-items: center;
-  gap: 5px;
-  height: 25px;
-  padding: 0 2px 5px 4px;
-  color: hsl(var(--muted-foreground) / 0.6);
-  font-size: 10.5px;
+  gap: 4px;
+  height: 24px;
+  padding: 0 4px 4px 4px;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.08em;
 }
 
 // 收起时这个小图标是整条窄槽的门面，居中显示；展开后落到「目录」两个字前面
 .note-outline__mark {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   flex: none;
   stroke-width: 2.2;
 }
@@ -269,19 +269,19 @@
 .note-outline__close {
   display: grid;
   place-items: center;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   flex: none;
   margin-left: auto;
   border-radius: 4px;
-  color: hsl(var(--muted-foreground) / 0.55);
+  color: hsl(var(--muted-foreground));
   transition:
     background-color 120ms ease,
     color 120ms ease,
     opacity 110ms ease 100ms;
 
   &:hover {
-    background: hsl(var(--foreground) / 0.07);
+    background: hsl(var(--accent));
     color: hsl(var(--foreground));
   }
 
@@ -298,16 +298,16 @@
 }
 
 .note-outline__empty {
-  padding: 0 5px 3px;
-  color: hsl(var(--muted-foreground) / 0.55);
-  font-size: 11.5px;
+  padding: 0 8px 4px;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
   transition: opacity 110ms ease 100ms;
 }
 
 .note-outline__list {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 4px;
   margin: 0;
   padding: 0;
   overflow-y: auto;
@@ -321,15 +321,15 @@
   align-items: center;
   width: 100%;
   overflow: hidden;
-  padding-top: 3px;
+  padding-top: 4px;
   padding-right: 8px;
-  padding-bottom: 3px;
+  padding-bottom: 4px;
   // 缩进跟着标题级别走：一级 8px，每深一级 +10px
-  padding-left: calc(8px + (var(--level) - 1) * 10px);
-  border-radius: 5px;
+  padding-left: calc(8px + (var(--level) - 1) * 12px);
+  border-radius: 4px;
   color: hsl(var(--muted-foreground));
-  font-size: 12px;
-  line-height: 18px;
+  font-size: 13px;
+  line-height: 20px;
   text-align: left;
   transition:
     padding-left 220ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -352,19 +352,19 @@
 
   &[data-level='1'] {
     color: hsl(var(--foreground) / 0.86);
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 500;
   }
 
   &:hover {
-    background: hsl(var(--foreground) / 0.05);
+    background: hsl(var(--accent) / 0.6);
     color: hsl(var(--foreground));
   }
 
   // 当前正在看的那一级标题
   &[data-active='true'] {
-    background: hsl(var(--primary) / 0.09);
-    color: hsl(var(--primary));
+    background: hsl(var(--accent));
+    color: hsl(var(--foreground));
     font-weight: 500;
   }
 }
@@ -415,7 +415,7 @@
       // 36px 的槽里塞不下 58px 的缩进，换成 3px 一级；起点 6px，
       // 让整排短横大致居中，而不是全挤在左边
       padding-right: 4px;
-      padding-left: calc(6px + (var(--level) - 1) * 3px);
+      padding-left: calc(4px + (var(--level) - 1) * 4px);
       background: transparent;
     }
 
@@ -426,7 +426,7 @@
 
     // 一级标题的那根略粗，扫一眼能分出层级
     .note-outline__item[data-level='1']::before {
-      height: 2.5px;
+      height: 2px;
     }
 
     .note-outline__item[data-active='true']::before {

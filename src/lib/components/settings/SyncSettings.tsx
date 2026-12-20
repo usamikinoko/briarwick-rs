@@ -9,7 +9,7 @@ import { setSyncField, type SyncTarget } from '$lib/stores/settings-draft.svelte
 
 const MB = 1024 * 1024
 const fieldButton =
-  'grid size-6 place-items-center rounded-[4px] text-muted-foreground/70 outline-none transition-colors hover:bg-foreground/[0.06] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50'
+  'grid size-7 place-items-center rounded-[4px] text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30'
 
 export default function SyncSettings(props: {
   target: SyncTarget
@@ -50,8 +50,8 @@ export default function SyncSettings(props: {
   return (
     <>
       <Show when={title()}>
-        <div class="border-y border-line bg-foreground/[0.025] px-4 py-1.5">
-          <span class="text-[11px] font-medium tracking-wide text-muted-foreground">
+        <div class="border-y border-line bg-accent/60 px-4 py-2">
+          <span class="text-[12px] font-medium tracking-wide text-muted-foreground">
             {title()}
           </span>
         </div>
@@ -120,8 +120,8 @@ export default function SyncSettings(props: {
                 aria-label={revealSecret() ? '隐藏密钥' : '显示密钥'}
                 onClick={() => setRevealSecret(!revealSecret())}
               >
-                <Show when={revealSecret()} fallback={<Eye class="size-[13px]" strokeWidth={1.9} />}>
-                  <EyeOff class="size-[13px]" strokeWidth={1.9} />
+                <Show when={revealSecret()} fallback={<Eye class="size-3.5" strokeWidth={1.9} />}>
+                  <EyeOff class="size-3.5" strokeWidth={1.9} />
                 </Show>
               </button>
             </Tooltip>

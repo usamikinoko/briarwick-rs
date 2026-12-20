@@ -40,7 +40,7 @@ export default function ConvertPanel(props: { session: ConvertSession }) {
         <div class="flex gap-2">
           <Button
             variant="outline"
-            size="md"
+            size="sm"
             class="flex-1"
             disabled={props.session.busy}
             onClick={() => picker?.click()}
@@ -50,7 +50,7 @@ export default function ConvertPanel(props: { session: ConvertSession }) {
           </Button>
           <Button
             variant="outline"
-            size="md"
+            size="sm"
             class="flex-1"
             disabled={props.session.busy}
             onClick={() => void props.session.paste()}

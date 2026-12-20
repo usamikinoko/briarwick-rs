@@ -7,7 +7,7 @@ export default function LibraryBreadcrumb() {
   const crumbs = createMemo(() => library.crumbs)
 
   return (
-    <nav class="flex min-w-0 items-center gap-0.5" aria-label="当前目录">
+    <nav class="flex min-w-0 items-center gap-1" aria-label="当前目录">
       <For each={crumbs()}>
         {(crumb, index) => {
           const last = () => index() === crumbs().length - 1
@@ -18,10 +18,10 @@ export default function LibraryBreadcrumb() {
               </Show>
               <button
                 class={cn(
-                  'max-w-[168px] truncate rounded px-1.5 py-0.5 text-[12px] transition-colors',
+                  'max-w-[176px] truncate rounded-[4px] px-2 py-1 text-[13px] leading-5 transition-colors',
                   last()
                     ? 'font-medium text-foreground'
-                    : 'text-muted-foreground hover:bg-foreground/5 hover:text-foreground'
+                    : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground'
                 )}
                 aria-current={last() ? 'page' : undefined}
                 onClick={() => void navigate(crumb.path)}

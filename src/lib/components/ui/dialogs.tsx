@@ -47,12 +47,12 @@ export function NameDialog() {
           title={current().title}
           footer={
             <>
-              <button type="button" class={buttonVariants({ variant: 'outline', size: 'md', class: 'min-w-[68px]' })} onClick={() => resolveName(null)}>
+              <button type="button" class={buttonVariants({ variant: 'outline', size: 'sm', class: 'px-4' })} onClick={() => resolveName(null)}>
                 取消
               </button>
               <button
                 type="button"
-                class={buttonVariants({ variant: 'solid', size: 'md', class: 'min-w-[68px]' })}
+                class={buttonVariants({ variant: 'solid', size: 'sm', class: 'px-4' })}
                 disabled={!value().trim()}
                 onClick={() => {
                   const trimmed = value().trim()
@@ -69,7 +69,7 @@ export function NameDialog() {
               ref={input}
               value={value()}
               onInput={(event) => setValue(event.currentTarget.value)}
-              class="h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-[12.5px] text-foreground outline-none transition focus:border-line-strong focus:ring-2 focus:ring-ring/25"
+              class="h-9 w-full rounded-[4px] border border-line bg-surface px-3 text-[13px] leading-5 text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/15"
               placeholder={current().placeholder ?? '名称'}
               spellcheck={false}
               autocomplete="off"
@@ -93,15 +93,15 @@ export function ConfirmDialog() {
           title={current().title}
           footer={
             <>
-              <button type="button" class={buttonVariants({ variant: 'outline', size: 'md', class: 'min-w-[68px]' })} onClick={() => resolveConfirm(false)}>
+              <button type="button" class={buttonVariants({ variant: 'outline', size: 'sm', class: 'px-4' })} onClick={() => resolveConfirm(false)}>
                 取消
               </button>
               <button
                 type="button"
                 class={buttonVariants({
                   variant: current().danger ? 'destructive' : 'solid',
-                  size: 'md',
-                  class: 'min-w-[68px]'
+                  size: 'sm',
+                  class: 'px-4'
                 })}
                 onClick={() => resolveConfirm(true)}
               >
@@ -110,7 +110,7 @@ export function ConfirmDialog() {
             </>
           }
         >
-          <p class="whitespace-pre-wrap">{current().message}</p>
+          <p class="whitespace-pre-wrap text-[13px] leading-5 text-foreground">{current().message}</p>
         </Modal>
       )}
     </Show>
@@ -126,23 +126,23 @@ export function CompressDialog() {
           open={true}
           onOpenChange={(open) => !open && resolveCompress('abort')}
           title={current().title}
-          class="max-w-[380px]"
+          class="max-w-[420px]"
           footer={
             <>
-              <button type="button" class={buttonVariants({ variant: 'outline', size: 'md', class: 'min-w-[68px]' })} onClick={() => resolveCompress('abort')}>
+              <button type="button" class={buttonVariants({ variant: 'outline', size: 'sm' })} onClick={() => resolveCompress('abort')}>
                 取消
               </button>
-              <button type="button" class={buttonVariants({ variant: 'outline', size: 'md', class: 'min-w-[68px]' })} onClick={() => resolveCompress('original')}>
+              <button type="button" class={buttonVariants({ variant: 'outline', size: 'sm' })} onClick={() => resolveCompress('original')}>
                 不压缩，原样
               </button>
-              <button type="button" class={buttonVariants({ variant: 'solid', size: 'md' })} onClick={() => resolveCompress('compress')}>
-                <FileDown class="size-[14px]" strokeWidth={1.9} />
+              <button type="button" class={buttonVariants({ variant: 'solid', size: 'sm' })} onClick={() => resolveCompress('compress')}>
+                <FileDown class="size-4" strokeWidth={1.9} />
                 压缩后导入
               </button>
             </>
           }
         >
-          <p class="whitespace-pre-wrap">{current().message}</p>
+          <p class="whitespace-pre-wrap text-[13px] leading-5 text-foreground">{current().message}</p>
         </Modal>
       )}
     </Show>

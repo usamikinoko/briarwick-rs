@@ -6,30 +6,30 @@ import type { TooltipOptions, TooltipPlacement } from './tooltip'
 
 export const buttonVariants = tv({
   base: [
-    'inline-flex select-none items-center justify-center whitespace-nowrap rounded-lg outline-none',
-    'text-[12.5px] font-medium transition-all duration-150 active:scale-[0.98]',
-    'focus-visible:ring-2 focus-visible:ring-ring/50',
-    'disabled:pointer-events-none disabled:opacity-45',
+    'inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[4px] outline-none',
+    'gap-2 text-[13px] font-medium transition-colors',
+    'focus-visible:ring-2 focus-visible:ring-ring/40',
+    'disabled:pointer-events-none disabled:opacity-50',
     '[&_svg]:pointer-events-none [&_svg]:shrink-0'
   ],
   variants: {
     variant: {
       ghost: [
-        'text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground',
-        'data-[expanded]:bg-foreground/[0.06] data-[expanded]:text-foreground'
+        'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
+        'data-[expanded]:bg-accent data-[expanded]:text-accent-foreground'
       ],
       outline:
-        'border border-line bg-surface text-foreground shadow-sm hover:border-line-strong hover:bg-foreground/[0.035]',
-      solid: 'bg-primary text-primary-foreground shadow-sm hover:bg-primary/90',
-      default: 'bg-primary text-primary-foreground shadow-sm hover:bg-primary/90',
-      destructive: 'bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90',
+        'border border-input bg-surface text-foreground hover:bg-accent hover:text-accent-foreground',
+      solid: 'bg-primary text-primary-foreground hover:bg-primary/85',
+      default: 'bg-primary text-primary-foreground hover:bg-primary/85',
+      destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
       secondary: 'bg-muted text-foreground hover:bg-accent'
     },
     size: {
-      sm: 'h-7 gap-1 px-2',
-      md: 'h-8 gap-1.5 px-3',
-      lg: 'h-9 gap-2 px-4',
-      icon: 'size-7'
+      sm: 'h-8 px-3',
+      md: 'h-9 px-4',
+      lg: 'h-10 px-6',
+      icon: 'size-8 p-0'
     }
   },
   defaultVariants: {
@@ -62,7 +62,7 @@ export function Button(props: ButtonProps) {
         {local.children}
       </button>
     }>
-      <KTooltip placement={placement()} gutter={7} openDelay={320} closeDelay={0}>
+      <KTooltip placement={placement()} gutter={4} openDelay={300} closeDelay={0}>
         <KTooltip.Trigger
           as="button"
           type={local.type ?? 'button'}
@@ -74,7 +74,7 @@ export function Button(props: ButtonProps) {
         </KTooltip.Trigger>
         <KTooltip.Portal>
           <KTooltip.Content
-            class="z-[90] max-w-[260px] rounded-lg bg-tip px-2.5 py-1.5 text-[11.5px] leading-relaxed text-tip-foreground shadow-lg outline-none"
+            class="z-[90] max-w-[260px] rounded-[4px] bg-tip px-2 py-1 text-[12px] leading-4 text-tip-foreground shadow-floating outline-none"
             style={{ 'transform-origin': 'var(--kb-popper-content-transform-origin)' }}
           >
             {typeof local.tooltip === 'string' ? local.tooltip : local.tooltip?.label}

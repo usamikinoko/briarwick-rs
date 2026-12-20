@@ -6,7 +6,7 @@ export function ModulePowerBadge(props: { id: PowerModuleId }) {
   const running = () => modules.running(props.id)
   return (
     <span
-      class="inline-flex h-[18px] shrink-0 items-center gap-1.5 rounded-full border border-line bg-surface px-2 text-[11px] leading-none text-muted-foreground"
+      class="inline-flex h-5 shrink-0 items-center gap-2 rounded-[4px] border border-line bg-surface px-2 text-[12px] leading-none text-muted-foreground"
       role="status"
       aria-live="polite"
     >
