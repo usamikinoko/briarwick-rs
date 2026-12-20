@@ -1,5 +1,6 @@
 import { render } from 'solid-js/web'
 import App from './App'
+import { prefetchPage } from '$lib/routes/PageHost'
 import { bindAppConfig } from '$lib/stores/app-config.svelte'
 import { route } from '$lib/stores/route.svelte'
 import { theme } from '$lib/stores/theme.svelte'
@@ -17,7 +18,7 @@ import './styles/dashboard.scss'
 
 const target = document.getElementById('app')
 const bootStarted = performance.now()
-const SPLASH_MIN_MS = 480
+const SPLASH_MIN_MS = 380
 const SPLASH_FADE_FALLBACK_MS = 1900
 
 if (!target) {
@@ -43,7 +44,7 @@ function splashTick(): void {
     splashFrame = 0
     return
   }
-  splashCurrent += distance * 0.14
+  splashCurrent += distance * 0.18
   paintSplash(splashCurrent)
   splashFrame = requestAnimationFrame(splashTick)
 }
@@ -58,7 +59,7 @@ function dismissSplash(): void {
   if (!splash) return
   splashProgress(100)
   const elapsed = performance.now() - bootStarted
-  const delay = Math.max(420, SPLASH_MIN_MS - elapsed)
+  const delay = Math.max(240, SPLASH_MIN_MS - elapsed)
   window.setTimeout(() => {
     let removed = false
     const remove = (): void => {
@@ -75,12 +76,14 @@ function dismissSplash(): void {
 async function boot(): Promise<void> {
   paintSplash(splashCurrent)
   splashProgress(34)
-  await hydrateUsage()
-  splashProgress(58)
+  const usageReady = hydrateUsage()
+  const configReady = bindAppConfig()
+  await Promise.all([usageReady, configReady])
+  splashProgress(68)
   theme.apply()
   route.restore()
-  await bindAppConfig()
-  splashProgress(84)
+  prefetchPage(route.active)
+  splashProgress(88)
   render(() => <App />, target as HTMLElement)
   requestAnimationFrame(() => dismissSplash())
 }

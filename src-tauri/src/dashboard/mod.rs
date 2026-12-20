@@ -26,7 +26,7 @@ pub async fn dashboard_collect(app: AppHandle) -> DashboardSummary {
 
 pub fn start_scheduler(app: AppHandle) {
     tauri::async_runtime::spawn(async move {
-        tokio::time::sleep(Duration::from_millis(4000)).await;
+        tokio::time::sleep(Duration::from_millis(12000)).await;
         if read_usage_state(&app).dashboard_auto {
             let _ = collect_dashboard(&app).await;
             crate::logging::log_info("dashboard", "后台已统计自动统计（应用启动）");
