@@ -103,7 +103,7 @@ export default function ImageCard(props: {
       <Show when={loading()}>
         <div
           class={cn(
-            'relative overflow-hidden transition-transform duration-300 ease-out group-hover:scale-[1.04]',
+            'relative overflow-hidden transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]',
             natural() ? 'w-full' : 'size-full'
           )}
         >
@@ -111,10 +111,9 @@ export default function ImageCard(props: {
             aria-hidden="true"
             class={cn(
               'pointer-events-none absolute inset-0 scale-110 bg-cover bg-center blur-xl saturate-[1.08]',
-              'transition-opacity duration-500 ease-out',
-              loaded() ? 'opacity-100' : 'opacity-0'
+              loaded() ? 'bw-image-backdrop-reveal' : 'opacity-0'
             )}
-            style={{ 'background-image': loaded() ? `url("${source()}")` : 'none' }}
+            style={{ 'background-image': `url("${source()}")` }}
           />
 
           <img
@@ -124,8 +123,7 @@ export default function ImageCard(props: {
             decoding="async"
             class={cn(
               natural() ? 'relative block h-auto w-full' : 'relative block size-full object-contain',
-              'transition-opacity duration-500 ease-out',
-              loaded() ? 'opacity-100' : 'opacity-0'
+              loaded() ? 'bw-image-reveal' : 'opacity-0'
             )}
             onLoad={finishLoad}
             onError={finishLoad}

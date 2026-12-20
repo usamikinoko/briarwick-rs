@@ -18,16 +18,39 @@ import './styles/dashboard.scss'
 const target = document.getElementById('app')
 const bootStarted = performance.now()
 const SPLASH_MIN_MS = 480
+const SPLASH_FADE_FALLBACK_MS = 1900
 
 if (!target) {
   throw new Error('缺少挂载节点 #app，无法继续渲染')
 }
 
-function splashProgress(value: number): void {
+let splashCurrent = 14
+let splashTarget = 14
+let splashFrame = 0
+
+function paintSplash(value: number): void {
   const bar = document.getElementById('boot-splash-bar')
   const track = document.getElementById('boot-splash-track')
-  if (bar) bar.style.width = `${value}%`
-  if (track) track.setAttribute('aria-valuenow', String(value))
+  if (bar) bar.style.width = `${value.toFixed(2)}%`
+  if (track) track.setAttribute('aria-valuenow', String(Math.round(value)))
+}
+
+function splashTick(): void {
+  const distance = splashTarget - splashCurrent
+  if (Math.abs(distance) < 0.08) {
+    splashCurrent = splashTarget
+    paintSplash(splashCurrent)
+    splashFrame = 0
+    return
+  }
+  splashCurrent += distance * 0.14
+  paintSplash(splashCurrent)
+  splashFrame = requestAnimationFrame(splashTick)
+}
+
+function splashProgress(value: number): void {
+  splashTarget = Math.max(splashTarget, value)
+  if (!splashFrame) splashFrame = requestAnimationFrame(splashTick)
 }
 
 function dismissSplash(): void {
@@ -35,7 +58,7 @@ function dismissSplash(): void {
   if (!splash) return
   splashProgress(100)
   const elapsed = performance.now() - bootStarted
-  const delay = Math.max(140, SPLASH_MIN_MS - elapsed)
+  const delay = Math.max(420, SPLASH_MIN_MS - elapsed)
   window.setTimeout(() => {
     let removed = false
     const remove = (): void => {
@@ -45,11 +68,12 @@ function dismissSplash(): void {
     }
     splash.addEventListener('transitionend', remove, { once: true })
     requestAnimationFrame(() => splash.classList.add('is-leaving'))
-    window.setTimeout(remove, 600)
+    window.setTimeout(remove, SPLASH_FADE_FALLBACK_MS)
   }, delay)
 }
 
 async function boot(): Promise<void> {
+  paintSplash(splashCurrent)
   splashProgress(34)
   await hydrateUsage()
   splashProgress(58)

@@ -1,7 +1,6 @@
 import { onCleanup, onMount, Show } from 'solid-js'
 import { TitleBar } from '$lib/components/chrome/TitleBar'
 import { Sidebar } from '$lib/components/sidebar/Sidebar'
-import { StatusBar } from '$lib/components/status/StatusBar'
 import PageHost, { prefetchPages } from '$lib/routes/PageHost'
 import { ConfirmDialog, CompressDialog, NameDialog } from '$lib/components/ui/dialogs'
 import { ContextMenu } from '$lib/components/ui/context-menu'
@@ -12,7 +11,6 @@ import { attachLogReporter } from '$lib/bridge/reporter'
 import { bindFlushRequests } from '$lib/bridge/flush'
 import { bridge } from '$lib/bridge'
 import { bindBackgroundPolicy } from '$lib/stores/background.svelte'
-import { bindMemoryMeter } from '$lib/stores/memory.svelte'
 import { route } from '$lib/stores/route.svelte'
 import { bindWindowState } from '$lib/stores/window-state.svelte'
 
@@ -20,7 +18,6 @@ export default function App() {
   onMount(() => {
     const releaseBackground = bindBackgroundPolicy()
     const releaseWindowState = bindWindowState()
-    const releaseMemoryMeter = bindMemoryMeter()
     const releaseReporter = attachLogReporter()
     const releaseFlush = bindFlushRequests()
 
@@ -30,29 +27,27 @@ export default function App() {
     onCleanup(() => {
       releaseBackground()
       releaseWindowState()
-      releaseMemoryMeter()
       releaseReporter()
       releaseFlush()
     })
   })
 
   return (
-    <div class="flex h-full w-full flex-col overflow-hidden bg-background">
+    <div class="flex h-full w-full flex-col gap-2 overflow-hidden bg-background p-2 text-foreground">
       <TitleBar />
-      <div class="flex min-h-0 flex-1">
+      <main
+        class="relative z-0 flex min-h-0 flex-1 overflow-hidden rounded-[4px] bg-surface text-foreground shadow-soft"
+        aria-label="主区域"
+      >
         <Sidebar />
-        <main
-          class="relative z-0 flex min-w-0 flex-1 flex-col overflow-hidden bg-background"
-          aria-label="工作区"
-        >
+        <div class="relative z-0 flex min-w-0 flex-1 flex-col overflow-hidden bg-surface">
           <Show when={route.active} keyed>
             <div class="bw-page-in flex min-h-0 flex-1 flex-col">
               <PageHost />
             </div>
           </Show>
-        </main>
-      </div>
-      <StatusBar />
+        </div>
+      </main>
       <ContextMenu />
       <NameDialog />
       <ConfirmDialog />
