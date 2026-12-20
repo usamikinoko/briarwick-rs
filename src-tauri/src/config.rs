@@ -212,6 +212,13 @@ fn as_int(value: Option<&Value>, fallback: i64, min: i64, max: i64) -> i64 {
     }
 }
 
+fn sync_string(value: Option<&Value>, fallback: &str) -> String {
+    match value {
+        Some(Value::String(text)) => text.trim().to_string(),
+        _ => fallback.to_string(),
+    }
+}
+
 fn normalize_sync(value: Option<&Value>, fallback: &CosSyncConfig) -> CosSyncConfig {
     let empty = Value::Mapping(Default::default());
     let source = match value {
@@ -229,11 +236,11 @@ fn normalize_sync(value: Option<&Value>, fallback: &CosSyncConfig) -> CosSyncCon
     };
 
     CosSyncConfig {
-        endpoint: as_text(get("endpoint"), &fallback.endpoint),
-        region: as_text(get("region"), &fallback.region),
-        bucket: as_text(get("bucket"), &fallback.bucket),
-        access_key_id: as_text(get("accessKeyId"), &fallback.access_key_id),
-        secret_access_key: as_text(get("secretAccessKey"), &fallback.secret_access_key),
+        endpoint: sync_string(get("endpoint"), &fallback.endpoint),
+        region: sync_string(get("region"), &fallback.region),
+        bucket: sync_string(get("bucket"), &fallback.bucket),
+        access_key_id: sync_string(get("accessKeyId"), &fallback.access_key_id),
+        secret_access_key: sync_string(get("secretAccessKey"), &fallback.secret_access_key),
         remote_prefix: as_trimmed_text(get("remotePrefix"), &fallback.remote_prefix),
         force_path_style: as_flag(get("forcePathStyle"), fallback.force_path_style),
         generate_folder_object: as_flag(get("generateFolderObject"), fallback.generate_folder_object),
@@ -488,6 +495,13 @@ pub fn save_app_config(patch: AppConfigPatch) -> Result<AppConfig, String> {
         ),
     );
     Ok(parsed)
+}
+
+pub fn refresh_app_config() -> AppConfig {
+    if let Ok(mut guard) = CACHE.lock() {
+        *guard = None;
+    }
+    load_app_config()
 }
 
 pub fn image_root_dir() -> String {

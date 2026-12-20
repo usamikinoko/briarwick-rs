@@ -215,11 +215,6 @@ html[data-theme='dark'] {
   &.is-blank {
     visibility: hidden;
   }
-
-  &[data-today='true'] {
-    outline: 1px solid hsl(var(--foreground) / 0.35);
-    outline-offset: 1px;
-  }
 }
 
 .dash-cell[data-sign='add'][data-level='1'] {

@@ -6,6 +6,7 @@ import PageHost, { prefetchPages } from '$lib/routes/PageHost'
 import { ConfirmDialog, CompressDialog, NameDialog } from '$lib/components/ui/dialogs'
 import { ContextMenu } from '$lib/components/ui/context-menu'
 import { MessageStack } from '$lib/components/ui/message'
+import { OverlayScrollbar } from '$lib/components/ui/overlay-scrollbar'
 import ImageViewer from '$lib/components/library/ImageViewer'
 import { attachLogReporter } from '$lib/bridge/reporter'
 import { bindFlushRequests } from '$lib/bridge/flush'
@@ -58,6 +59,7 @@ export default function App() {
       <CompressDialog />
       <MessageStack />
       <ImageViewer />
+      <OverlayScrollbar />
     </div>
   )
 }

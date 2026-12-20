@@ -73,7 +73,7 @@ export default function StitchPanel(props: { session: StitchSession }) {
                 <button
                   type="button"
                   class={cn(
-                    'grid h-6 min-w-0 flex-1 place-items-center rounded-[4px] border outline-none transition-colors',
+                    'grid h-7 min-w-0 flex-1 place-items-center rounded-[4px] border outline-none transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.98]',
                     'focus-visible:ring-2 focus-visible:ring-ring/25',
                     props.session.layout === layout.id
                       ? 'border-ring bg-accent text-foreground'
@@ -83,7 +83,7 @@ export default function StitchPanel(props: { session: StitchSession }) {
                   aria-pressed={props.session.layout === layout.id}
                   onClick={() => props.session.setLayout(layout.id)}
                 >
-                  <svg viewBox="0 0 20 20" class="size-3.5" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" class="size-4" aria-hidden="true">
                     <For each={layout.glyph}>
                       {(cell) => (
                         <rect x={cell[0]} y={cell[1]} width={cell[2]} height={cell[3]} rx="1.6" fill="currentColor" />

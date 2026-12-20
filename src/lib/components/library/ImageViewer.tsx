@@ -13,8 +13,11 @@ const SCALE_STEP = 0.25
 
 export default function ImageViewer() {
   const image = () => imageViewer.image
-  const [source, setSource] = createSignal('')
-  const [phase, setPhase] = createSignal<'idle' | 'preview' | 'full'>('idle')
+  const source = createMemo(() => {
+    const current = image()
+    return current ? mediaUrl(current.path, 0, current.modifiedAt) : ''
+  })
+  const [loaded, setLoaded] = createSignal(false)
 
   const [scale, setScale] = createSignal(1)
   const [offset, setOffset] = createSignal({ x: 0, y: 0 })
@@ -27,45 +30,20 @@ export default function ImageViewer() {
 
   let imageEl: HTMLImageElement | undefined
   let rafId = 0
-  let generation = 0
   let pending = { x: 0, y: 0 }
 
   createEffect(() => {
     const current = image()
     const key = current ? `${current.path}|${current.modifiedAt}` : ''
     void key
-    generation += 1
     setScale(1)
     setOffset({ x: 0, y: 0 })
-    setPhase('idle')
-    setSource(current ? mediaUrl(current.path, 400, current.modifiedAt) : '')
+    setLoaded(false)
   })
 
   onCleanup(() => {
-    generation += 1
     if (rafId) cancelAnimationFrame(rafId)
   })
-
-  function onImageLoad(): void {
-    if (phase() !== 'idle') return
-    setPhase('preview')
-    const current = image()
-    if (!current) return
-    const id = generation
-    const target = mediaUrl(current.path, 2048, current.modifiedAt)
-    if (target === source()) {
-      setPhase('full')
-      return
-    }
-    const loader = new Image()
-    loader.decoding = 'async'
-    loader.onload = () => {
-      if (id !== generation) return
-      setPhase('full')
-      setSource(target)
-    }
-    loader.src = target
-  }
 
   function reset(): void {
     setScale(1)
@@ -182,10 +160,10 @@ export default function ImageViewer() {
                 alt={current().name}
                 draggable="false"
                 decoding="async"
-                data-phase={phase()}
-                class="absolute left-1/2 top-1/2 max-h-[calc(100%-24px)] max-w-[calc(100%-24px)] select-none object-contain will-change-transform"
-                style={{ transform: transformText(), transition: 'transform 75ms ease-out' }}
-                onLoad={onImageLoad}
+                class={`absolute left-1/2 top-1/2 max-h-[calc(100%-24px)] max-w-[calc(100%-24px)] select-none object-contain will-change-transform transition-opacity duration-200 ease-out ${loaded() ? 'opacity-100' : 'opacity-0'}`}
+                style={{ transform: transformText(), transition: 'transform 75ms ease-out, opacity 200ms ease-out' }}
+                onLoad={() => setLoaded(true)}
+                onError={() => setLoaded(true)}
               />
             </div>
 
@@ -210,7 +188,7 @@ export default function ImageViewer() {
 
                 <div class="ml-auto flex items-center gap-2">
                   <button
-                    class="grid size-6 shrink-0 place-items-center rounded-[4px] text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground disabled:opacity-40"
+                    class="grid size-7 shrink-0 place-items-center rounded-[4px] text-muted-foreground transition-[background-color,color,transform] duration-150 ease-out hover:bg-accent/60 hover:text-foreground active:scale-[0.96] disabled:opacity-40"
                     aria-label="缩小"
                     disabled={!canGoSmaller()}
                     onClick={() => nudge(-SCALE_STEP)}
@@ -230,7 +208,7 @@ export default function ImageViewer() {
                     }}
                   />
                   <button
-                    class="grid size-6 shrink-0 place-items-center rounded-[4px] text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground disabled:opacity-40"
+                    class="grid size-7 shrink-0 place-items-center rounded-[4px] text-muted-foreground transition-[background-color,color,transform] duration-150 ease-out hover:bg-accent/60 hover:text-foreground active:scale-[0.96] disabled:opacity-40"
                     aria-label="放大"
                     disabled={!canGoLarger()}
                     onClick={() => nudge(SCALE_STEP)}

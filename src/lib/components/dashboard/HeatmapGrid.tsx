@@ -1,6 +1,6 @@
 import type { DailyDelta } from '@ipc/contract'
 import { createMemo, createSignal, For, Show } from 'solid-js'
-import { buildGrid, formatSigned, levelOf, WEEKDAYS, todayKey } from './heat'
+import { buildGrid, formatSigned, levelOf, WEEKDAYS } from './heat'
 
 const TIP_HALF = 76
 
@@ -10,7 +10,6 @@ export default function HeatmapGrid(props: {
   unit?: string
 }) {
   const grid = createMemo(() => buildGrid(props.days))
-  const today = todayKey()
   const unit = () => props.unit ?? '字'
   const [tip, setTip] = createSignal<{ x: number; y: number; date: string; net: number } | null>(null)
 
@@ -106,7 +105,6 @@ export default function HeatmapGrid(props: {
                             data-net={item().net}
                             data-sign={sign() ?? undefined}
                             data-level={sign() ? levelOf(item().net, grid().levels) : undefined}
-                            data-today={item().date === today ? 'true' : undefined}
                           />
                         )
                       }}

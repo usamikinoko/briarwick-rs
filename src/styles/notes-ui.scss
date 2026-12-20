@@ -85,13 +85,15 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-radius: 4px;
   color: hsl(var(--muted-foreground));
   transition:
-    background-color 120ms ease,
-    color 120ms ease;
+    background-color 140ms ease,
+    color 140ms ease,
+    transform 140ms ease;
+
 
   &:hover:not(:disabled) {
     background: hsl(var(--accent));
@@ -122,8 +124,8 @@
   // 图标统一成同一套：16px 方框、一笔 2.2（按 24 视图缩到 16px 约 1.47px）。
   // 之前每颗按观感各补 1.8–2.4，摆在一起反而粗细不一致。
   svg {
-    width: 14px;
-    height: 14px;
+    width: 15px;
+    height: 15px;
     stroke-width: 2.1;
   }
 }
@@ -131,7 +133,7 @@
 // 用字母做图标的按钮：字号与字重按 2.2 的线宽配，视觉重量和 svg 图标齐平
 .note-tool__glyph {
   font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -145,9 +147,9 @@
 
 .note-tool__bar {
   position: absolute;
-  bottom: 4px;
+  bottom: 5px;
   left: 50%;
-  width: 10px;
+  width: 11px;
   height: 2px;
   border-radius: 1px;
   transform: translateX(-50%);

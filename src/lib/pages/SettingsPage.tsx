@@ -74,6 +74,7 @@ export default function SettingsPage() {
             )}
             aria-live="polite"
           >
+            <Show when={dirty() && saveState() === 'idle'}>配置已修改，确认后生效</Show>
             <Show when={saveState() === 'saving'}>正在保存…</Show>
             <Show when={saveState() === 'saved'}>已保存</Show>
             <Show when={saveState() === 'error'}>保存失败，请检查配置文件是否可写</Show>
@@ -83,7 +84,7 @@ export default function SettingsPage() {
             <Button
               variant="outline"
               size="sm"
-              class="min-w-16"
+              class="min-w-14"
               disabled={!dirty()}
               onClick={cancelDraft}
             >
@@ -92,7 +93,7 @@ export default function SettingsPage() {
             <Button
               variant="solid"
               size="sm"
-              class="min-w-16"
+              class="min-w-14"
               disabled={!dirty() || saveState() === 'saving'}
               onClick={() => void commitDraft()}
             >

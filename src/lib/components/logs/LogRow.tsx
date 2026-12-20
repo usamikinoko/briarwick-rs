@@ -31,7 +31,7 @@ export default function LogRow(props: {
         {formatClock(props.entry.at)}
       </time>
 
-      <span class={cn('w-12 shrink-0 rounded-[3px] px-1 py-px text-center text-[11px] font-semibold leading-4', tone().badge)}>
+      <span class={cn('w-12 shrink-0 rounded-[3px] px-1.5 py-0.5 text-center text-[11px] font-semibold leading-4', tone().badge)}>
         {tone().label}
       </span>
 

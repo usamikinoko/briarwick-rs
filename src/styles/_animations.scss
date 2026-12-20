@@ -74,7 +74,7 @@ $duration-base: 220ms;
 }
 
 .bw-page-in {
-  animation: bw-page-in $duration-quick $ease-out-expo both;
+  animation: bw-page-in 180ms $ease-out-expo both;
 }
 
 .bw-menu-pop {
@@ -110,7 +110,13 @@ $duration-base: 220ms;
   .bw-bar-in-up,
   .bw-page-in,
   .bw-menu-pop[data-state='open'],
-  .bw-menu-pop[data-state='closed'] {
+  .bw-menu-pop[data-state='closed'],
+  .bw-fade-in,
+  .bw-dialog-overlay,
+  .bw-dialog-content,
+  .bw-context-in,
+  .bw-tooltip-in,
+  [data-slot='dropdown-content'][data-expanded] {
     animation: none;
   }
 
@@ -118,4 +124,70 @@ $duration-base: 220ms;
   .bw-msg-countdown {
     animation-timing-function: linear;
   }
+}
+
+@keyframes bw-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bw-dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes bw-menu-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bw-tooltip-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.bw-fade-in {
+  animation: bw-fade-in 180ms ease-out both;
+}
+
+.bw-dialog-overlay {
+  animation: bw-fade-in 160ms ease-out both;
+}
+
+.bw-dialog-content {
+  animation: bw-dialog-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.bw-context-in {
+  animation: bw-menu-pop-in 130ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: var(--kb-menu-content-transform-origin, top left);
+}
+
+.bw-tooltip-in {
+  animation: bw-tooltip-in 120ms ease-out;
+}
+
+[data-slot='dropdown-content'][data-expanded],
+[data-slot='dropdown-sub-content'][data-expanded] {
+  animation: bw-fade-in 130ms ease-out;
 }

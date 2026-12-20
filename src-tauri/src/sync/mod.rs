@@ -36,6 +36,7 @@ pub async fn sync_start(app: AppHandle, state: State<'_, AppState>, scope: Optio
     }
     let cancel = Arc::new(AtomicBool::new(false));
     state.sync_cancel.lock().unwrap_or_else(|e| e.into_inner()).insert(scope.clone(), cancel.clone());
+    crate::config::refresh_app_config();
     let config = sync_config(&scope);
     let result = run_sync(app, config, scope.clone(), cancel).await;
     state.sync_running.lock().unwrap_or_else(|e| e.into_inner()).remove(&scope);

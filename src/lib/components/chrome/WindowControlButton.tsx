@@ -1,23 +1,25 @@
 import type { JSX } from 'solid-js'
-import { Tooltip } from '$lib/components/ui/tooltip'
 import { cn } from '$lib/utils/cn'
 
 export function WindowControlButton(props: {
   label: string
-  variant?: 'default' | 'close'
+  tone?: 'default' | 'danger'
   onClick: () => void
   children?: JSX.Element
 }) {
   return (
-    <Tooltip label={props.label} placement="bottom">
-      <button
-        type="button"
-        class={cn('win-control', props.variant === 'close' && 'win-control--close')}
-        aria-label={props.label}
-        onClick={props.onClick}
-      >
-        {props.children}
-      </button>
-    </Tooltip>
+    <button
+      type="button"
+      class={cn(
+        'inline-flex h-8 w-8 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[4px] p-0 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/40 active:scale-[0.96]',
+        props.tone === 'danger'
+          ? 'text-muted-foreground hover:bg-destructive hover:text-destructive-foreground focus-visible:ring-destructive/40'
+          : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
+      )}
+      aria-label={props.label}
+      onClick={props.onClick}
+    >
+      {props.children}
+    </button>
   )
 }

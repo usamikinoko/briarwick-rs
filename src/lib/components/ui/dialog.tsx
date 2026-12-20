@@ -13,10 +13,10 @@ export function Modal(props: {
   return (
     <KDialog open={props.open} onOpenChange={props.onOpenChange}>
       <KDialog.Portal>
-        <KDialog.Overlay class="fixed inset-0 z-overlay bg-black/30 dark:bg-black/60" />
+        <KDialog.Overlay class="bw-dialog-overlay fixed inset-0 z-overlay bg-black/30 dark:bg-black/60" />
         <KDialog.Content
           class={cn(
-            'fixed left-1/2 top-1/2 z-overlay flex max-h-[86vh] w-[calc(100vw-32px)] max-w-[420px] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[4px] border border-line bg-surface text-foreground shadow-floating outline-none',
+            'bw-dialog-content fixed left-1/2 top-1/2 z-overlay flex max-h-[86vh] w-[calc(100vw-32px)] max-w-[420px] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[4px] border border-line bg-surface text-foreground shadow-floating outline-none',
             props.class
           )}
         >

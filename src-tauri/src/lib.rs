@@ -53,6 +53,7 @@ pub fn run() {
             window::window_close,
             window::window_get_state,
             window::window_toggle_fullscreen,
+            window::window_toggle_maximize,
             window::window_start_dragging,
             window::window_flush_complete,
             system::system_memory,

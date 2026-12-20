@@ -12,7 +12,7 @@ function sharedObserver(): IntersectionObserver {
         if (notify) notify(entry.isIntersecting)
       }
     },
-    { rootMargin: '600px 0px', threshold: 0 }
+    { rootMargin: '480px 0px', threshold: 0 }
   )
   return observer
 }

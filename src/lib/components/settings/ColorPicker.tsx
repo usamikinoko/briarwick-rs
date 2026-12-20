@@ -174,10 +174,10 @@ export default function ColorPicker(props: {
         </div>
 
         <div class="mt-4 flex justify-end gap-2">
-          <Button variant="outline" size="sm" class="min-w-16" onClick={props.oncancel}>
+          <Button variant="outline" size="sm" class="min-w-14" onClick={props.oncancel}>
             取消
           </Button>
-          <Button variant="solid" size="sm" class="min-w-16" onClick={confirm}>
+          <Button variant="solid" size="sm" class="min-w-14" onClick={confirm}>
             确定
           </Button>
         </div>

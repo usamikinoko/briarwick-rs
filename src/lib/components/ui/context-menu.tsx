@@ -56,7 +56,7 @@ export function ContextMenu() {
           <div
             ref={panel}
             class={cn(
-              'fixed z-[69] min-w-[148px] overflow-hidden rounded-[4px] border border-line bg-popover p-1 text-popover-foreground shadow-floating',
+              'bw-context-in fixed z-[69] min-w-[148px] overflow-hidden rounded-[4px] border border-line bg-popover p-1 text-popover-foreground shadow-floating',
               !placed() && 'invisible'
             )}
             style={{ left: `${position().left}px`, top: `${position().top}px` }}

@@ -200,9 +200,10 @@ pub async fn run_sync(app: AppHandle, config: CosSyncConfig, scope: String, canc
     let mut counts = SyncResult { ok: true, ..Default::default() };
 
     if is_empty_config(&config) {
+        crate::logging::log_warn("sync", "COS 同步尚未配置，请在设置页填写并确认保存");
         return SyncResult::failure(
             "not-configured",
-            Some("COS 同步尚未配置，请在设置页填写".into()),
+            Some("COS 同步尚未配置，请在设置页填写并确认保存".into()),
             started,
         );
     }
@@ -213,9 +214,11 @@ pub async fn run_sync(app: AppHandle, config: CosSyncConfig, scope: String, canc
         _ => (crate::config::image_root_dir(), false, "图片"),
     };
     if root.is_empty() {
+        crate::logging::log_warn("sync", &format!("{scope} 同步前未设置根目录"));
         return SyncResult::failure("no-root", None, started);
     }
     if !Path::new(&root).exists() {
+        crate::logging::log_warn("sync", &format!("{scope} 同步目录不存在：{root}"));
         return SyncResult::failure("missing-root", None, started);
     }
 

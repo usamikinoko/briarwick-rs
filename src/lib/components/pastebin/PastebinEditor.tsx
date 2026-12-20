@@ -151,7 +151,7 @@ export default function PastebinEditor(props: {
                 <button
                   type="button"
                   class={cn(
-                    'flex h-6 items-center rounded-[4px] px-2 text-[11px] leading-none transition-colors',
+                    'flex h-7 items-center rounded-[4px] px-2.5 text-[11px] leading-none transition-[background-color,color,box-shadow] duration-150 ease-out',
                     kind() === value
                       ? 'bg-surface text-foreground shadow-sm'
                       : 'text-muted-foreground hover:text-foreground'
@@ -200,7 +200,7 @@ export default function PastebinEditor(props: {
             <Button
               variant={dirty() ? 'solid' : 'outline'}
               size="sm"
-              class="min-w-16 px-2"
+              class="min-w-14"
               disabled={!canSave()}
               onClick={() => void saveNow(false)}
             >

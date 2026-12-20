@@ -15,7 +15,7 @@ export default function SettingsNav() {
             <button
               type="button"
               class={cn(
-                'flex h-8 w-full items-center gap-2 rounded-[4px] px-3 text-left text-[13px] outline-none transition-colors',
+                'flex h-7 w-full items-center gap-2 rounded-[4px] px-2.5 text-left text-[12px] outline-none transition-colors',
                 'focus-visible:ring-2 focus-visible:ring-ring/30',
                 active() === section.id
                   ? 'bg-accent font-medium text-foreground'

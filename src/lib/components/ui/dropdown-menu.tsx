@@ -1,4 +1,5 @@
 import { DropdownMenu as KDropdownMenu } from '@kobalte/core/dropdown-menu'
+import { ChevronRight } from 'lucide-solid'
 import { splitProps, type ComponentProps } from 'solid-js'
 import { cn } from '$lib/utils/cn'
 
@@ -6,7 +7,7 @@ const contentClass =
   'z-[75] min-w-40 overflow-hidden rounded-[4px] border border-line bg-popover p-1 text-popover-foreground shadow-floating outline-none'
 
 const itemClass =
-  'relative flex h-6 cursor-default select-none items-center gap-2 rounded-[4px] px-2 text-left text-[12px] leading-4 text-foreground outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground'
+  'relative flex h-7 cursor-default select-none items-center rounded-[4px] px-2 text-left text-[13px] text-foreground outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground'
 
 function Trigger(props: ComponentProps<typeof KDropdownMenu.Trigger>) {
   return <KDropdownMenu.Trigger {...props} />
@@ -65,6 +66,36 @@ function CheckboxItem(
   )
 }
 
+function SubContent(props: ComponentProps<typeof KDropdownMenu.SubContent>) {
+  const [local, others] = splitProps(props, ['class'])
+  return (
+    <KDropdownMenu.Portal>
+      <KDropdownMenu.SubContent
+        data-slot="dropdown-sub-content"
+        {...others}
+        class={cn(contentClass, 'min-h-8', local.class)}
+      />
+    </KDropdownMenu.Portal>
+  )
+}
+
+function SubTrigger(props: ComponentProps<typeof KDropdownMenu.SubTrigger>) {
+  const [local, others] = splitProps(props, ['class', 'children'])
+  return (
+    <KDropdownMenu.SubTrigger
+      {...others}
+      class={cn(
+        itemClass,
+        'justify-between gap-4 data-[expanded]:bg-accent data-[expanded]:text-accent-foreground',
+        local.class
+      )}
+    >
+      {local.children}
+      <ChevronRight class="size-3.5 shrink-0" strokeWidth={1.9} />
+    </KDropdownMenu.SubTrigger>
+  )
+}
+
 export const DropdownMenu = {
   Root: KDropdownMenu,
   Trigger,
@@ -72,6 +103,9 @@ export const DropdownMenu = {
   Item,
   CheckboxItem,
   Group: KDropdownMenu.Group,
+  Sub: KDropdownMenu.Sub,
+  SubTrigger,
+  SubContent,
   Separator: (props: ComponentProps<typeof KDropdownMenu.Separator>) => (
     <KDropdownMenu.Separator {...props} class={cn('-mx-1 my-1 h-px bg-line', props.class)} />
   )

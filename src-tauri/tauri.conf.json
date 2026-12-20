@@ -22,7 +22,7 @@
         "resizable": true,
         "decorations": false,
         "visible": false,
-        "backgroundColor": "#f4f5f7"
+        "backgroundColor": "#efefef"
       }
     ],
     "security": {

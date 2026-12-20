@@ -47,12 +47,12 @@ export function NameDialog() {
           title={current().title}
           footer={
             <>
-              <button type="button" class={buttonVariants({ variant: 'outline', size: 'sm', class: 'px-4' })} onClick={() => resolveName(null)}>
+              <button type="button" class={buttonVariants({ variant: 'outline', size: 'sm', class: 'px-3' })} onClick={() => resolveName(null)}>
                 取消
               </button>
               <button
                 type="button"
-                class={buttonVariants({ variant: 'solid', size: 'sm', class: 'px-4' })}
+                class={buttonVariants({ variant: 'solid', size: 'sm', class: 'px-3' })}
                 disabled={!value().trim()}
                 onClick={() => {
                   const trimmed = value().trim()
@@ -93,7 +93,7 @@ export function ConfirmDialog() {
           title={current().title}
           footer={
             <>
-              <button type="button" class={buttonVariants({ variant: 'outline', size: 'sm', class: 'px-4' })} onClick={() => resolveConfirm(false)}>
+              <button type="button" class={buttonVariants({ variant: 'outline', size: 'sm', class: 'px-3' })} onClick={() => resolveConfirm(false)}>
                 取消
               </button>
               <button
@@ -101,7 +101,7 @@ export function ConfirmDialog() {
                 class={buttonVariants({
                   variant: current().danger ? 'destructive' : 'solid',
                   size: 'sm',
-                  class: 'px-4'
+                  class: 'px-3'
                 })}
                 onClick={() => resolveConfirm(true)}
               >

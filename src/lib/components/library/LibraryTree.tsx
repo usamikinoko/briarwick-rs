@@ -188,7 +188,7 @@ export default function LibraryTree() {
           aria-level={depth + 2}
           tabindex="-1"
           class={cn(
-            'flex h-8 items-center gap-1 rounded-[4px] pr-2 text-[13px] transition-colors',
+            'flex h-7 items-center gap-1 rounded-[4px] pr-2 text-[12px] transition-colors',
             active()
               ? 'bg-accent font-medium text-foreground'
               : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground',
@@ -233,7 +233,7 @@ export default function LibraryTree() {
 
           <span
             class={cn(
-              'min-w-[16px] shrink-0 rounded-[4px] px-1 text-center text-[11px] leading-4 tabular-nums',
+              'min-w-[20px] shrink-0 rounded-[4px] px-1.5 text-center text-[10px] leading-4 tabular-nums',
               active()
                 ? 'bg-accent text-foreground'
                 : folder.imageCount > 0
@@ -309,7 +309,7 @@ export default function LibraryTree() {
             aria-level={1}
             tabindex="-1"
             class={cn(
-              'flex h-8 items-center gap-1 rounded-[4px] px-2 text-[13px] transition-colors',
+              'flex h-7 items-center gap-1 rounded-[4px] px-2 text-[12px] transition-colors',
               isActive(library.root)
                 ? 'bg-accent font-medium text-foreground'
                 : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground',
@@ -332,7 +332,7 @@ export default function LibraryTree() {
             </button>
             <span
               class={cn(
-                'min-w-[20px] shrink-0 rounded-[4px] px-2 text-center text-[11px] leading-4 tabular-nums',
+                'min-w-[22px] shrink-0 rounded-[4px] px-2 text-center text-[10px] leading-4 tabular-nums',
                 isActive(library.root)
                   ? 'bg-accent text-foreground'
                   : 'bg-muted text-muted-foreground'

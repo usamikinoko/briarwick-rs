@@ -10,12 +10,14 @@ pub struct WindowState {
 }
 
 fn main_window(app: &AppHandle) -> Result<tauri::WebviewWindow, String> {
-    app.get_webview_window("main").ok_or_else(|| "主窗口不存在".to_string())
+    app.get_webview_window("main").ok_or_else(|| "窗口不存在".to_string())
 }
 
 fn read_state(app: &AppHandle) -> WindowState {
     WindowState {
-        fullscreen: main_window(app).and_then(|window| window.is_fullscreen().map_err(|e| e.to_string())).unwrap_or(false),
+        fullscreen: main_window(app)
+            .and_then(|window| window.is_fullscreen().map_err(|e| e.to_string()))
+            .unwrap_or(false),
     }
 }
 
@@ -54,6 +56,20 @@ pub fn window_toggle_fullscreen(app: AppHandle) -> WindowState {
 }
 
 #[tauri::command]
+pub fn window_toggle_maximize(app: AppHandle) {
+    if let Ok(window) = main_window(&app) {
+        let maximized = window.is_maximized().unwrap_or(false);
+        if maximized {
+            let _ = window.unmaximize();
+            log_info("window", "还原窗口");
+        } else {
+            let _ = window.maximize();
+            log_info("window", "最大化窗口");
+        }
+    }
+}
+
+#[tauri::command]
 pub fn window_start_dragging(app: AppHandle) {
     if let Ok(window) = main_window(&app) {
         let _ = window.start_dragging();
@@ -76,11 +92,11 @@ pub fn handle_close_requested(window: &tauri::Window, api: &tauri::CloseRequestA
     }
     api.prevent_close();
     let _ = window.emit("window-flush-request", ());
-    log_debug("window", "向渲染层发出关闭前刷写请求");
+    log_debug("window", "向渲染层发送关闭前刷写请求");
     let window_clone = window.clone();
     tauri::async_runtime::spawn(async move {
         tokio::time::sleep(std::time::Duration::from_millis(800)).await;
-        log_info("window", "关闭前刷写已结束（超时强制关闭）");
+        log_info("window", "关闭前刷写已结束，超时强制关闭");
         let _ = window_clone.close();
     });
 }

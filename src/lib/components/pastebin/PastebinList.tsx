@@ -25,7 +25,7 @@ export default function PastebinList(props: {
             strokeWidth={1.9}
           />
           <input
-            class="h-6 w-full rounded-[4px] border border-line bg-surface pl-7 pr-7 text-[12px] leading-4 text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-line-strong focus:ring-2 focus:ring-ring/25"
+            class="h-7 w-full rounded-[4px] border border-line bg-surface pl-7 pr-7 text-[12px] leading-4 text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-line-strong focus:ring-2 focus:ring-ring/25"
             placeholder="搜索标题或内容"
             value={props.query}
             aria-label="搜索贴文"
@@ -36,7 +36,7 @@ export default function PastebinList(props: {
           <Show when={props.query}>
             <button
               type="button"
-              class="absolute right-1 top-1/2 grid size-5 -translate-y-1/2 place-items-center rounded-[4px] text-muted-foreground/70 transition-colors hover:bg-accent/60 hover:text-foreground"
+              class="absolute right-1.5 top-1/2 grid size-5 -translate-y-1/2 place-items-center rounded-[4px] text-muted-foreground/70 transition-colors hover:bg-accent/60 hover:text-foreground"
               aria-label="清空搜索"
               onClick={() => props.onQuery('')}
             >
@@ -79,7 +79,7 @@ export default function PastebinList(props: {
               <span class="flex w-full items-center gap-2">
                 <span
                   class={cn(
-                    'rounded border px-1 py-px text-[11px] leading-none',
+                    'rounded-[3px] border px-1.5 py-0.5 text-[11px] leading-none',
                     KIND_META[entry.kind].badge
                   )}
                 >

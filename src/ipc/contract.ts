@@ -11,6 +11,7 @@ export const IPC = {
   windowClose: 'briarwick:window:close',
   windowGetState: 'briarwick:window:get-state',
   windowToggleFullscreen: 'briarwick:window:toggle-fullscreen',
+  windowToggleMaximize: 'briarwick:window:toggle-maximize',
   windowStateChanged: 'briarwick:window:state-changed',
   windowFlushRequest: 'briarwick:window:flush-request',
   windowFlushDone: 'briarwick:window:flush-done',
@@ -766,6 +767,7 @@ export interface BriarwickBridge {
     getState(): Promise<WindowState>
     /** 在全屏与窗口化之间切换，并返回切换后的状态。 */
     toggleFullscreen(): Promise<WindowState>
+    toggleMaximize(): Promise<void>
     /** 订阅窗口状态变化，返回取消订阅函数。 */
     onStateChange(listener: (state: WindowState) => void): () => void
     /**

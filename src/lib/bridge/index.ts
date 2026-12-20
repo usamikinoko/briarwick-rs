@@ -100,6 +100,7 @@ export const bridge: BriarwickBridge = {
     close: () => void invoke<void>('window_close'),
     getState: () => invoke<WindowState>('window_get_state'),
     toggleFullscreen: () => invoke<WindowState>('window_toggle_fullscreen'),
+    toggleMaximize: () => invoke<void>('window_toggle_maximize'),
     onStateChange: (listener) => listenEvent('window-state-changed', listener),
     onFlushRequest: (listener) => listenEvent('window-flush-request', listener),
     flushComplete: () => void invoke<void>('window_flush_complete')

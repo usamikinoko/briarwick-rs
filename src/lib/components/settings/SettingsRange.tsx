@@ -10,7 +10,7 @@ export default function SettingsRange(props: {
   const unit = () => props.unit ?? 'px'
 
   return (
-    <div class="flex w-full min-w-0 items-center gap-3">
+    <div class="flex w-full min-w-0 items-center gap-2">
       <input
         type="range"
         class="h-5 min-w-0 flex-1 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring/30"

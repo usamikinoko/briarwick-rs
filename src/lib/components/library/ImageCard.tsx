@@ -3,6 +3,7 @@ import type { LibraryImage } from '@ipc/contract'
 import { imageDrag } from '$lib/stores/image-drag.svelte'
 import { cn } from '$lib/utils/cn'
 import { observeRange } from '$lib/utils/image-observer'
+import { scheduleImageLoad } from '$lib/utils/image-load-queue'
 import { mediaUrl } from '$lib/utils/media'
 
 export default function ImageCard(props: {
@@ -12,14 +13,13 @@ export default function ImageCard(props: {
   masonry?: boolean
 }) {
   let card: HTMLDivElement | undefined
-  const [near, setNear] = createSignal(false)
-  const [lowLoaded, setLowLoaded] = createSignal(false)
-  const [previewRequested, setPreviewRequested] = createSignal(false)
-  const [previewLoaded, setPreviewLoaded] = createSignal(false)
+  const [loading, setLoading] = createSignal(false)
+  const [loaded, setLoaded] = createSignal(false)
   const [dragging, setDragging] = createSignal(false)
+  let cancelLoad: (() => void) | null = null
+  let releaseSlot: (() => void) | null = null
 
-  const low = () => mediaUrl(props.image.path, 48, props.image.modifiedAt)
-  const preview = () => mediaUrl(props.image.path, 400, props.image.modifiedAt)
+  const source = () => mediaUrl(props.image.path, 0, props.image.modifiedAt)
   const ratio = () =>
     props.masonry && props.image.width && props.image.height
       ? `${props.image.width} / ${props.image.height}`
@@ -38,9 +38,19 @@ export default function ImageCard(props: {
     imageDrag.end()
   }
 
-  function lowReady(): void {
-    setLowLoaded(true)
-    setPreviewRequested(true)
+  function clearLoad(): void {
+    cancelLoad?.()
+    cancelLoad = null
+    releaseSlot?.()
+    releaseSlot = null
+    setLoading(false)
+    setLoaded(false)
+  }
+
+  function finishLoad(): void {
+    setLoaded(true)
+    releaseSlot?.()
+    releaseSlot = null
   }
 
   createEffect(() => {
@@ -48,13 +58,20 @@ export default function ImageCard(props: {
     if (!element) return
     onCleanup(
       observeRange(element, (inside) => {
-        setNear(inside)
-        if (inside) return
-        setLowLoaded(false)
-        setPreviewRequested(false)
-        setPreviewLoaded(false)
+        if (!inside) {
+          clearLoad()
+          return
+        }
+        if (loading() || cancelLoad || releaseSlot) return
+        cancelLoad = scheduleImageLoad((release) => {
+          cancelLoad = null
+          releaseSlot = release
+          setLoaded(false)
+          setLoading(true)
+        })
       })
     )
+    onCleanup(clearLoad)
   })
 
   return (
@@ -65,7 +82,7 @@ export default function ImageCard(props: {
       tabindex="0"
       aria-label={`查看 ${props.image.name}`}
       class={cn(
-        'group relative cursor-pointer overflow-hidden rounded-[4px] border border-line bg-muted/30 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50',
+        'group relative cursor-pointer overflow-hidden rounded-[4px] border border-line bg-muted/20 outline-none transition-[border-color,opacity] duration-150 focus-visible:ring-2 focus-visible:ring-ring/50',
         props.masonry ? 'w-full' : 'aspect-square',
         dragging() && 'opacity-40'
       )}
@@ -83,42 +100,36 @@ export default function ImageCard(props: {
       }}
       onContextMenu={(event) => props.onMenu(event)}
     >
-      <Show when={near()}>
+      <Show when={loading()}>
         <div
           class={cn(
-            'relative transition-transform duration-300 ease-out group-hover:scale-[1.05]',
+            'relative overflow-hidden transition-transform duration-300 ease-out group-hover:scale-[1.04]',
             natural() ? 'w-full' : 'size-full'
           )}
         >
+          <div
+            aria-hidden="true"
+            class={cn(
+              'pointer-events-none absolute inset-0 scale-110 bg-cover bg-center blur-xl saturate-[1.08]',
+              'transition-opacity duration-500 ease-out',
+              loaded() ? 'opacity-100' : 'opacity-0'
+            )}
+            style={{ 'background-image': loaded() ? `url("${source()}")` : 'none' }}
+          />
+
           <img
-            src={low()}
+            src={source()}
             alt={props.image.name}
             draggable="false"
             decoding="async"
             class={cn(
-              natural() ? 'block h-auto w-full' : 'block size-full object-contain',
-              'transition-opacity duration-200 ease-out',
-              lowLoaded() ? 'opacity-100' : 'opacity-0'
+              natural() ? 'relative block h-auto w-full' : 'relative block size-full object-contain',
+              'transition-opacity duration-500 ease-out',
+              loaded() ? 'opacity-100' : 'opacity-0'
             )}
-            onLoad={lowReady}
-            onError={lowReady}
+            onLoad={finishLoad}
+            onError={finishLoad}
           />
-
-          <Show when={previewRequested()}>
-            <img
-              src={preview()}
-              alt=""
-              aria-hidden="true"
-              draggable="false"
-              decoding="async"
-              class={cn(
-                'absolute inset-0 size-full object-contain transition-opacity duration-200 ease-out',
-                previewLoaded() ? 'opacity-100' : 'opacity-0'
-              )}
-              onLoad={() => setPreviewLoaded(true)}
-              onError={() => setPreviewLoaded(true)}
-            />
-          </Show>
         </div>
       </Show>
     </div>

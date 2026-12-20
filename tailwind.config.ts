@@ -36,6 +36,10 @@ export default {
           DEFAULT: withOpacity('--accent'),
           foreground: withOpacity('--accent-foreground')
         },
+        keycap: {
+          DEFAULT: withOpacity('--keycap'),
+          foreground: withOpacity('--keycap-foreground')
+        },
         destructive: {
           DEFAULT: withOpacity('--destructive'),
           foreground: withOpacity('--destructive-foreground')

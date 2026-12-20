@@ -22,7 +22,7 @@ export default function StitchThumbs(props: {
             </span>
             <button
               type="button"
-              class="grid size-6 shrink-0 place-items-center rounded text-muted-foreground/70 outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/25"
+              class="grid size-7 shrink-0 place-items-center rounded-[4px] text-muted-foreground/70 outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/25"
               aria-label={`移除 ${image.width}×${image.height} 这张图`}
               onClick={() => props.onRemove(image.id)}
             >

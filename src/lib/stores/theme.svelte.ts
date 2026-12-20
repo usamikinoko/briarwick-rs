@@ -25,6 +25,11 @@ function paint(): void {
   const root = document.documentElement
   root.dataset.theme = preference.theme
   root.dataset.mdTheme = preference.markdownTheme
+  try {
+    localStorage.setItem('briarwick-theme', preference.theme)
+  } catch {
+    void 0
+  }
   applyPrimary(root, preference.theme, preference.primaryColor)
 }
 

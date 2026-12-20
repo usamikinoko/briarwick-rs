@@ -36,7 +36,7 @@ export default function ImageEditorPage() {
                 <button
                   type="button"
                   class={cn(
-                    'grid size-6 place-items-center rounded-[4px] border outline-none transition-colors',
+                    'grid size-7 place-items-center rounded-[4px] border outline-none transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.96]',
                     'focus-visible:ring-2 focus-visible:ring-ring/40',
                     active() === tool.id
                       ? 'border-ring bg-accent text-foreground'
@@ -46,7 +46,7 @@ export default function ImageEditorPage() {
                   aria-current={active() === tool.id ? 'page' : undefined}
                   onClick={() => select(tool.id)}
                 >
-                  <Dynamic component={tool.icon} class="size-3.5" strokeWidth={1.9} />
+                  <Dynamic component={tool.icon} class="size-4" strokeWidth={1.9} />
                 </button>
               </Tooltip>
             )}

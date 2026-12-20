@@ -131,13 +131,6 @@ export function shortDate(key: string): string {
   return key.slice(5).replace('-', '/')
 }
 
-/** 本地今天，用来给热力图当前的格子描一圈边。 */
-export function todayKey(): string {
-  const now = new Date()
-  const month = String(now.getMonth() + 1).padStart(2, '0')
-  const day = String(now.getDate()).padStart(2, '0')
-  return `${now.getFullYear()}-${month}-${day}`
-}
 
 /** 序列里最长的一段连续净增，用作卡片的参照值。 */
 export function longestStreak(days: readonly DailyDelta[]): number {
