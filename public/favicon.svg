@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2c3157" />
+      <stop offset="1" stop-color="#12121f" />
+    </linearGradient>
+    <linearGradient id="p1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9e1024" />
+      <stop offset="1" stop-color="#c2182c" />
+    </linearGradient>
+    <linearGradient id="p2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c2182c" />
+      <stop offset="1" stop-color="#e8394a" />
+    </linearGradient>
+    <linearGradient id="p3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8394a" />
+      <stop offset="1" stop-color="#ff6470" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)" />
+    <path d="M-7 -2 C-11 -7 -11.5 -15 -5 -19.5 C-2 -21.5 2 -21.5 5 -19.5 C11.5 -15 11 -7 7 -2 C4 1.5 -4 1.5 -7 -2 Z" transform="translate(32 34) rotate(0) scale(1)" fill="url(#p1)" />
+    <path d="M-7 -2 C-11 -7 -11.5 -15 -5 -19.5 C-2 -21.5 2 -21.5 5 -19.5 C11.5 -15 11 -7 7 -2 C4 1.5 -4 1.5 -7 -2 Z" transform="translate(32 34) rotate(60) scale(1)" fill="url(#p1)" />
+    <path d="M-7 -2 C-11 -7 -11.5 -15 -5 -19.5 C-2 -21.5 2 -21.5 5 -19.5 C11.5 -15 11 -7 7 -2 C4 1.5 -4 1.5 -7 -2 Z" transform="translate(32 34) rotate(120) scale(1)" fill="url(#p1)" />
+    <path d="M-7 -2 C-11 -7 -11.5 -15 -5 -19.5 C-2 -21.5 2 -21.5 5 -19.5 C11.5 -15 11 -7 7 -2 C4 1.5 -4 1.5 -7 -2 Z" transform="translate(32 34) rotate(180) scale(1)" fill="url(#p1)" />
+    <path d="M-7 -2 C-11 -7 -11.5 -15 -5 -19.5 C-2 -21.5 2 -21.5 5 -19.5 C11.5 -15 11 -7 7 -2 C4 1.5 -4 1.5 -7 -2 Z" transform="translate(32 34) rotate(240) scale(1)" fill="url(#p1)" />
+    <path d="M-7 -2 C-11 -7 -11.5 -15 -5 -19.5 C-2 -21.5 2 -21.5 5 -19.5 C11.5 -15 11 -7 7 -2 C4 1.5 -4 1.5 -7 -2 Z" transform="translate(32 34) rotate(300) scale(1)" fill="url(#p1)" />
+    <path d="M-7 -2 C-11 -7 -11.5 -15 -5 -19.5 C-2 -21.5 2 -21.5 5 -19.5 C11.5 -15 11 -7 7 -2 C4 1.5 -4 1.5 -7 -2 Z" transform="translate(32 34) rotate(36) scale(0.74)" fill="url(#p2)" />
+    <path d="M-7 -2 C-11 -7 -11.5 -15 -5 -19.5 C-2 -21.5 2 -21.5 5 -19.5 C11.5 -15 11 -7 7 -2 C4 1.5 -4 1.5 -7 -2 Z" transform="translate(32 34) rotate(108) scale(0.74)" fill="url(#p2)" />
+    <path d="M-7 -2 C-11 -7 -11.5 -15 -5 -19.5 C-2 -21.5 2 -21.5 5 -19.5 C11.5 -15 11 -7 7 -2 C4 1.5 -4 1.5 -7 -2 Z" transform="translate(32 34) rotate(180) scale(0.74)" fill="url(#p2)" />
+    <path d="M-7 -2 C-11 -7 -11.5 -15 -5 -19.5 C-2 -21.5 2 -21.5 5 -19.5 C11.5 -15 11 -7 7 -2 C4 1.5 -4 1.5 -7 -2 Z" transform="translate(32 34) rotate(252) scale(0.74)" fill="url(#p2)" />
+    <path d="M-7 -2 C-11 -7 -11.5 -15 -5 -19.5 C-2 -21.5 2 -21.5 5 -19.5 C11.5 -15 11 -7 7 -2 C4 1.5 -4 1.5 -7 -2 Z" transform="translate(32 34) rotate(324) scale(0.74)" fill="url(#p2)" />
+    <path d="M-7 -2 C-11 -7 -11.5 -15 -5 -19.5 C-2 -21.5 2 -21.5 5 -19.5 C11.5 -15 11 -7 7 -2 C4 1.5 -4 1.5 -7 -2 Z" transform="translate(32 34) rotate(72) scale(0.52)" fill="url(#p3)" />
+    <path d="M-7 -2 C-11 -7 -11.5 -15 -5 -19.5 C-2 -21.5 2 -21.5 5 -19.5 C11.5 -15 11 -7 7 -2 C4 1.5 -4 1.5 -7 -2 Z" transform="translate(32 34) rotate(144) scale(0.52)" fill="url(#p3)" />
+    <path d="M-7 -2 C-11 -7 -11.5 -15 -5 -19.5 C-2 -21.5 2 -21.5 5 -19.5 C11.5 -15 11 -7 7 -2 C4 1.5 -4 1.5 -7 -2 Z" transform="translate(32 34) rotate(216) scale(0.52)" fill="url(#p3)" />
+    <path d="M-7 -2 C-11 -7 -11.5 -15 -5 -19.5 C-2 -21.5 2 -21.5 5 -19.5 C11.5 -15 11 -7 7 -2 C4 1.5 -4 1.5 -7 -2 Z" transform="translate(32 34) rotate(288) scale(0.52)" fill="url(#p3)" />
+    <path d="M-7 -2 C-11 -7 -11.5 -15 -5 -19.5 C-2 -21.5 2 -21.5 5 -19.5 C11.5 -15 11 -7 7 -2 C4 1.5 -4 1.5 -7 -2 Z" transform="translate(32 34) rotate(360) scale(0.52)" fill="url(#p3)" />
+    <circle cx="32" cy="34" r="7" fill="#8f0d21" />
+    <path d="M-7 -2 C-11 -7 -11.5 -15 -5 -19.5 C-2 -21.5 2 -21.5 5 -19.5 C11.5 -15 11 -7 7 -2 C4 1.5 -4 1.5 -7 -2 Z" transform="translate(32 34) rotate(36) scale(0.38)" fill="url(#p2)" />
+    <path d="M-7 -2 C-11 -7 -11.5 -15 -5 -19.5 C-2 -21.5 2 -21.5 5 -19.5 C11.5 -15 11 -7 7 -2 C4 1.5 -4 1.5 -7 -2 Z" transform="translate(32 34) rotate(108) scale(0.38)" fill="url(#p2)" />
+    <path d="M-7 -2 C-11 -7 -11.5 -15 -5 -19.5 C-2 -21.5 2 -21.5 5 -19.5 C11.5 -15 11 -7 7 -2 C4 1.5 -4 1.5 -7 -2 Z" transform="translate(32 34) rotate(180) scale(0.38)" fill="url(#p2)" />
+    <path d="M-7 -2 C-11 -7 -11.5 -15 -5 -19.5 C-2 -21.5 2 -21.5 5 -19.5 C11.5 -15 11 -7 7 -2 C4 1.5 -4 1.5 -7 -2 Z" transform="translate(32 34) rotate(252) scale(0.38)" fill="url(#p2)" />
+    <path d="M-7 -2 C-11 -7 -11.5 -15 -5 -19.5 C-2 -21.5 2 -21.5 5 -19.5 C11.5 -15 11 -7 7 -2 C4 1.5 -4 1.5 -7 -2 Z" transform="translate(32 34) rotate(324) scale(0.38)" fill="url(#p2)" />
+    <circle cx="30.8" cy="32.2" r="2.4" fill="#ff6470" />
+</svg>

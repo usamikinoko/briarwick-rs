@@ -1,0 +1,458 @@
+// 知识仓库编辑区的两块界面：顶部工具栏与悬浮目录。
+//
+// 颜色全部取自 app.css 的设计令牌，与编辑器骨架（editor.scss）、正文样式
+// （markdown.scss）分开维护；这里只管「界面」这层，不碰正文排版。
+
+.note-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+  height: 44px;
+  padding: 0 12px;
+  border-bottom: 1px solid hsl(var(--line) / 0.55);
+}
+
+// ── 左侧：面包屑 ──────────────────────────────────────────────────────
+// 不可点击，只是「我在仓库的哪个位置」的坐标；目录段可被压缩省略，
+// 文件名固定不缩，长路径下优先保住当前文件的名字。
+.note-crumb {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 3px;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1;
+  color: hsl(var(--muted-foreground));
+
+  svg {
+    flex: none;
+  }
+}
+
+.note-crumb__icon {
+  width: 14px;
+  height: 14px;
+  margin-right: 3px;
+  color: hsl(var(--muted-foreground) / 0.7);
+}
+
+.note-crumb__sep {
+  width: 12px;
+  height: 12px;
+  color: hsl(var(--muted-foreground) / 0.35);
+}
+
+.note-crumb svg {
+  stroke-width: 2;
+}
+
+.note-crumb__part {
+  min-width: 0;
+  max-width: 148px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-crumb__file {
+  flex: none;
+  max-width: 260px;
+  overflow: hidden;
+  color: hsl(var(--foreground));
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// ── 中部：格式化按钮 ──────────────────────────────────────────────────
+.note-tools {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.note-tools__sep {
+  width: 1px;
+  height: 16px;
+  margin: 0 5px;
+  background: hsl(var(--line) / 0.5);
+}
+
+.note-tool {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: hsl(var(--muted-foreground));
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+
+  &:hover:not(:disabled) {
+    background: hsl(var(--foreground) / 0.06);
+    color: hsl(var(--foreground));
+  }
+
+  &:active:not(:disabled) {
+    background: hsl(var(--foreground) / 0.1);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.35;
+  }
+
+  // 键盘走到这里时给一圈提示：工具栏不在编辑区里，光靠光标位置看不出焦点
+  &:focus-visible {
+    outline: 2px solid hsl(var(--ring) / 0.45);
+    outline-offset: 1px;
+  }
+
+  // 选区已经带有这个语法：底色点亮，图标也换成主题色
+  &[data-active='true'] {
+    background: hsl(var(--primary) / 0.1);
+    color: hsl(var(--primary));
+  }
+
+  // 图标统一成同一套：16px 方框、一笔 2.2（按 24 视图缩到 16px 约 1.47px）。
+  // 之前每颗按观感各补 1.8–2.4，摆在一起反而粗细不一致。
+  svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2.2;
+  }
+}
+
+// 用字母做图标的按钮：字号与字重按 2.2 的线宽配，视觉重量和 svg 图标齐平
+.note-tool__glyph {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+// 高亮按钮：字母 A 落在按钮正中，色条压在下边的留白里。
+// 之前用 flex 列排版，A 被色条挤得整体偏高，看着不在中间。
+.note-tool--mark .note-tool__glyph {
+  transform: translateY(-1px);
+}
+
+.note-tool__bar {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 11px;
+  height: 2.5px;
+  border-radius: 1px;
+  transform: translateX(-50%);
+}
+
+// ── 右侧：模式与更多 ──────────────────────────────────────────────────
+.note-controls {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 2px;
+}
+
+// ── 字数卡片 ──────────────────────────────────────────────────────────
+// 和悬浮目录同一套定位思路：绝对定位贴住右下角，不参与布局，开关它时正文
+// 一个像素都不位移。玻璃感取到 0.92，压住正文最后一两行也不至于糊成一片。
+.note-stats {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px;
+  border: 1px solid hsl(var(--line) / 0.45);
+  border-radius: 8px;
+  background: hsl(var(--surface) / 0.92);
+  box-shadow: 0 4px 14px hsl(0 0% 10% / 0.06);
+  color: hsl(var(--muted-foreground) / 0.75);
+  font-size: 10.5px;
+  line-height: 1;
+  // 只是读数：指针穿过去，滚到底也照样能选中它背后的正文
+  pointer-events: none;
+}
+
+.note-stats__item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+
+  b {
+    color: hsl(var(--foreground) / 0.72);
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+}
+
+// ── 悬浮目录 ──────────────────────────────────────────────────────────
+// 绝对定位的浮层：不参与布局、不占编辑区宽度，开关它与关掉它时正文一个像素
+// 都不位移。收起时是一条 46px 的窄槽，用长短不一的短横代替标题——长短按级别
+// 递减，缩进按级别递增，像一条竖着的缩略目录；悬停或键盘走进去才展开成完整
+// 宽度，露出文字。
+.note-outline {
+  position: absolute;
+  top: 12%;
+  right: 12px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  width: 46px;
+  max-width: calc(100% - 24px);
+  max-height: min(54%, 420px);
+  padding: 5px 4px 6px;
+  border: 1px solid hsl(var(--line) / 0.5);
+  border-radius: 10px;
+  background: hsl(var(--surface) / 0.97);
+  box-shadow: 0 6px 18px hsl(0 0% 10% / 0.07);
+  // 宽度是唯一会动的几何量：右边缘钉在 12px 不动，只从左边长出来，
+  // 所以展开时不会有「整块往左挪」的错觉
+  transition:
+    width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+
+  // 鼠标进来时完全不透明：要读标题、要点击，就别再跟正文叠色
+  &:hover,
+  &:focus-within {
+    width: 196px;
+    border-color: hsl(var(--line) / 0.62);
+    background: hsl(var(--surface) / 0.98);
+    box-shadow: 0 12px 30px hsl(0 0% 10% / 0.13);
+  }
+}
+
+.note-outline__head {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  height: 25px;
+  padding: 0 2px 5px 4px;
+  color: hsl(var(--muted-foreground) / 0.6);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+// 收起时这个小图标是整条窄槽的门面，居中显示；展开后落到「目录」两个字前面
+.note-outline__mark {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  stroke-width: 2.2;
+}
+
+.note-outline__title {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  // 文字等宽度铺开得差不多了再浮出来，横竖同时动会显得整块在抖
+  transition: opacity 110ms ease 100ms;
+}
+
+.note-outline__close {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-left: auto;
+  border-radius: 4px;
+  color: hsl(var(--muted-foreground) / 0.55);
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    opacity 110ms ease 100ms;
+
+  &:hover {
+    background: hsl(var(--foreground) / 0.07);
+    color: hsl(var(--foreground));
+  }
+
+  &:focus-visible {
+    outline: 2px solid hsl(var(--ring) / 0.45);
+    outline-offset: 1px;
+  }
+
+  svg {
+    width: 12px;
+    height: 12px;
+    stroke-width: 2.2;
+  }
+}
+
+.note-outline__empty {
+  padding: 0 5px 3px;
+  color: hsl(var(--muted-foreground) / 0.55);
+  font-size: 11.5px;
+  transition: opacity 110ms ease 100ms;
+}
+
+.note-outline__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.note-outline__item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  overflow: hidden;
+  padding-top: 3px;
+  padding-right: 8px;
+  padding-bottom: 3px;
+  // 缩进跟着标题级别走：一级 8px，每深一级 +10px
+  padding-left: calc(8px + (var(--level) - 1) * 10px);
+  border-radius: 5px;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+  line-height: 18px;
+  text-align: left;
+  transition:
+    padding-left 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 120ms ease,
+    color 120ms ease;
+
+  // 窄槽里的那根短横：展开态宽度收成 0，文字才能贴回缩进位
+  &::before {
+    content: '';
+    flex: none;
+    width: 0;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    opacity: 0;
+    transition:
+      width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 140ms ease;
+  }
+
+  &[data-level='1'] {
+    color: hsl(var(--foreground) / 0.86);
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  &:hover {
+    background: hsl(var(--foreground) / 0.05);
+    color: hsl(var(--foreground));
+  }
+
+  // 当前正在看的那一级标题
+  &[data-active='true'] {
+    background: hsl(var(--primary) / 0.09);
+    color: hsl(var(--primary));
+    font-weight: 500;
+  }
+}
+
+.note-outline__label {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: opacity 110ms ease 100ms;
+}
+
+// 收起态：只有窄槽。整块规则挂在 :not(:hover):not(:focus-within) 上，
+// 展开后自然失效，不用为两种形态各维护一套变量。
+// 限在 hover: hover 的设备上——触屏没有「移开」这一步，展开就缩不回去了。
+@media (hover: hover) {
+  .note-outline:not(:hover):not(:focus-within) {
+    .note-outline__head {
+      justify-content: center;
+      padding-right: 0;
+      padding-left: 0;
+    }
+
+    // 用绝对定位居中：标题与叉号还占着位子（只是透明），
+    // 靠 flex 居中会把图标顶偏半个标题宽
+    .note-outline__mark {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .note-outline__title,
+    .note-outline__empty {
+      opacity: 0;
+    }
+
+    .note-outline__close {
+      visibility: hidden;
+      opacity: 0;
+    }
+
+    .note-outline__label {
+      opacity: 0;
+      transition-delay: 0ms;
+    }
+
+    .note-outline__item {
+      // 36px 的槽里塞不下 58px 的缩进，换成 3px 一级；起点 6px，
+      // 让整排短横大致居中，而不是全挤在左边
+      padding-right: 4px;
+      padding-left: calc(6px + (var(--level) - 1) * 3px);
+      background: transparent;
+    }
+
+    .note-outline__item::before {
+      width: calc(22px - (var(--level) - 1) * 1.8px);
+      opacity: 0.42;
+    }
+
+    // 一级标题的那根略粗，扫一眼能分出层级
+    .note-outline__item[data-level='1']::before {
+      height: 2.5px;
+    }
+
+    .note-outline__item[data-active='true']::before {
+      opacity: 1;
+    }
+
+    // 窄槽里不该冒出一条滚动条，滚轮与自动跟随照样能用
+    .note-outline__list {
+      scrollbar-width: none;
+    }
+
+    .note-outline__list::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note-outline,
+  .note-outline__item,
+  .note-outline__item::before,
+  .note-outline__title,
+  .note-outline__empty,
+  .note-outline__label,
+  .note-outline__close {
+    transition: none;
+  }
+}
+

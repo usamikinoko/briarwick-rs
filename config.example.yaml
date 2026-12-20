@@ -1,0 +1,78 @@
+# Briarwick 启动配置
+#
+# 用法：复制本文件为 config.yaml 后按需修改，config.yaml 不进版本库。
+# 字段缺失或格式错误时应用会退回内置默认值，不会因此启动失败；
+# 改完需要重启应用生效。设置页保存时只改对应字段，注释与顺序都会保留。
+
+# 应用信息：显示在标题栏、侧边栏顶部与「关于」菜单
+name: Briarwick
+version: 0.0.1
+
+window:
+  # 启动时最大化。最大化只占满工作区，系统任务栏仍然可见可点；
+  # 设为 false 则按 1280×820 的默认窗口尺寸打开。
+  maximize: true
+
+image:
+  # 图像资源根目录：图像管理页从这里开始展示目录树。
+  # 留空则图库不加载任何内容，可以在设置页里选择目录后保存。
+  rootDir: 'E:\path\to\your\image\library'
+  # 上传/粘贴图像体积上限（字节），超过时提示压缩后导入；默认 2MB。
+  maxUploadBytes: 2097152
+  # 图库自己的 COS 参数，与知识仓库各用各的桶。
+  sync:
+    endpoint: ''
+    region: ''
+    bucket: ''
+    accessKeyId: ''
+    secretAccessKey: ''
+    remotePrefix: ''
+    forcePathStyle: false
+    generateFolderObject: false
+    concurrency: 5
+    skipSizeLargerThan: -1
+    deleteRemote: false
+    protectModifyPercentage: 100
+
+imaging:
+  # 图像编辑成品的下载目录：裁剪、拼接、转换、提升的成品都静默存到这里。
+  # 留空则跟随系统下载目录；目录不存在时会自动建出来。
+  downloadDir: ''
+
+notes:
+  # 知识仓库根目录：知识仓库页从这里开始展示 markdown 文件树。
+  # 留空则该页只提示去设置里选择目录，不会扫描任何路径。
+  rootDir: ''
+  # 知识仓库自己的 COS 参数，通常指向另一个存储桶。
+  sync:
+    endpoint: ''
+    region: ''
+    bucket: ''
+    accessKeyId: ''
+    secretAccessKey: ''
+    remotePrefix: ''
+    forcePathStyle: false
+    generateFolderObject: false
+    concurrency: 5
+    skipSizeLargerThan: -1
+    deleteRemote: false
+    protectModifyPercentage: 100
+
+journal:
+  # 流年碎记根目录：与知识仓库同构，只是日记单独放一处。
+  # 留空则该页只提示去设置里选择目录，不会扫描任何路径。
+  rootDir: ''
+  # 流年碎记自己的 COS 参数，同样独立一个存储桶。
+  sync:
+    endpoint: ''
+    region: ''
+    bucket: ''
+    accessKeyId: ''
+    secretAccessKey: ''
+    remotePrefix: ''
+    forcePathStyle: false
+    generateFolderObject: false
+    concurrency: 5
+    skipSizeLargerThan: -1
+    deleteRemote: false
+    protectModifyPercentage: 100

@@ -1,0 +1,468 @@
+// Markdown 正文的结构样式：所有 cm-md-* 选择器都在这里，只引用 --md-* 变量。
+//
+// 颜色分两层：palette.scss 给出跟着应用主题色的默认值（链接、复选框），
+// 主题目录下的 markdown-light.scss 给基准值、markdown-dark.scss 在
+// data-theme='dark' 下覆盖，两者都可以盖掉继承来的那几项。加一套主题 =
+// 新建目录 + 一行注册，这份文件不用动。代码块的 token 颜色另见
+// styles/code-theme.scss。
+
+.note-editor {
+  // 光标落在某行时露出的语法符号：与正文同色，只是不跟随粗体/斜体
+  .cm-md-mark {
+    color: var(--md-ink);
+    font-weight: 400;
+    font-style: normal;
+    text-decoration: none;
+  }
+
+  // 被光标碰到、退回原文的那段内容：不带任何语法样式，就是纯文本。
+  // 单独出一条而不是复用 .cm-md-mark，是因为这层要盖掉父级语法的粗体、
+  // 斜体与删除线（例如粗体里嵌的斜体，露出来的部分不该还是粗的）
+  .cm-md-plain {
+    color: var(--md-ink);
+    font-weight: 400;
+    font-style: normal;
+    text-decoration: none;
+  }
+
+  .cm-md-strong {
+    font-weight: 700;
+  }
+
+  .cm-md-em {
+    font-style: italic;
+  }
+
+  .cm-md-strike {
+    color: var(--md-ink-soft);
+    text-decoration: line-through;
+  }
+
+  .cm-md-code {
+    padding: 0.08em 0.34em;
+    border-radius: 4px;
+    background: var(--md-fill);
+    font-family: 'Cascadia Mono', 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+    font-size: 0.9em;
+    font-weight: 400;
+    box-decoration-break: clone;
+  }
+
+  // 链接：`[xx](xx)` 与正文里的裸链接共用这一套。悬停时颜色加深、指针换成
+  // 手型——它能点开，得让人一眼看出来
+  .cm-md-link {
+    color: var(--md-link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    transition: color 120ms ease;
+  }
+
+  .cm-md-link:hover {
+    color: var(--md-link-hover);
+    cursor: pointer;
+  }
+
+  // 没有可打开去向的链接（相对路径、mailto 之类）：颜色照旧，但不给手型，免得点空
+  .cm-md-link-inert:hover {
+    color: var(--md-link);
+    cursor: text;
+  }
+
+  // 高亮：底色只包住文字，圆角与内边距都很薄，不至于撑高行盒
+  .cm-md-hl {
+    padding: 0.06em 0.25em;
+    border-radius: 3px;
+    background: var(--md-hl-yellow);
+  }
+
+  .cm-md-hl-red {
+    background: var(--md-hl-red);
+  }
+
+  .cm-md-hl-orange {
+    background: var(--md-hl-orange);
+  }
+
+  .cm-md-hl-green {
+    background: var(--md-hl-green);
+  }
+
+  .cm-md-hl-blue {
+    background: var(--md-hl-blue);
+  }
+
+  .cm-md-hl-purple {
+    background: var(--md-hl-purple);
+  }
+
+  // 标题：字重与 bold 一致，一二级再重一档；不叠字距，
+  // 二级标题的线用内阴影压在行盒底部，不额外占高度，文字上下不会多出留白
+  .cm-md-h1,
+  .cm-md-h2,
+  .cm-md-h3,
+  .cm-md-h4,
+  .cm-md-h5,
+  .cm-md-h6 {
+    font-weight: 700;
+    line-height: 1.34;
+  }
+
+  .cm-md-h1,
+  .cm-md-h2 {
+    font-weight: 800;
+  }
+
+  .cm-md-h1 {
+    font-size: 1.618em;
+  }
+
+  .cm-md-h2 {
+    box-shadow: inset 0 -2px 0 0 var(--md-line);
+    font-size: 1.462em;
+  }
+
+  .cm-md-h3 {
+    font-size: 1.318em;
+  }
+
+  .cm-md-h4 {
+    font-size: 1.188em;
+  }
+
+  .cm-md-h5 {
+    font-size: 1.076em;
+  }
+
+  .cm-md-h6 {
+    color: var(--md-ink-soft);
+    font-size: 1em;
+  }
+
+  // 引用：左侧一条竖线，`>` 收起后靠内边距给正文让位。内边距先落到变量上，
+  // 列表叠在引用里时才能在它的基础上再加半格
+  .cm-line.cm-md-quote {
+    --md-quote-pad: 12px;
+
+    padding-left: var(--md-quote-pad);
+    border-left: 3px solid var(--md-line-quote);
+    color: var(--md-ink-soft);
+  }
+
+  .cm-line.cm-md-quote-2 {
+    --md-quote-pad: 26px;
+
+    padding-left: var(--md-quote-pad);
+  }
+
+  .cm-line.cm-md-quote-3 {
+    --md-quote-pad: 40px;
+
+    padding-left: var(--md-quote-pad);
+  }
+
+  // 列表：整行右移半格，圆点在左、正文跟在其后，不贴左边线；条目里的换行
+  // 由原文空格决定层级，这里只是整体平移，不参与缩进的表达
+  .cm-line.cm-md-list {
+    padding-left: calc(var(--md-quote-pad, 0px) + 0.5em);
+  }
+
+  // 代码块：行内左右各留 18px；围栏行收成 14px 的留白充作上下内边距
+  .cm-line.cm-md-codeblock {
+    padding: 0 18px;
+    background: var(--md-fill-block);
+    font-family: 'Cascadia Mono', 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 22px;
+  }
+
+  // 不换行的代码行：盒子随内容变宽，底色才不会在半路断掉；
+  // 超出的部分由编辑区横向滚动承接
+  .cm-line.cm-md-code-nowrap {
+    width: max-content;
+    min-width: 100%;
+    white-space: pre;
+  }
+
+  // 有顶栏时代码正文的第一行：离顶栏多留一点空隙。围栏行的上下留白
+  // 只在没有顶栏时才出现，所以这一条得单独给（padding-top 会覆盖上面的复位）
+  .cm-line.cm-md-code-pad-top {
+    padding-top: 8px;
+  }
+
+  .cm-md-code-start {
+    border-radius: 8px 8px 0 0;
+  }
+
+  .cm-md-code-end {
+    border-radius: 0 0 8px 8px;
+  }
+
+  // 收起的围栏行：一条纯色留白，充作代码块的上下内边距
+  .cm-line.cm-md-fence {
+    height: 18px;
+    padding-top: 0;
+    padding-bottom: 0;
+    color: transparent;
+    font-size: 0;
+    line-height: 18px;
+  }
+
+  // 代码块顶栏：整行被一个行内控件占满。行高与控件同高，控件顶端对齐，
+  // 行盒才不会被基线撑成两倍高
+  .cm-line.cm-md-code-head {
+    padding: 0;
+    border-radius: 8px 8px 0 0;
+    background: var(--md-fill-head);
+    line-height: 32px;
+  }
+
+  .cm-md-code-bar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 32px;
+    padding: 0 8px 0 18px;
+    border-bottom: 1px solid var(--md-line-soft);
+    color: var(--md-ink-soft);
+    font-family: 'Cascadia Mono', 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 32px;
+    vertical-align: top;
+  }
+
+  .cm-md-code-lang {
+    letter-spacing: 0.03em;
+  }
+
+  .cm-md-code-actions {
+    display: flex;
+    gap: 4px;
+  }
+
+  // 两个方块按钮：22×22，图标居中
+  .cm-md-code-action {
+    display: grid;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--md-ink-soft);
+    cursor: pointer;
+    place-items: center;
+    transition: background 120ms ease, color 120ms ease;
+  }
+
+  .cm-md-code-action:hover {
+    background: var(--md-fill-hover);
+    color: var(--md-ink);
+  }
+
+  .cm-md-code-action svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  // 表格源码：光标落在表里时露出原文，等宽字体才看得出一列一列的对齐
+  .cm-md-table-source {
+    color: var(--md-ink-soft);
+    font-family: 'Cascadia Mono', 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+    font-size: 13.5px;
+    font-weight: 400;
+  }
+
+  // 渲染态的表格：宽度最多撑满正文列，列多时只在这只框里横向滚动
+  .cm-md-table-block {
+    display: block;
+    width: 100%;
+    padding: 8px 0;
+  }
+
+  .cm-md-table-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  table.cm-md-table {
+    width: 100%;
+    min-width: 100%;
+    border-collapse: collapse;
+    color: var(--md-ink);
+    font-size: 0.9em;
+    line-height: 1.5;
+  }
+
+  // 单元格：四周留出 6×10 的内边距，文字默认居中；列宽低于 72px 就撑开，
+  // 列一多自然溢出到上面那层滚动框里
+  .cm-md-table th,
+  .cm-md-table td {
+    min-width: 72px;
+    padding: 6px 10px;
+    border: 1px solid var(--md-line-soft);
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  // 表头：比正文深一档的底色，字重也重一档，扫一眼就知道哪行是标题
+  .cm-md-table th {
+    background: var(--md-fill-head);
+    color: var(--md-ink);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .cm-md-bullet {
+    display: inline-block;
+    width: 0.5em;
+    color: var(--md-ink-soft);
+    text-align: center;
+  }
+
+  .cm-md-bullet-raw {
+    color: var(--md-ink-faint);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cm-md-task {
+    width: 14px;
+    height: 14px;
+    margin: 0 5px 0 0;
+    vertical-align: -2px;
+    accent-color: var(--md-accent);
+    cursor: pointer;
+  }
+
+  // 已放弃：虚线空框里一道短横，与未勾、已勾都分得开；底色不做填充，
+  // 免得这一行整片看起来像是选中状态。短横只取整数像素：14 的框去掉两侧
+  // 各 1px 虚线边框剩 12，6×2 的横条上下各余 5、左右各余 3，落点都在整像素；
+  // 早先那条 1.5px 高的横条刚好卡在半像素上，抗锯齿摊开就成了「没居中」
+  .cm-md-task-void {
+    appearance: none;
+    padding: 0;
+    color: var(--md-ink-faint);
+    background-color: transparent;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: center;
+    background-size: 6px 2px;
+    background-repeat: no-repeat;
+    border: 1px dashed var(--md-ink-faint);
+    border-radius: 3px;
+  }
+
+  .cm-md-task-void:hover {
+    border-color: var(--md-ink-soft);
+    color: var(--md-ink-soft);
+  }
+
+  // 已放弃条目的正文：划掉并压淡，跟删除线语法同一档灰度
+  .cm-md-void {
+    color: var(--md-ink-soft);
+    text-decoration: line-through;
+  }
+
+  // 分割线占满自己那一行，不借外边距撑高度
+  .cm-md-rule {
+    display: inline-block;
+    width: 66%;
+    height: 1px;
+    margin: 0 17%;
+    vertical-align: middle;
+    background: var(--md-line-rule);
+  }
+
+  // 正文里的图像：居中占满行宽，竖图按高度上限截断（上限由设置页给），
+  // 说明文字比正文小一号、颜色更淡，图与文字之间留一点纵向呼吸位
+  .cm-md-image {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 10px 0;
+    vertical-align: top;
+  }
+
+  .cm-md-image img {
+    display: block;
+    max-width: 100%;
+    max-height: var(--note-image-max, 320px);
+    border-radius: 0;
+    object-fit: contain;
+  }
+
+  .cm-md-image-caption {
+    color: var(--md-ink-soft);
+    font-size: 0.86em;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  // 图像布局：一块定好的拼版。卡片尺寸由首图定——首图按自己的比例完整显示，
+  // 后面的卡片与它同宽同高、比例不合就裁切；整块高度不超过图像高度上限，
+  // 比正文列窄就居中
+  .cm-md-il-block {
+    display: block;
+    width: 100%;
+    padding: 10px 0;
+  }
+
+  .cm-md-il {
+    --il-h: min(var(--il-nat-h, 320px), var(--note-image-max, 320px));
+    --il-gap: 6px;
+    display: grid;
+    grid-template-columns: repeat(var(--il-cols, 1), minmax(0, 1fr));
+    gap: var(--il-gap);
+    width: calc(
+      var(--il-cols, 1) * (var(--il-h) * var(--il-ar, 1.5)) + (var(--il-cols, 1) - 1) * var(--il-gap)
+    );
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  .cm-md-il-cell {
+    position: relative;
+    min-width: 0;
+    aspect-ratio: var(--il-ar, 1.5);
+    overflow: hidden;
+  }
+
+  // 首图的比例就是卡片的比例，铺满即完整；其余图沿用同样大小的卡片，多出来的部分裁掉
+  .cm-md-il-cell img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // 缺图的位置留一个虚框占着：布局的形状是设计好的，不该因为少一张图就塌掉。
+  // 里面只放一个照片图标，比写「空位」两个字更安静
+  .cm-md-il-empty {
+    display: grid;
+    border: 1px dashed var(--md-line);
+    background: transparent;
+    place-items: center;
+  }
+
+  .cm-md-il-empty::before {
+    content: '';
+    width: 22px;
+    height: 22px;
+    background-color: var(--md-ink-faint);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Ccircle cx='8.5' cy='9.5' r='1.5'/%3E%3Cpath d='M21 16.5l-4.5-4.5L8 20.5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Ccircle cx='8.5' cy='9.5' r='1.5'/%3E%3Cpath d='M21 16.5l-4.5-4.5L8 20.5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
+  .cm-md-il-hint {
+    margin: 6px 0 0;
+    color: var(--md-ink-faint);
+    font-size: 0.8em;
+    line-height: 1.5;
+  }
+}

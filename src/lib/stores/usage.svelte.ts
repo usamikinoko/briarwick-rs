@@ -1,0 +1,157 @@
+import { createSignal } from 'solid-js'
+import {
+  DEFAULT_PRIMARY_COLOR,
+  EDITOR_WIDTH,
+  type LibraryLayout,
+  type LibrarySort,
+  type NoteSortMode,
+  type SettingsSectionId,
+  type ThemeMode,
+  type UsageState
+} from '@ipc/contract'
+import { bridge } from '$lib/bridge'
+
+const FALLBACK: UsageState = {
+  page: 'dashboard',
+  sidebarCollapsed: false,
+  imageDir: '',
+  cardSize: 2,
+  sort: 'name-asc',
+  layout: 'grid',
+  settingsSection: 'image',
+  theme: 'light',
+  primaryColor: DEFAULT_PRIMARY_COLOR,
+  markdownTheme: 'default',
+  outline: true,
+  lineNumbers: true,
+  blankLineHeight: false,
+  editorWidth: EDITOR_WIDTH.min,
+  editorStats: true,
+  treeWords: true,
+  noteHotkeys: {},
+  imageMaxHeight: 320,
+  notesSort: 'name-asc',
+  journalSort: 'name-asc',
+  notesImageLayout: true,
+  journalImageLayout: true,
+  notesTabs: [],
+  notesActive: '',
+  journalTabs: [],
+  journalActive: '',
+  dashboardAuto: true,
+  dashCards: true,
+  dashRecent: true,
+  dashHeat: true
+}
+
+const [state, setState] = createSignal<UsageState>(FALLBACK)
+
+export const usage = {
+  get page(): string {
+    return state().page
+  },
+  get sidebarCollapsed(): boolean {
+    return state().sidebarCollapsed
+  },
+  get imageDir(): string {
+    return state().imageDir
+  },
+  get cardSize(): number {
+    return state().cardSize
+  },
+  get sort(): LibrarySort {
+    return state().sort
+  },
+  get layout(): LibraryLayout {
+    return state().layout
+  }
+}
+
+export const preference = {
+  get settingsSection(): SettingsSectionId {
+    return state().settingsSection
+  },
+  get theme(): ThemeMode {
+    return state().theme
+  },
+  get primaryColor(): string {
+    return state().primaryColor
+  },
+  get markdownTheme(): string {
+    return state().markdownTheme
+  },
+  get outline(): boolean {
+    return state().outline
+  },
+  get lineNumbers(): boolean {
+    return state().lineNumbers
+  },
+  get blankLineHeight(): boolean {
+    return state().blankLineHeight
+  },
+  get editorWidth(): number {
+    return state().editorWidth
+  },
+  get editorStats(): boolean {
+    return state().editorStats
+  },
+  get treeWords(): boolean {
+    return state().treeWords
+  },
+  get noteHotkeys(): Readonly<Record<string, string>> {
+    return state().noteHotkeys
+  },
+  get imageMaxHeight(): number {
+    return state().imageMaxHeight
+  },
+  get notesSort(): NoteSortMode {
+    return state().notesSort
+  },
+  get journalSort(): NoteSortMode {
+    return state().journalSort
+  },
+  get notesImageLayout(): boolean {
+    return state().notesImageLayout
+  },
+  get journalImageLayout(): boolean {
+    return state().journalImageLayout
+  },
+  get notesTabs(): readonly string[] {
+    return state().notesTabs
+  },
+  get notesActive(): string {
+    return state().notesActive
+  },
+  get journalTabs(): readonly string[] {
+    return state().journalTabs
+  },
+  get journalActive(): string {
+    return state().journalActive
+  },
+  get dashboardAuto(): boolean {
+    return state().dashboardAuto
+  },
+  get dashCards(): boolean {
+    return state().dashCards
+  },
+  get dashRecent(): boolean {
+    return state().dashRecent
+  },
+  get dashHeat(): boolean {
+    return state().dashHeat
+  }
+}
+
+export async function hydrateUsage(): Promise<void> {
+  try {
+    setState({ ...FALLBACK, ...(await bridge.usage.read()) })
+  } catch {
+    setState(FALLBACK)
+  }
+}
+
+export function rememberUsage(patch: Partial<UsageState>): void {
+  const next = { ...state(), ...patch }
+  setState(next)
+  bridge.usage.save(next)
+}

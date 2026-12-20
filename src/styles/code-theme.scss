@@ -1,0 +1,99 @@
+// 围栏代码块的语法高亮配色：Atom One Light。
+//
+// 只用 .cm-tok-* 这一套类名，着色单一来源，不依赖 CodeMirror 的 highlightStyle，
+// 也就不会和编辑器主题互相覆盖。规则同样挂在 .note-editor 下，压得住 CodeMirror
+// 运行时注入的样式。
+//
+// 取色与 Atom One Light 一致：紫=关键字、绿=字符串、橙黄=数字与常量、
+// 蓝=函数、红=变量与键名、金=类型、青=运算符、灰=注释。
+
+.note-editor {
+  // ── 色表 ────────────────────────────────────────────────────────────
+  // 调色只改这一段；也可以在开发工具里选中 .note-editor 直接改值试色。
+  --code-ink: #383a42; // 普通标识符、标点
+  --code-comment: #a0a1a7; // 注释
+  --code-string: #50a14f; // 字符串
+  --code-number: #986801; // 数字、常量
+  --code-keyword: #a626a4; // 关键字
+  --code-literal: #986801; // true / false / null / this
+  --code-fn: #4078f2; // 函数名、被调用的方法
+  --code-type: #c18401; // 类型、类名、选择器
+  --code-variable: #e45649; // 变量、属性、模板占位
+  --code-property: #e45649; // 对象的键、CSS 属性、YAML 键
+  --code-attr: #986801; // HTML 属性、命令行开关
+  --code-tag: #e45649; // HTML/XML 标签名
+  --code-meta: #4078f2; // 预处理指令、装饰器、doctype
+  --code-operator: #0184bc; // 运算符
+
+  .cm-tok-comment {
+    color: var(--code-comment);
+    font-style: italic;
+  }
+
+  .cm-tok-string {
+    color: var(--code-string);
+  }
+
+  .cm-tok-number {
+    color: var(--code-number);
+  }
+
+  .cm-tok-keyword {
+    color: var(--code-keyword);
+  }
+
+  .cm-tok-literal {
+    color: var(--code-literal);
+  }
+
+  .cm-tok-fn {
+    color: var(--code-fn);
+  }
+
+  .cm-tok-type {
+    color: var(--code-type);
+  }
+
+  .cm-tok-variable {
+    color: var(--code-variable);
+  }
+
+  .cm-tok-property {
+    color: var(--code-property);
+  }
+
+  .cm-tok-attr {
+    color: var(--code-attr);
+  }
+
+  .cm-tok-tag {
+    color: var(--code-tag);
+  }
+
+  .cm-tok-meta {
+    color: var(--code-meta);
+  }
+
+  .cm-tok-operator {
+    color: var(--code-operator);
+  }
+}
+
+// 暗色下的同一套语义：Atom One Dark 取色，紫=关键字、绿=字符串、
+// 橙=数字与常量、蓝=函数、红=变量与键名、金=类型、青=运算符、灰=注释。
+html[data-theme='dark'] .note-editor {
+  --code-ink: #abb2bf;
+  --code-comment: #5c6370;
+  --code-string: #98c379;
+  --code-number: #d19a66;
+  --code-keyword: #c678dd;
+  --code-literal: #d19a66;
+  --code-fn: #61afef;
+  --code-type: #e5c07b;
+  --code-variable: #e06c75;
+  --code-property: #e06c75;
+  --code-attr: #d19a66;
+  --code-tag: #e06c75;
+  --code-meta: #61afef;
+  --code-operator: #56b6c2;
+}

@@ -1,0 +1,106 @@
+import { Match, onMount, Show, Switch } from 'solid-js'
+import SectionPlaceholder from '$lib/components/settings/SectionPlaceholder'
+import SettingsNav from '$lib/components/settings/SettingsNav'
+import { sectionLabel } from '$lib/components/settings/sections'
+import AppearanceSection from '$lib/components/settings/sections/AppearanceSection'
+import DashboardSection from '$lib/components/settings/sections/DashboardSection'
+import GeneralSection from '$lib/components/settings/sections/GeneralSection'
+import ImageSection from '$lib/components/settings/sections/ImageSection'
+import ImagingSection from '$lib/components/settings/sections/ImagingSection'
+import JournalSection from '$lib/components/settings/sections/JournalSection'
+import NotesSection from '$lib/components/settings/sections/NotesSection'
+import { Button } from '$lib/components/ui/button'
+import { cancelDraft, commitDraft, resetDraft, settingsDraft } from '$lib/stores/settings-draft.svelte'
+import { preference } from '$lib/stores/usage.svelte'
+import { cn } from '$lib/utils/cn'
+
+export default function SettingsPage() {
+  onMount(() => resetDraft())
+
+  const section = () => preference.settingsSection
+  const dirty = () => settingsDraft.dirty
+  const saveState = () => settingsDraft.state
+
+  const editable = () =>
+    section() === 'image' ||
+    section() === 'imaging' ||
+    section() === 'notes' ||
+    section() === 'journal'
+
+  return (
+    <section class="flex min-h-0 flex-1 flex-col bg-surface" aria-label="设置">
+      <header class="flex h-11 shrink-0 items-center border-b border-line px-4">
+        <h1 class="text-[13px] font-semibold text-foreground">设置</h1>
+      </header>
+
+      <div class="flex min-h-0 flex-1">
+        <SettingsNav />
+
+        <div class="min-h-0 flex-1 overflow-y-auto">
+          <div class="mx-auto flex w-full max-w-[620px] flex-col gap-5 px-6 py-6">
+            <Switch fallback={<SectionPlaceholder title={sectionLabel(section())} />}>
+              <Match when={section() === 'general'}>
+                <GeneralSection />
+              </Match>
+              <Match when={section() === 'appearance'}>
+                <AppearanceSection />
+              </Match>
+              <Match when={section() === 'image'}>
+                <ImageSection />
+              </Match>
+              <Match when={section() === 'imaging'}>
+                <ImagingSection />
+              </Match>
+              <Match when={section() === 'notes'}>
+                <NotesSection />
+              </Match>
+              <Match when={section() === 'journal'}>
+                <JournalSection />
+              </Match>
+              <Match when={section() === 'dashboard'}>
+                <DashboardSection />
+              </Match>
+            </Switch>
+          </div>
+        </div>
+      </div>
+
+      <Show when={editable()}>
+        <footer class="flex h-14 shrink-0 items-center justify-between gap-4 border-t border-line px-4">
+          <p
+            class={cn(
+              'text-[11.5px]',
+              saveState() === 'error' ? 'text-destructive' : 'text-muted-foreground'
+            )}
+            aria-live="polite"
+          >
+            <Show when={saveState() === 'saving'}>正在保存…</Show>
+            <Show when={saveState() === 'saved'}>已保存</Show>
+            <Show when={saveState() === 'error'}>保存失败，请检查配置文件是否可写</Show>
+          </p>
+
+          <div class="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="md"
+              class="min-w-[68px]"
+              disabled={!dirty()}
+              onClick={cancelDraft}
+            >
+              取消
+            </Button>
+            <Button
+              variant="solid"
+              size="md"
+              class="min-w-[68px]"
+              disabled={!dirty() || saveState() === 'saving'}
+              onClick={() => void commitDraft()}
+            >
+              确认
+            </Button>
+          </div>
+        </footer>
+      </Show>
+    </section>
+  )
+}

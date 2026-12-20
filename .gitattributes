@@ -1,0 +1,10 @@
+# Unify LF line endings across Windows and CI
+* text=auto eol=lf
+
+# Batch files keep CRLF for cmd parsing
+*.bat text eol=crlf
+
+*.png binary
+*.ico binary
+*.jpg binary
+*.woff2 binary

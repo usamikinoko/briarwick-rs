@@ -1,0 +1,13 @@
+// markdown 配色的继承层：链接、复选框这些「有颜色含义」的令牌跟着应用主题色走。
+//
+// 放在主题文件之前 import：这里给的是默认值，主题目录里可以再覆盖，做一套
+// 与界面主色无关的配色。
+//
+// 亮暗两档不必分别写：--primary 在暗色下已经被主题层提亮过，--foreground
+// 又正好与正文反相，混出来的悬停色因此在两种模式下都是「离正文更远一档」。
+
+:root {
+  --md-accent: hsl(var(--primary));
+  --md-link: hsl(var(--primary));
+  --md-link-hover: color-mix(in srgb, hsl(var(--primary)) 74%, hsl(var(--foreground)));
+}

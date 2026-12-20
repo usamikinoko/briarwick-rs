@@ -1,0 +1,28 @@
+// default 主题的暗色取值。
+//
+// 只覆盖变量，不改结构：正文底色变深后，填充色要整体抬一档、强调色要整体
+// 降一档，否则代码底与正文底糊成一片；高亮底色压到 30% 上下，浅色正文
+// 压上去才看得清，也不会在整片深色里跳出六块荧光。
+
+:root[data-md-theme='default'][data-theme='dark'] {
+  --md-hl-yellow: hsl(45 52% 30%);
+  --md-hl-red: hsl(356 42% 36%);
+  --md-hl-orange: hsl(26 52% 32%);
+  --md-hl-green: hsl(145 28% 28%);
+  --md-hl-blue: hsl(214 38% 34%);
+  --md-hl-purple: hsl(265 34% 36%);
+
+  --md-ink: hsl(0 0% 88%);
+  --md-ink-soft: hsl(0 0% 64%);
+  --md-ink-faint: hsl(0 0% 64% / 0.7);
+
+  --md-fill: hsl(0 0% 22%);
+  --md-fill-block: hsl(0 0% 19% / 0.75);
+  --md-fill-head: hsl(0 0% 24%);
+  --md-fill-hover: hsl(0 0% 31%);
+
+  --md-line: hsl(0 0% 33%);
+  --md-line-soft: hsl(0 0% 33% / 0.7);
+  --md-line-rule: hsl(0 0% 44% / 0.45);
+  --md-line-quote: hsl(0 0% 46% / 0.6);
+}

@@ -1,0 +1,33 @@
+# Dependencies and build output
+node_modules/
+dist/
+out/
+release/
+src-tauri/target/
+src-tauri/gen/
+
+# Local environment and caches
+.env
+.env.*
+!.env.example
+*.local
+*.tsbuildinfo
+.vite/
+
+# Logs (only root logs directory, source logs are tracked)
+/logs/
+*.log
+pnpm-debug.log*
+
+# Editors and operating system files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local personal configuration (config.example.yaml is tracked)
+.workbuddy/
+config.yaml
