@@ -3,6 +3,7 @@ import {
   Columns3,
   Copy,
   FolderPlus,
+  Image as ImageIcon,
   ImageUp,
   Images,
   LayoutGrid,
@@ -38,7 +39,8 @@ import {
   toggleLayout,
   toggleTree,
   uploadImages,
-  navigate
+  navigate,
+  toggleFolderCover
 } from '$lib/stores/library.svelte'
 import { route } from '$lib/stores/route.svelte'
 import { cn } from '$lib/utils/cn'
@@ -48,9 +50,19 @@ export default function ImageManagerPage() {
   onMount(() => void openLibrary())
 
   createEffect(() => {
-    const onFocus = (): void => void syncCounts()
+    let timer: ReturnType<typeof setTimeout> | null = null
+    const onFocus = (): void => {
+      if (route.active !== 'images' || document.hidden || timer) return
+      timer = setTimeout(() => {
+        timer = null
+        if (route.active === 'images' && !document.hidden) void syncCounts()
+      }, 350)
+    }
     window.addEventListener('focus', onFocus)
-    onCleanup(() => window.removeEventListener('focus', onFocus))
+    onCleanup(() => {
+      window.removeEventListener('focus', onFocus)
+      if (timer) clearTimeout(timer)
+    })
   })
 
   let viewport: HTMLDivElement | undefined
@@ -130,21 +142,70 @@ export default function ImageManagerPage() {
   }
 
   const folderMenu = (folder: LibraryFolder): ContextMenuEntry[] => [
-    { label: '新建子目录', icon: FolderPlus, onSelect: () => void newFolderIn(folder.path) },
-    { label: '重命名', icon: Pencil, onSelect: () => void renameFolderItem(folder) },
-    { label: '删除目录', icon: Trash, onSelect: () => void removeFolderItem(folder) }
+    {
+      label: '新建子目录',
+      icon: FolderPlus,
+      disabled: library.busy,
+      onSelect: () => void newFolderIn(folder.path)
+    },
+    { label: '重命名', icon: Pencil, disabled: library.busy, onSelect: () => void renameFolderItem(folder) },
+    {
+      label: '删除目录',
+      icon: Trash,
+      disabled: library.busy,
+      onSelect: () => void removeFolderItem(folder)
+    }
   ]
 
-  const imageMenu = (image: LibraryImage): ContextMenuEntry[] => [
-    { label: '复制图片', icon: Copy, onSelect: () => void copyImage(image.path) },
-    { label: '重命名', icon: Pencil, onSelect: () => void renameImageItem(image) },
-    { label: '删除图片', icon: Trash, onSelect: () => void removeImageItem(image) }
-  ]
+  const imageMenu = (image: LibraryImage): ContextMenuEntry[] => {
+    const coverSelected = () => library.covers.some((path) => path.toLowerCase() === image.path.toLowerCase())
+    return [
+      {
+        label: '复制图片',
+        icon: Copy,
+        disabled: library.busy,
+        onSelect: () => void copyImage(image.path)
+      },
+      {
+        label: coverSelected() ? '取消目录封面' : '设为目录封面',
+        icon: ImageIcon,
+        disabled: library.busy,
+        onSelect: () => void toggleFolderCover(library.currentPath, image.path)
+      },
+      {
+        label: '重命名',
+        icon: Pencil,
+        disabled: library.busy,
+        onSelect: () => void renameImageItem(image)
+      },
+      {
+        label: '删除图片',
+        icon: Trash,
+        disabled: library.busy,
+        onSelect: () => void removeImageItem(image)
+      }
+    ]
+  }
 
   const blankMenu = (): ContextMenuEntry[] => [
-    { label: '新建目录', icon: FolderPlus, onSelect: () => void newFolderIn(library.currentPath) },
-    { label: '上传图片', icon: ImageUp, disabled: !library.listing, onSelect: () => void uploadImages() },
-    { label: '粘贴图片', icon: ClipboardPaste, disabled: !library.listing, onSelect: () => void pasteImage() }
+    {
+      label: '新建目录',
+      icon: FolderPlus,
+      disabled: library.busy,
+      onSelect: () => void newFolderIn(library.currentPath)
+    },
+    {
+      label: '上传图片',
+      icon: ImageUp,
+      disabled: !library.listing || library.busy,
+      onSelect: () => void uploadImages()
+    },
+    {
+      label: '粘贴图片',
+      icon: ClipboardPaste,
+      disabled: !library.listing || library.busy,
+      onSelect: () => void pasteImage()
+    }
   ]
 
   function onBlankMenu(event: MouseEvent): void {
@@ -214,7 +275,7 @@ export default function ImageManagerPage() {
                 variant="outline"
                 size="icon"
                 class="shrink-0"
-                disabled={!library.listing}
+                disabled={!library.listing || library.busy}
                 tooltip="上传图片"
                 onClick={() => void uploadImages()}
               >
@@ -224,7 +285,7 @@ export default function ImageManagerPage() {
                 variant="outline"
                 size="icon"
                 class="shrink-0"
-                disabled={!library.listing}
+                disabled={!library.listing || library.busy}
                 tooltip="粘贴图片"
                 onClick={() => void pasteImage()}
               >

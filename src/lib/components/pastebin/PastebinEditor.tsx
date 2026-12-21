@@ -53,14 +53,25 @@ export default function PastebinEditor(props: {
 
   const canSave = createMemo(() => dirty() && content().trim().length > 0 && !saving())
 
+  let savingPromise: Promise<boolean> | null = null
+
   async function saveNow(silent = false): Promise<boolean> {
+    while (savingPromise) {
+      const ok = await savingPromise
+      if (!ok) return false
+    }
     if (!canSave()) return false
     setSaving(true)
-    try {
-      return await props.onSave({ title: title().trim(), content: content(), kind: kind() }, silent)
-    } finally {
-      setSaving(false)
-    }
+    const draft = { title: title().trim(), content: content(), kind: kind() }
+    const task = props
+      .onSave(draft, silent)
+      .catch(() => false)
+      .finally(() => {
+        savingPromise = null
+        setSaving(false)
+      })
+    savingPromise = task
+    return task
   }
 
   onMount(() => {

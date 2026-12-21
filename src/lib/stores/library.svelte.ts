@@ -157,9 +157,9 @@ function relativeNames(base: string, target: string): string[] {
   return tail.split(/[\\/]+/).filter(Boolean)
 }
 
-async function load(path: string): Promise<LibraryOutcome | null> {
+async function load(path: string, silent = false): Promise<LibraryOutcome | null> {
   const current = ++token
-  setPhase('loading')
+  if (!silent) setPhase('loading')
 
   try {
     const outcome = await bridge.library.listing(path)
@@ -190,14 +190,22 @@ async function load(path: string): Promise<LibraryOutcome | null> {
   }
 }
 
+const childrenPending = new Map<string, Promise<void>>()
+
 async function loadChildren(path: string): Promise<void> {
-  try {
-    const outcome = await bridge.library.listing(path)
-    if (!outcome.ok) return
-    setChildren((previous) => ({ ...previous, [path]: outcome.listing.folders }))
-  } catch {
-    return
-  }
+  const existing = childrenPending.get(path)
+  if (existing) return existing
+  const request = (async () => {
+    try {
+      const outcome = await bridge.library.listing(path)
+      if (!outcome.ok) return
+      setChildren((previous) => ({ ...previous, [path]: outcome.listing.folders }))
+    } catch {
+      return
+    }
+  })().finally(() => childrenPending.delete(path))
+  childrenPending.set(path, request)
+  return request
 }
 
 async function loadRootListing(): Promise<void> {
@@ -345,6 +353,9 @@ export const library = {
   get currentPath(): string {
     return listing()?.path ?? ''
   },
+  get covers(): readonly string[] {
+    return listing()?.covers ?? []
+  },
   get folders(): LibraryFolder[] {
     return sortedFolders(listing()?.folders ?? [], sort())
   },
@@ -371,51 +382,76 @@ export const library = {
   }
 }
 
+let opening = false
+
 export async function openLibrary(): Promise<void> {
-  const configured = appConfig.imageRoot
-  setRoot(configured)
-  setChildren({})
-  setExpanded({})
-  setSort(usage.sort)
-  setLayout(usage.layout)
-  setCardSize(usage.cardSize)
+  if (opening) return
+  opening = true
+  try {
+    const configured = appConfig.imageRoot
+    const previous = listing()
+    const sameRoot = Boolean(previous && lowered(previous.rootDir) === lowered(configured))
+    setRoot(configured)
+    setSort(usage.sort)
+    setLayout(usage.layout)
+    setCardSize(usage.cardSize)
 
-  if (!configured) {
-    setListing(null)
-    setReason('no-root')
-    setPhase('error')
-    return
+    if (!configured) {
+      setChildren({})
+      setExpanded({})
+      setListing(null)
+      setReason('no-root')
+      setPhase('error')
+      return
+    }
+
+    const remembered = usage.imageDir
+    const target = remembered && remembered.toLowerCase().startsWith(configured.toLowerCase()) ? remembered : configured
+    if (sameRoot && previous && lowered(previous.path) === lowered(target)) {
+      await load(target, true)
+      const resolved = listing()?.path ?? configured
+      void reveal(resolved)
+      void loadRootListing()
+      if (!children()[resolved]) void loadChildren(resolved)
+      return
+    }
+
+    setChildren({})
+    setExpanded({})
+    const outcome = await load(target)
+    if (outcome && !outcome.ok && target !== configured) {
+      await load(configured)
+    }
+
+    const currentRootListing = rootListing()
+    if (!currentRootListing || lowered(currentRootListing.path) !== lowered(configured)) {
+      await loadRootListing()
+    }
+
+    const resolved = listing()?.path ?? configured
+    await reveal(resolved)
+    if (!children()[resolved]) await loadChildren(resolved)
+  } finally {
+    opening = false
   }
-
-  const remembered = usage.imageDir
-  const target = remembered && remembered.toLowerCase().startsWith(configured.toLowerCase()) ? remembered : configured
-
-  const outcome = await load(target)
-  if (outcome && !outcome.ok && target !== configured) {
-    await load(configured)
-  }
-
-  const currentRootListing = rootListing()
-  if (!currentRootListing || lowered(currentRootListing.path) !== lowered(configured)) {
-    await loadRootListing()
-  }
-
-  const resolved = listing()?.path ?? configured
-  await reveal(resolved)
-  if (!children()[resolved]) await loadChildren(resolved)
 }
 
+let navigating = false
+
 export async function navigate(path: string): Promise<void> {
-  if (!path || path === listing()?.path) return
-
-  const outcome = await load(path)
-  if (!outcome || !outcome.ok) {
-    flash(failureText(reason() ?? 'failed'), 'error')
-    return
+  if (!path || path === listing()?.path || navigating) return
+  navigating = true
+  try {
+    const outcome = await load(path)
+    if (!outcome || !outcome.ok) {
+      flash(failureText(reason() ?? 'failed'), 'error')
+      return
+    }
+    rememberUsage({ imageDir: path })
+    await reveal(path)
+  } finally {
+    navigating = false
   }
-
-  rememberUsage({ imageDir: path })
-  await reveal(path)
 }
 
 export async function refresh(): Promise<void> {
@@ -424,18 +460,26 @@ export async function refresh(): Promise<void> {
     await openLibrary()
     return
   }
-  await load(current.path)
+  await load(current.path, true)
 }
+
+let syncing = false
 
 export async function syncCounts(): Promise<void> {
   const path = listing()?.path
-  if (!path) return
-  await Promise.all([load(path), refreshCounts(path)])
+  if (!path || syncing || navigating) return
+  syncing = true
+  try {
+    await Promise.all([load(path, true), refreshCounts(path)])
+  } finally {
+    syncing = false
+  }
 }
 
 async function perform<T extends LibraryActionResult>(
   run: () => Promise<T>
 ): Promise<T | null> {
+  if (busy()) return null
   setBusy(true)
   try {
     const result = await run()
@@ -450,6 +494,7 @@ async function perform<T extends LibraryActionResult>(
 }
 
 export async function createFolderIn(dir: string, name: string): Promise<string | null> {
+  if (busy()) return null
   let created: string | null = null
 
   setBusy(true)
@@ -680,6 +725,25 @@ export function toggleTree(): void {
   setTreeOpen((open) => !open)
 }
 
+const coverPending = new Set<string>()
+
+export async function toggleFolderCover(folder: string, image: string): Promise<void> {
+  const key = `${lowered(folder)}|${lowered(image)}`
+  if (coverPending.has(key)) return
+  coverPending.add(key)
+  try {
+    const covers = await bridge.library.toggleFolderCover(folder, image)
+    const current = listing()
+    if (current && lowered(current.path) === lowered(folder)) {
+      setListing({ ...current, covers })
+    }
+  } catch {
+    flash('设置目录封面失败', 'error')
+  } finally {
+    coverPending.delete(key)
+  }
+}
+
 export async function expandAll(): Promise<void> {
   if (!root()) return
 
@@ -702,12 +766,20 @@ export function collapseAll(): void {
   setExpanded({})
 }
 
+let expandPending = false
+
 export async function toggleExpandAll(): Promise<void> {
-  if (library.anyExpanded) {
-    collapseAll()
-    return
+  if (expandPending) return
+  expandPending = true
+  try {
+    if (library.anyExpanded) {
+      collapseAll()
+      return
+    }
+    await expandAll()
+  } finally {
+    expandPending = false
   }
-  await expandAll()
 }
 
 export async function toggleExpand(path: string): Promise<void> {

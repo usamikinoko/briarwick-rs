@@ -1,4 +1,4 @@
-import { createSignal } from 'solid-js'
+import { createStore } from 'solid-js/store'
 
 export type MessageTone = 'info' | 'success' | 'error'
 
@@ -12,15 +12,19 @@ export interface MessageInput {
 }
 
 export interface MessageItem {
-  readonly id: number
-  readonly title: string
-  readonly description: string
-  readonly tone: MessageTone
-  readonly duration: number
-  readonly progress: number | null
-  readonly timing: boolean
-  readonly elapsed: number
-  readonly leaving: boolean
+  id: number
+  title: string
+  description: string
+  tone: MessageTone
+  duration: number
+  progress: number | null
+  timing: boolean
+  elapsed: number
+  leaving: boolean
+}
+
+interface MessageState {
+  items: MessageItem[]
 }
 
 const MAX_VISIBLE = 4
@@ -28,7 +32,7 @@ const DEFAULT_DURATION = 4000
 const TICK_MS = 200
 const EXIT_MS = 200
 
-const [items, setItems] = createSignal<MessageItem[]>([])
+const [state, setState] = createStore<MessageState>({ items: [] })
 let sequence = 0
 const timers = new Map<number, ReturnType<typeof setTimeout>>()
 const tickers = new Map<number, ReturnType<typeof setInterval>>()
@@ -45,8 +49,14 @@ function clearTicker(id: number): void {
   tickers.delete(id)
 }
 
+function indexOf(id: number): number {
+  return state.items.findIndex((item) => item.id === id)
+}
+
 function patch(id: number, next: Partial<MessageItem>): void {
-  setItems((list) => list.map((item) => (item.id === id ? { ...item, ...next } : item)))
+  const index = indexOf(id)
+  if (index < 0) return
+  setState('items', index, next)
 }
 
 function schedule(id: number, duration: number): void {
@@ -64,11 +74,11 @@ function startTicker(id: number, since: number): void {
 }
 
 export const messages = {
-  get items(): MessageItem[] {
-    return items()
+  get items(): readonly MessageItem[] {
+    return state.items
   },
   get count(): number {
-    return items().length
+    return state.items.length
   }
 }
 
@@ -87,17 +97,18 @@ export function pushMessage(input: MessageInput): number {
     elapsed: 0,
     leaving: false
   }
-  const oldest = items().find((entry) => !entry.leaving)
-  if (items().length >= MAX_VISIBLE && oldest) dismissMessage(oldest.id)
-  setItems((list) => [...list, item])
+  const oldest = state.items.find((entry) => !entry.leaving)
+  if (state.items.length >= MAX_VISIBLE && oldest) dismissMessage(oldest.id)
+  setState('items', [...state.items, item])
   schedule(id, duration)
   if (item.timing) startTicker(id, Date.now())
   return id
 }
 
 export function updateMessage(id: number, next: Partial<MessageInput>): void {
-  const current = items().find((item) => item.id === id)
-  if (!current) return
+  const index = indexOf(id)
+  if (index < 0) return
+  const current = state.items[index]
   patch(id, {
     ...(next.title !== undefined ? { title: next.title } : {}),
     ...(next.description !== undefined ? { description: next.description } : {}),
@@ -114,10 +125,19 @@ export function updateMessage(id: number, next: Partial<MessageInput>): void {
 }
 
 export function dismissMessage(id: number): void {
-  const item = items().find((entry) => entry.id === id)
-  if (!item || item.leaving) return
+  const index = indexOf(id)
+  if (index < 0) return
+  const item = state.items[index]
+  if (item.leaving) return
   clearTimer(id)
   clearTicker(id)
-  setItems((list) => list.map((entry) => (entry.id === id ? { ...entry, leaving: true } : entry)))
-  setTimeout(() => setItems((list) => list.filter((entry) => entry.id !== id)), EXIT_MS)
+  setState('items', index, 'leaving', true)
+  setTimeout(() => {
+    const current = indexOf(id)
+    if (current < 0) return
+    setState('items', [
+      ...state.items.slice(0, current),
+      ...state.items.slice(current + 1)
+    ])
+  }, EXIT_MS)
 }

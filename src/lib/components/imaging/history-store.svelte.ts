@@ -4,6 +4,7 @@ import { HISTORY_LIMIT, dropHistory, listHistory, saveHistory, type HistoryItem 
 class HistoryStore {
   private readonly itemsState = createSignal<readonly HistoryItem[]>([])
   private started = false
+  private readonly dropping = new Set<string>()
 
   get items(): readonly HistoryItem[] {
     return this.itemsState[0]()
@@ -28,8 +29,14 @@ class HistoryStore {
   }
 
   async drop(id: string): Promise<void> {
-    await dropHistory(id)
-    await this.reload()
+    if (this.dropping.has(id)) return
+    this.dropping.add(id)
+    try {
+      await dropHistory(id)
+      await this.reload()
+    } finally {
+      this.dropping.delete(id)
+    }
   }
 
   async save(input: Parameters<typeof saveHistory>[0]): Promise<void> {

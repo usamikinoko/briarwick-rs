@@ -249,7 +249,6 @@ export default function NotesToolbar(props: {
             <DropdownMenu.CheckboxItem
               checked={props.tocOpen}
               onCheckedChange={() => props.onToggleToc()}
-              class="justify-start"
             >
               悬浮目录
             </DropdownMenu.CheckboxItem>

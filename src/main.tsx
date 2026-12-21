@@ -18,8 +18,8 @@ import './styles/dashboard.scss'
 
 const target = document.getElementById('app')
 const bootStarted = performance.now()
-const SPLASH_MIN_MS = 380
-const SPLASH_FADE_FALLBACK_MS = 1900
+const SPLASH_MIN_MS = 1000
+const SPLASH_FADE_FALLBACK_MS = 700
 
 if (!target) {
   throw new Error('缺少挂载节点 #app，无法继续渲染')

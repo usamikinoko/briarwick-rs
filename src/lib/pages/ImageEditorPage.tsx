@@ -1,5 +1,5 @@
 import { WandSparkles } from 'lucide-solid'
-import { For, Match, onCleanup, Switch } from 'solid-js'
+import { createEffect, For, Match, onCleanup, Switch } from 'solid-js'
 import { Dynamic } from 'solid-js/web'
 import ConvertTool from '$lib/components/imaging/ConvertTool'
 import CropTool from '$lib/components/imaging/CropTool'
@@ -8,8 +8,10 @@ import StitchTool from '$lib/components/imaging/StitchTool'
 import { IMAGING_TOOLS, type ImagingToolId } from '$lib/components/imaging/tools'
 import UpscaleTool from '$lib/components/imaging/UpscaleTool'
 import { disposeImaging, imagingView } from '$lib/components/imaging/view.svelte'
+import { cropSession } from '$lib/components/imaging/crop-session.svelte'
 import { Tooltip } from '$lib/components/ui/tooltip'
 import { cn } from '$lib/utils/cn'
+import { route } from '$lib/stores/route.svelte'
 
 export default function ImageEditorPage() {
   const active = () => imagingView.tool
@@ -18,6 +20,14 @@ export default function ImageEditorPage() {
   function select(id: ImagingToolId): void {
     imagingView.tool = id
   }
+
+  createEffect(() => {
+    if (route.active === 'imaging') {
+      void cropSession.boot()
+      return
+    }
+    disposeImaging()
+  })
 
   onCleanup(() => disposeImaging())
 

@@ -5,6 +5,7 @@ import PastebinEditor, { type PastebinEditorHandle } from '$lib/components/paste
 import PastebinList from '$lib/components/pastebin/PastebinList'
 import { Button } from '$lib/components/ui/button'
 import { askConfirm } from '$lib/stores/dialog.svelte'
+import { route } from '$lib/stores/route.svelte'
 import { contextMenu, type ContextMenuEntry } from '$lib/stores/context-menu.svelte'
 import {
   copyPastebinText,
@@ -22,6 +23,7 @@ export default function PastebinPage() {
   const [creating, setCreating] = createSignal(false)
   let editor: PastebinEditorHandle | null = null
   const active = () => pastebin.active
+  let switching = false
 
   async function saveDraft(draft: PastebinDraft, silent: boolean): Promise<boolean> {
     if (creating()) {
@@ -38,26 +40,45 @@ export default function PastebinPage() {
   }
 
   async function startNew(): Promise<void> {
-    await editor?.saveNow(true)
-    setCreating(true)
-    selectPastebin(null)
+    if (switching) return
+    switching = true
+    try {
+      await editor?.saveNow(true)
+      setCreating(true)
+      selectPastebin(null)
+    } finally {
+      switching = false
+    }
   }
 
   async function selectEntry(id: string): Promise<void> {
-    if (!creating() && id === pastebin.activeId) return
-    await editor?.saveNow(true)
-    setCreating(false)
-    selectPastebin(id)
+    if (switching || (!creating() && id === pastebin.activeId)) return
+    switching = true
+    try {
+      await editor?.saveNow(true)
+      setCreating(false)
+      selectPastebin(id)
+    } finally {
+      switching = false
+    }
   }
 
+  let removing = false
+
   async function removeEntry(entry: PastebinEntry): Promise<void> {
-    const confirmed = await askConfirm({
-      title: '删除贴文',
-      message: `「${entry.title}」将被永久删除，无法恢复。`,
-      confirmText: '删除',
-      danger: true
-    })
-    if (confirmed) await deletePastebin(entry.id)
+    if (removing) return
+    removing = true
+    try {
+      const confirmed = await askConfirm({
+        title: '删除贴文',
+        message: `「${entry.title}」将被永久删除，无法恢复。`,
+        confirmText: '删除',
+        danger: true
+      })
+      if (confirmed) await deletePastebin(entry.id)
+    } finally {
+      removing = false
+    }
   }
 
   function entryMenu(entry: PastebinEntry): ContextMenuEntry[] {
@@ -73,7 +94,7 @@ export default function PastebinPage() {
   }
 
   function onKeydown(event: KeyboardEvent): void {
-    if (!(event.ctrlKey || event.metaKey)) return
+    if (route.active !== 'pastebin' || !(event.ctrlKey || event.metaKey)) return
 
     const key = event.key.toLowerCase()
     if (key === 's') {

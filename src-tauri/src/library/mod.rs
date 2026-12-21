@@ -1,4 +1,5 @@
 pub mod actions;
+pub mod covers;
 pub mod listing;
 pub mod paths;
 pub mod thumbnails;
@@ -22,24 +23,24 @@ fn action_failure(code: &str, detail: Option<String>) -> LibraryActionResult {
 }
 
 #[tauri::command]
-pub async fn library_listing(path: String) -> LibraryOutcome {
+pub async fn library_listing(app: AppHandle, path: String) -> LibraryOutcome {
     let guard = match guard_path(Some(&path)) {
         Ok(guard) => guard,
         Err(code) => return outcome_failure(code),
     };
-    match listing::read_listing(&guard.root, &guard.target) {
+    match listing::read_listing(&app, &guard.root, &guard.target) {
         Ok(listing) => LibraryOutcome::success(listing, None),
         Err(error) => LibraryOutcome::fail("failed", Some(error)),
     }
 }
 
 #[tauri::command]
-pub async fn library_create_folder(path: String, name: String) -> LibraryOutcome {
+pub async fn library_create_folder(app: AppHandle, path: String, name: String) -> LibraryOutcome {
     let guard = match guard_path(Some(&path)) {
         Ok(guard) => guard,
         Err(code) => return outcome_failure(code),
     };
-    create_folder(&guard.root, &guard.target, &name)
+    create_folder(&app, &guard.root, &guard.target, &name)
 }
 
 fn with_folder_action<F>(path: &str, allow_root: bool, run: F) -> LibraryActionResult
@@ -167,6 +168,27 @@ pub async fn library_upload(
     };
     let compress = options.and_then(|value| value.compress).unwrap_or(false);
     import_images(&app, &guard.root, &guard.target, &sources, compress)
+}
+
+#[tauri::command]
+pub async fn library_toggle_folder_cover(
+    app: AppHandle,
+    folder: String,
+    image: String,
+) -> Result<Vec<String>, String> {
+    let guard = guard_path(Some(&folder)).map_err(|code| code.to_string())?;
+    let Some(file) = guard_image_path(&image) else {
+        return Err("outside-root".into());
+    };
+    let parent_ok = std::path::Path::new(&file)
+        .parent()
+        .map(|parent| crate::paths::lower_path(&parent.to_string_lossy()) == crate::paths::lower_path(&guard.target))
+        .unwrap_or(false);
+    if !parent_ok {
+        return Err("outside-root".into());
+    }
+    let covers = covers::toggle_cover(&app, &guard.target, &file)?;
+    Ok(covers)
 }
 
 #[tauri::command]

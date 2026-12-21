@@ -2,9 +2,13 @@ import { createEffect, createSignal, onCleanup, Show } from 'solid-js'
 import type { LibraryImage } from '@ipc/contract'
 import { imageDrag } from '$lib/stores/image-drag.svelte'
 import { cn } from '$lib/utils/cn'
+import { imageCached, rememberImage } from '$lib/utils/image-cache'
 import { observeRange } from '$lib/utils/image-observer'
 import { scheduleImageLoad } from '$lib/utils/image-load-queue'
 import { mediaUrl } from '$lib/utils/media'
+
+const GRID_THUMB_WIDTH = 480
+const MASONRY_THUMB_WIDTH = 640
 
 export default function ImageCard(props: {
   image: LibraryImage
@@ -13,13 +17,20 @@ export default function ImageCard(props: {
   masonry?: boolean
 }) {
   let card: HTMLDivElement | undefined
-  const [loading, setLoading] = createSignal(false)
-  const [loaded, setLoaded] = createSignal(false)
+  const source = () =>
+    mediaUrl(
+      props.image.path,
+      props.masonry ? MASONRY_THUMB_WIDTH : GRID_THUMB_WIDTH,
+      props.image.modifiedAt
+    )
+  const cached = () => imageCached(source())
+  const initiallyCached = cached()
+  const [loading, setLoading] = createSignal(initiallyCached)
+  const [loaded, setLoaded] = createSignal(initiallyCached)
+  const [reveal, setReveal] = createSignal(!initiallyCached)
   const [dragging, setDragging] = createSignal(false)
   let cancelLoad: (() => void) | null = null
   let releaseSlot: (() => void) | null = null
-
-  const source = () => mediaUrl(props.image.path, 0, props.image.modifiedAt)
   const ratio = () =>
     props.masonry && props.image.width && props.image.height
       ? `${props.image.width} / ${props.image.height}`
@@ -38,16 +49,24 @@ export default function ImageCard(props: {
     imageDrag.end()
   }
 
-  function clearLoad(): void {
+  function clearPending(): void {
     cancelLoad?.()
     cancelLoad = null
     releaseSlot?.()
     releaseSlot = null
-    setLoading(false)
-    setLoaded(false)
+    if (!loaded()) setLoading(false)
   }
 
-  function finishLoad(): void {
+  function clearLoad(): void {
+    clearPending()
+    if (!cached()) {
+      setLoading(false)
+      setLoaded(false)
+    }
+  }
+
+  function finishLoad(ok: boolean): void {
+    if (ok) rememberImage(source())
     setLoaded(true)
     releaseSlot?.()
     releaseSlot = null
@@ -59,14 +78,15 @@ export default function ImageCard(props: {
     onCleanup(
       observeRange(element, (inside) => {
         if (!inside) {
-          clearLoad()
+          if (!loaded()) clearPending()
           return
         }
-        if (loading() || cancelLoad || releaseSlot) return
+        if (loaded() || loading() || cancelLoad || releaseSlot) return
         cancelLoad = scheduleImageLoad((release) => {
           cancelLoad = null
           releaseSlot = release
           setLoaded(false)
+          setReveal(true)
           setLoading(true)
         })
       })
@@ -100,7 +120,7 @@ export default function ImageCard(props: {
       }}
       onContextMenu={(event) => props.onMenu(event)}
     >
-      <Show when={loading()}>
+      <Show when={loading() || loaded()}>
         <div
           class={cn(
             'relative overflow-hidden transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]',
@@ -110,10 +130,19 @@ export default function ImageCard(props: {
           <div
             aria-hidden="true"
             class={cn(
-              'pointer-events-none absolute inset-0 scale-110 bg-cover bg-center blur-xl saturate-[1.08]',
-              loaded() ? 'bw-image-backdrop-reveal' : 'opacity-0'
+              'pointer-events-none absolute -inset-6 bg-cover bg-center transition-[opacity,filter] duration-500 ease-out',
+              loaded()
+                ? 'opacity-60 blur-2xl brightness-95 saturate-[1.15]'
+                : 'opacity-80 blur-lg saturate-[1.08]'
             )}
             style={{ 'background-image': `url("${source()}")` }}
+          />
+          <div
+            aria-hidden="true"
+            class={cn(
+              'pointer-events-none absolute inset-0 bg-gradient-to-b from-background/0 via-background/5 to-background/25 transition-opacity duration-500',
+              loaded() ? 'opacity-100' : 'opacity-0'
+            )}
           />
 
           <img
@@ -123,10 +152,10 @@ export default function ImageCard(props: {
             decoding="async"
             class={cn(
               natural() ? 'relative block h-auto w-full' : 'relative block size-full object-contain',
-              loaded() ? 'bw-image-reveal' : 'opacity-0'
+              loaded() ? (reveal() ? 'bw-image-reveal' : 'opacity-100') : 'opacity-0'
             )}
-            onLoad={finishLoad}
-            onError={finishLoad}
+            onLoad={() => finishLoad(true)}
+            onError={() => finishLoad(false)}
           />
         </div>
       </Show>

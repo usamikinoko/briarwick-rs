@@ -10,16 +10,17 @@ export default function LogPruneButton() {
   const [busy, setBusy] = createSignal(false)
 
   async function prune(): Promise<void> {
-    const confirmed = await askConfirm({
-      title: '清理旧日志',
-      message: `将删除 ${LOG_KEEP_DAYS} 天之前的日志文件，今天的日志不受影响。`,
-      confirmText: '删除',
-      danger: true
-    })
-    if (!confirmed) return
-
+    if (busy()) return
     setBusy(true)
     try {
+      const confirmed = await askConfirm({
+        title: '清理旧日志',
+        message: `将删除 ${LOG_KEEP_DAYS} 天之前的日志文件，今天的日志不受影响。`,
+        confirmText: '删除',
+        danger: true
+      })
+      if (!confirmed) return
+
       const result = await bridge.logs.prune()
       pushMessage({
         title: '旧日志已清理',

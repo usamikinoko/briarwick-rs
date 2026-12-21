@@ -1,6 +1,6 @@
 import { DropdownMenu as KDropdownMenu } from '@kobalte/core/dropdown-menu'
-import { ChevronRight } from 'lucide-solid'
-import { splitProps, type ComponentProps } from 'solid-js'
+import { Check, ChevronRight, type LucideIcon } from 'lucide-solid'
+import { Show, splitProps, type ComponentProps } from 'solid-js'
 import { cn } from '$lib/utils/cn'
 
 const contentClass =
@@ -45,23 +45,31 @@ function Item(props: ComponentProps<typeof KDropdownMenu.Item> & { variant?: 'de
 function CheckboxItem(
   props: ComponentProps<typeof KDropdownMenu.CheckboxItem> & {
     onCheckedChange?: (checked: boolean) => void
+    checkedIcon?: LucideIcon
   }
 ) {
-  const [local, others] = splitProps(props, ['class', 'onCheckedChange', 'children'])
+  const [local, others] = splitProps(props, ['class', 'onCheckedChange', 'children', 'checkedIcon'])
   return (
     <KDropdownMenu.CheckboxItem
       {...others}
       onChange={(checked) => local.onCheckedChange?.(checked)}
-      class={cn(itemClass, 'data-[checked]:text-foreground', local.class)}
+      class={cn(itemClass, 'group gap-3 data-[checked]:text-foreground', local.class)}
     >
-      <span class="grid size-4 shrink-0 place-items-center rounded-[3px] border border-input bg-surface text-primary">
-        <KDropdownMenu.ItemIndicator>
-          <svg viewBox="0 0 12 12" class="size-3" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M2.5 6.2 5 8.5 9.5 3.7" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </KDropdownMenu.ItemIndicator>
-      </span>
-      <span class="min-w-0 flex-1 truncate">{local.children}</span>
+      <span class="min-w-0 flex-1 truncate text-left">{local.children}</span>
+      <KDropdownMenu.ItemIndicator
+        as="span"
+        class="grid size-4 shrink-0 place-items-center text-foreground"
+      >
+        <Show
+          when={local.checkedIcon}
+          fallback={<Check class="size-3.5" strokeWidth={2.2} />}
+        >
+          {(icon) => {
+            const Icon = icon()
+            return <Icon class="size-4" strokeWidth={1.9} />
+          }}
+        </Show>
+      </KDropdownMenu.ItemIndicator>
     </KDropdownMenu.CheckboxItem>
   )
 }

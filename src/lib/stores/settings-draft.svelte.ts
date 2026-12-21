@@ -119,27 +119,39 @@ export function setSyncField<K extends keyof CosSyncConfig>(
   setState('idle')
 }
 
+let picking = false
+
+async function pickInto(title: string, apply: (path: string) => void): Promise<void> {
+  if (picking) return
+  picking = true
+  try {
+    const picked = await bridge.library.pickFolder(title)
+    if (picked) apply(picked)
+  } catch {
+    void 0
+  } finally {
+    picking = false
+  }
+}
+
 export async function pickImageRoot(): Promise<void> {
-  const picked = await bridge.library.pickFolder('选择图库资源目录')
-  if (picked) setImageRoot(picked)
+  await pickInto('选择图库资源目录', setImageRoot)
 }
 
 export async function pickNotesRoot(): Promise<void> {
-  const picked = await bridge.library.pickFolder('选择知识仓库目录')
-  if (picked) setNotesRoot(picked)
+  await pickInto('选择知识仓库目录', setNotesRoot)
 }
 
 export async function pickJournalRoot(): Promise<void> {
-  const picked = await bridge.library.pickFolder('选择日记仓库目录')
-  if (picked) setJournalRoot(picked)
+  await pickInto('选择日记仓库目录', setJournalRoot)
 }
 
 export async function pickDownloadDir(): Promise<void> {
-  const picked = await bridge.library.pickFolder('选择成品输出目录')
-  if (picked) setDownloadDir(picked)
+  await pickInto('选择成品输出目录', setDownloadDir)
 }
 
 export function cancelDraft(): void {
+  if (state() === 'saving') return
   resetDraft()
 }
 
@@ -150,7 +162,7 @@ function trimmed(sync: CosSyncConfig): CosSyncConfig {
 }
 
 export async function commitDraft(): Promise<boolean> {
-  if (!settingsDraft.dirty) return true
+  if (state() === 'saving' || !settingsDraft.dirty) return state() !== 'saving'
   setState('saving')
   try {
     await saveAppConfig({

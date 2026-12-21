@@ -71,8 +71,11 @@ function resultText(result: SyncResult, scope: SyncScope): string {
   return parts.join(' · ')
 }
 
+let canceling = false
+
 export async function startSync(scope: SyncScope = 'images'): Promise<void> {
   if (running()) return
+  canceling = false
   setRunning(true)
   setProgress(null)
   const id = pushMessage({
@@ -82,7 +85,25 @@ export async function startSync(scope: SyncScope = 'images'): Promise<void> {
     duration: 0,
     timing: true
   })
-  const release = bridge.sync.onProgress((next) => {
+
+  // 同步进度事件可能非常密集；按固定节拍合并，避免提示文案和进度条抖动。
+  let latest: SyncProgress | null = null
+  let flushTimer: ReturnType<typeof setTimeout> | null = null
+  let stopped = false
+
+  function cancelPending(): void {
+    if (flushTimer !== null) {
+      clearTimeout(flushTimer)
+      flushTimer = null
+    }
+    latest = null
+  }
+
+  function flushProgress(): void {
+    flushTimer = null
+    const next = latest
+    latest = null
+    if (!next || stopped) return
     setProgress(next)
     updateMessage(id, {
       description: describe(next, scope),
@@ -93,9 +114,25 @@ export async function startSync(scope: SyncScope = 'images'): Promise<void> {
             : null
           : null
     })
+  }
+
+  let release = (): void => undefined
+  function stopProgress(): void {
+    if (stopped) return
+    stopped = true
+    release()
+    cancelPending()
+  }
+
+  release = bridge.sync.onProgress((next) => {
+    latest = next
+    if (flushTimer === null) {
+      flushTimer = setTimeout(flushProgress, 120)
+    }
   })
   try {
     const result = await bridge.sync.start(scope)
+    stopProgress()
     const ok = result.ok
     updateMessage(id, {
       title: ok ? '同步完成' : result.code === 'canceled' ? '同步已终止' : '同步未完成',
@@ -106,6 +143,7 @@ export async function startSync(scope: SyncScope = 'images'): Promise<void> {
       duration: 4000
     })
   } catch (error) {
+    stopProgress()
     updateMessage(id, {
       title: '同步未完成',
       description: error instanceof Error ? error.message : '同步失败',
@@ -115,12 +153,14 @@ export async function startSync(scope: SyncScope = 'images'): Promise<void> {
       duration: 4000
     })
   } finally {
-    release()
+    stopProgress()
+    canceling = false
     setRunning(false)
   }
 }
 
 export function cancelSync(scope: SyncScope = 'images'): void {
-  if (!running()) return
+  if (!running() || canceling) return
+  canceling = true
   bridge.sync.cancel(scope)
 }

@@ -190,6 +190,13 @@ function createNotesStore(source: NotesSource): NotesStore {
   let savedTabs = ''
   let restoring = false
   let restored = false
+  let loadToken = 0
+  let mutating = false
+  let pasting = false
+  let revealing = false
+  const saving = new Set<string>()
+  const opening = new Set<string>()
+  const closing = new Set<string>()
 
   function tabAt(path: string): NoteTab | undefined {
     return tabs().find((tab) => tab.path === path)
@@ -317,6 +324,7 @@ function createNotesStore(source: NotesSource): NotesStore {
   }
 
   async function load(): Promise<void> {
+    const token = (loadToken += 1)
     setPhase('loading')
     if (!source.root()) {
       setTree(null)
@@ -327,6 +335,7 @@ function createNotesStore(source: NotesSource): NotesStore {
 
     try {
       const result = await source.api.tree()
+      if (token !== loadToken) return
       if (!result.ok) {
         setTree(null)
         setReason(result.code)
@@ -338,6 +347,7 @@ function createNotesStore(source: NotesSource): NotesStore {
       setReason(null)
       await restoreTabs()
     } catch {
+      if (token !== loadToken) return
       setTree(null)
       setReason('failed')
       setPhase('error')
@@ -415,31 +425,46 @@ function createNotesStore(source: NotesSource): NotesStore {
       return
     }
 
-    const result = await readTab(path)
-    if ('tab' in result) focus(result.tab.path)
-    else flash(failureText(result.code), 'error')
+    const key = lowered(path)
+    if (opening.has(key)) return
+    opening.add(key)
+    try {
+      const result = await readTab(path)
+      if ('tab' in result) focus(result.tab.path)
+      else flash(failureText(result.code), 'error')
+    } finally {
+      opening.delete(key)
+    }
   }
 
   async function close(path: string): Promise<void> {
+    const key = lowered(path)
+    if (closing.has(key)) return
     const tab = tabAt(path)
     if (!tab) return
 
-    if (tab.content !== tab.saved) {
-      const confirmed = await askConfirm({
-        title: '关闭未保存的笔记',
-        message: `「${tab.name}」还有未保存的改动，关闭后这些改动会丢失。`,
-        confirmText: '仍然关闭',
-        danger: true
-      })
-      if (!confirmed) return
-    }
+    closing.add(key)
+    try {
+      if (tab.content !== tab.saved) {
+        const confirmed = await askConfirm({
+          title: '关闭未保存的笔记',
+          message: `「${tab.name}」还有未保存的改动，关闭后这些改动会丢失。`,
+          confirmText: '仍然关闭',
+          danger: true
+        })
+        if (!confirmed) return
+      }
 
-    const current = tabs()
-    const index = current.findIndex((item) => item.path === path)
-    commitTabs(current.filter((item) => item.path !== path))
-    if (activePath() === path) {
-      const next = tabs()
-      focus(next[Math.min(index, next.length - 1)]?.path ?? null)
+      if (!tabAt(path)) return
+      const current = tabs()
+      const index = current.findIndex((item) => item.path === path)
+      commitTabs(current.filter((item) => item.path !== path))
+      if (activePath() === path) {
+        const next = tabs()
+        focus(next[Math.min(index, next.length - 1)]?.path ?? null)
+      }
+    } finally {
+      closing.delete(key)
     }
   }
 
@@ -459,14 +484,16 @@ function createNotesStore(source: NotesSource): NotesStore {
     const tab = tabAt(path)
     if (!tab) return false
     if (tab.content === tab.saved) return true
+    if (saving.has(path)) return false
 
+    const content = tab.content
+    saving.add(path)
     try {
-      const result = await source.api.write(path, tab.content)
+      const result = await source.api.write(path, content)
       if (!result.ok) {
         flash(failureText(result.code), 'error')
         return false
       }
-      const content = tabAt(path)?.content ?? tab.content
       setTabs((current) =>
         current.map((item) => (item.path === path ? { ...item, saved: content } : item))
       )
@@ -481,13 +508,15 @@ function createNotesStore(source: NotesSource): NotesStore {
     } catch {
       flash('保存失败，请检查文件是否可写', 'error')
       return false
+    } finally {
+      saving.delete(path)
     }
   }
 
   async function create(name: string, kind: 'folder' | 'file', dir?: string): Promise<void> {
     const target = dir || targetDir()
-    if (!target) return
-
+    if (!target || mutating) return
+    mutating = true
     try {
       const result = await source.api.create(target, name, kind)
       if (!applyTree(result)) return
@@ -499,10 +528,14 @@ function createNotesStore(source: NotesSource): NotesStore {
       flash(kind === 'file' ? '已新建笔记' : '已新建目录')
     } catch {
       flash('新建失败', 'error')
+    } finally {
+      mutating = false
     }
   }
 
   async function rename(node: NoteNode, name: string): Promise<void> {
+    if (mutating) return
+    mutating = true
     try {
       const result = await source.api.rename(node.path, name)
       if (!applyTree(result)) return
@@ -515,10 +548,14 @@ function createNotesStore(source: NotesSource): NotesStore {
       flash('已重命名')
     } catch {
       flash('重命名失败', 'error')
+    } finally {
+      mutating = false
     }
   }
 
   async function remove(node: NoteNode): Promise<void> {
+    if (mutating) return
+    mutating = true
     try {
       const result = await source.api.remove(node.path)
       if (!applyTree(result)) return
@@ -529,14 +566,20 @@ function createNotesStore(source: NotesSource): NotesStore {
       flash('已移到回收站')
     } catch {
       flash('删除失败', 'error')
+    } finally {
+      mutating = false
     }
   }
 
   async function reveal(path: string): Promise<void> {
+    if (revealing) return
+    revealing = true
     try {
       await source.api.reveal(path)
     } catch {
       flash('无法打开资源管理器', 'error')
+    } finally {
+      revealing = false
     }
   }
 
@@ -555,6 +598,8 @@ function createNotesStore(source: NotesSource): NotesStore {
   }
 
   async function pasteImage(bytes: ArrayBuffer): Promise<string | null> {
+    if (pasting) return null
+    pasting = true
     try {
       const result = await source.api.pasteImage(bytes)
       if (!result.ok) {
@@ -565,6 +610,8 @@ function createNotesStore(source: NotesSource): NotesStore {
     } catch {
       flash('图像保存失败', 'error')
       return null
+    } finally {
+      pasting = false
     }
   }
 
@@ -573,7 +620,8 @@ function createNotesStore(source: NotesSource): NotesStore {
       flash('已经在这个目录下了', 'info')
       return false
     }
-
+    if (mutating) return false
+    mutating = true
     try {
       const result = await source.api.move(node.path, targetDir)
       if (!result.ok) {
@@ -591,6 +639,8 @@ function createNotesStore(source: NotesSource): NotesStore {
     } catch {
       flash('移动失败', 'error')
       return false
+    } finally {
+      mutating = false
     }
   }
 

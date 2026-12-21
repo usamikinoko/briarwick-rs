@@ -15,7 +15,6 @@ import type {
   LogPruneResult,
   LogReport,
   MemorySnapshot,
-  ModelSource,
   NoteImageResult,
   NotePruneResult,
   NoteReadResult,
@@ -119,7 +118,7 @@ export const bridge: BriarwickBridge = {
   },
   usage: {
     read: () => invoke<UsageState>('usage_read'),
-    save: (state) => void invoke('usage_save', { state }).catch(() => undefined)
+    save: (state) => invoke('usage_save', { state })
   },
   library: {
     listing: (path) => invoke<LibraryOutcome>('library_listing', { path }),
@@ -154,7 +153,9 @@ export const bridge: BriarwickBridge = {
     importPaste: (dir, options: ImportOptions) =>
       invoke<LibraryOutcome>('library_paste', { path: dir, options }),
     onImportProgress: (listener) => listenEvent<ImportProgress>('library-import-progress', listener),
-    pickFolder: (title) => invoke<string | null>('library_pick_folder', { title })
+    pickFolder: (title) => invoke<string | null>('library_pick_folder', { title }),
+    toggleFolderCover: (folder, image) =>
+      invoke<readonly string[]>('library_toggle_folder_cover', { folder, image })
   },
   imaging: {
     copyImage: (bytes) => invoke<boolean>('imaging_copy', { data: bytesToBase64(bytes) }),
@@ -165,9 +166,6 @@ export const bridge: BriarwickBridge = {
     copySource: (input) => invoke<boolean>('imaging_copy_source', { input }),
     saveImage: (bytes, ext) =>
       invoke<ImageDownloadResult>('imaging_save', { data: bytesToBase64(bytes), ext })
-  },
-  models: {
-    pick: () => invoke<ModelSource | null>('models_pick')
   },
   pastebin: {
     list: () => invoke<readonly PastebinEntry[]>('pastebin_list'),

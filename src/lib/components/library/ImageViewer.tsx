@@ -30,6 +30,8 @@ export default function ImageViewer() {
 
   let imageEl: HTMLImageElement | undefined
   let rafId = 0
+  let wheelFrame = 0
+  let wheelDelta = 0
   let pending = { x: 0, y: 0 }
 
   createEffect(() => {
@@ -43,6 +45,7 @@ export default function ImageViewer() {
 
   onCleanup(() => {
     if (rafId) cancelAnimationFrame(rafId)
+    if (wheelFrame) cancelAnimationFrame(wheelFrame)
   })
 
   function reset(): void {
@@ -56,9 +59,17 @@ export default function ImageViewer() {
   )
 
   function onWheel(event: WheelEvent): void {
-    const direction = event.deltaY < 0 ? 1 : -1
-    const next = Math.min(Math.max(scale() + direction * SCALE_STEP, SCALE_MIN), SCALE_MAX)
-    setScale(next)
+    event.preventDefault()
+    wheelDelta += event.deltaY
+    if (wheelFrame) return
+    wheelFrame = requestAnimationFrame(() => {
+      wheelFrame = 0
+      const delta = wheelDelta
+      wheelDelta = 0
+      if (!delta) return
+      const direction = delta < 0 ? 1 : -1
+      setScale(Math.min(Math.max(scale() + direction * SCALE_STEP, SCALE_MIN), SCALE_MAX))
+    })
   }
 
   function onPointerDown(event: PointerEvent): void {
@@ -116,10 +127,17 @@ export default function ImageViewer() {
     setScale(Math.min(Math.max(scale() + delta, SCALE_MIN), SCALE_MAX))
   }
 
+  let revealing = false
+
   async function revealInFolder(): Promise<void> {
     const current = image()
-    if (!current) return
-    await bridge.library.showInFolder(current.path)
+    if (!current || revealing) return
+    revealing = true
+    try {
+      await bridge.library.showInFolder(current.path)
+    } finally {
+      revealing = false
+    }
   }
 
   async function copy(): Promise<void> {

@@ -90,7 +90,13 @@ export async function loadPastebin(): Promise<void> {
   }
 }
 
+let creating = false
+const updating = new Set<string>()
+const deleting = new Set<string>()
+
 export async function createPastebin(draft: PastebinDraft): Promise<PastebinEntry | null> {
+  if (creating) return null
+  creating = true
   try {
     const result = await bridge.pastebin.create(draft)
     if (!result.ok) {
@@ -104,6 +110,8 @@ export async function createPastebin(draft: PastebinDraft): Promise<PastebinEntr
   } catch {
     flash('保存失败，稍后重试', 'error')
     return null
+  } finally {
+    creating = false
   }
 }
 
@@ -112,6 +120,8 @@ export async function updatePastebin(
   patch: PastebinPatch,
   silent = false
 ): Promise<boolean> {
+  if (updating.has(id)) return false
+  updating.add(id)
   try {
     const result = await bridge.pastebin.update(id, patch)
     if (!result.ok) {
@@ -124,10 +134,14 @@ export async function updatePastebin(
   } catch {
     flash('保存失败，稍后重试', 'error')
     return false
+  } finally {
+    updating.delete(id)
   }
 }
 
 export async function deletePastebin(id: string): Promise<boolean> {
+  if (deleting.has(id)) return false
+  deleting.add(id)
   try {
     const result = await bridge.pastebin.remove(id)
     if (!result.ok) {
@@ -144,6 +158,8 @@ export async function deletePastebin(id: string): Promise<boolean> {
   } catch {
     flash('删除失败，稍后重试', 'error')
     return false
+  } finally {
+    deleting.delete(id)
   }
 }
 

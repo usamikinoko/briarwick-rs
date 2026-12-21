@@ -85,7 +85,7 @@ export default function SettingsPage() {
               variant="outline"
               size="sm"
               class="min-w-14"
-              disabled={!dirty()}
+              disabled={!dirty() || saveState() === 'saving'}
               onClick={cancelDraft}
             >
               取消

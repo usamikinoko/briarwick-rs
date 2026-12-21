@@ -144,15 +144,15 @@ fn auto_path(dir: &Path, extension: &str) -> PathBuf {
     dir.join(name)
 }
 
-fn listing_of(root: &str, dir: &str) -> LibraryOutcome {
+fn listing_of(app: &AppHandle, root: &str, dir: &str) -> LibraryOutcome {
     invalidate_count_cache();
-    match read_listing(root, dir) {
+    match read_listing(app, root, dir) {
         Ok(listing) => LibraryOutcome::success(listing, None),
         Err(error) => LibraryOutcome::fail("failed", Some(error)),
     }
 }
 
-pub fn create_folder(root: &str, dir: &str, raw_name: &str) -> LibraryOutcome {
+pub fn create_folder(app: &AppHandle, root: &str, dir: &str, raw_name: &str) -> LibraryOutcome {
     let name = clean_name(raw_name);
     if name_problem(&name) {
         return LibraryOutcome::fail("invalid-name", None);
@@ -164,7 +164,7 @@ pub fn create_folder(root: &str, dir: &str, raw_name: &str) -> LibraryOutcome {
     match fs::create_dir(&target) {
         Ok(()) => {
             crate::logging::log_info("library", &format!("新建目录 {}", target.display()));
-            listing_of(root, dir)
+            listing_of(app, root, dir)
         }
         Err(error) => LibraryOutcome::fail("failed", Some(error.to_string())),
     }
@@ -249,7 +249,7 @@ pub fn import_images(
         return LibraryOutcome::fail("failed", Some("所选文件不是支持的图片格式".into()));
     }
     crate::logging::log_info("library", &format!("导入 {added} 张到 {dir}"));
-    match read_listing(root, dir) {
+    match read_listing(app, root, dir) {
         Ok(listing) => LibraryOutcome::success(listing, Some(added)),
         Err(error) => LibraryOutcome::fail("failed", Some(error)),
     }
@@ -290,7 +290,7 @@ pub fn paste_image(app: &AppHandle, root: &str, dir: &str, compress: bool) -> Li
     match result {
         Ok(()) => {
             crate::logging::log_info("library", &format!("粘贴图片 {dir}"));
-            match read_listing(root, dir) {
+            match read_listing(app, root, dir) {
                 Ok(listing) => LibraryOutcome::success(listing, Some(1)),
                 Err(error) => LibraryOutcome::fail("failed", Some(error)),
             }

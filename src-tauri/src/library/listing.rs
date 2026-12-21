@@ -5,7 +5,9 @@ use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
 use serde::Serialize;
+use tauri::AppHandle;
 
+use super::covers::{cover_map, folder_covers, resolve_previews};
 use crate::util::natural_cmp;
 
 pub const IMAGE_EXTENSIONS: [&str; 7] = ["jpg", "jpeg", "png", "webp", "gif", "bmp", "avif"];
@@ -16,11 +18,19 @@ const SIZE_CACHE_LIMIT: usize = 4000;
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
+pub struct FolderPreviewImage {
+    pub path: String,
+    pub modified_at: i64,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct LibraryFolder {
     pub name: String,
     pub path: String,
     pub image_count: i64,
     pub folder_count: i64,
+    pub preview_images: Vec<FolderPreviewImage>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -43,6 +53,7 @@ pub struct LibraryListing {
     pub path: String,
     pub folders: Vec<LibraryFolder>,
     pub images: Vec<LibraryImage>,
+    pub covers: Vec<String>,
 }
 
 #[derive(Clone, Copy)]
@@ -166,7 +177,8 @@ fn read_image(path: &Path, name: &str, with_size: bool) -> Option<LibraryImage> 
     Some(image)
 }
 
-pub fn read_listing(root: &str, dir: &str) -> Result<LibraryListing, String> {
+pub fn read_listing(app: &AppHandle, root: &str, dir: &str) -> Result<LibraryListing, String> {
+    let covers = cover_map(app);
     let entries = fs::read_dir(dir).map_err(|e| e.to_string())?;
     let mut directory_names = Vec::new();
     let mut image_names = Vec::new();
@@ -191,11 +203,13 @@ pub fn read_listing(root: &str, dir: &str) -> Result<LibraryListing, String> {
         .map(|name| {
             let path = Path::new(dir).join(name);
             let stats = directory_stats(&path.to_string_lossy());
+            let path_text = path.to_string_lossy().to_string();
             LibraryFolder {
                 name: name.clone(),
-                path: path.to_string_lossy().to_string(),
+                path: path_text.clone(),
                 image_count: stats.images,
                 folder_count: stats.folders,
+                preview_images: resolve_previews(&path_text, &covers),
             }
         })
         .collect::<Vec<_>>();
@@ -210,6 +224,7 @@ pub fn read_listing(root: &str, dir: &str) -> Result<LibraryListing, String> {
         path: dir.to_string(),
         folders,
         images,
+        covers: folder_covers(app, dir),
     })
 }
 

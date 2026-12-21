@@ -21,8 +21,7 @@ function schedulePump(delay = 45): void {
 
 function pump(): void {
   while (active < MAX_CONCURRENT && pending.length > 0) {
-    const index = Math.floor(Math.random() * pending.length)
-    const [job] = pending.splice(index, 1)
+    const job = pending.shift()
     if (!job || job.cancelled) continue
     active += 1
     let released = false

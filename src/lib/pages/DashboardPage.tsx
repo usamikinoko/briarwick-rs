@@ -123,7 +123,7 @@ export default function DashboardPage() {
                 <Ellipsis class="size-4" strokeWidth={1.9} />
               </DropdownMenu.Trigger>
             </Tooltip>
-            <DropdownMenu.Content align="end" class="w-36">
+            <DropdownMenu.Content align="end" class="w-44">
               <For each={VIEWS}>
                 {(view) => (
                   <DropdownMenu.CheckboxItem

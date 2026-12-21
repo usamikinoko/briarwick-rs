@@ -59,10 +59,6 @@ pub fn mime_for_extension(ext: &str) -> &'static str {
         "gif" => "image/gif",
         "bmp" => "image/bmp",
         "avif" => "image/avif",
-        "gltf" => "model/gltf+json",
-        "glb" => "model/gltf-binary",
-        "bin" => "application/octet-stream",
-        "ktx2" => "image/ktx2",
         "txt" | "log" => "text/plain; charset=utf-8",
         _ => "application/octet-stream",
     }

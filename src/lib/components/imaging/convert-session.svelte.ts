@@ -119,7 +119,9 @@ export class ConvertSession extends ImageSession {
         format: ext,
         quality: QUALITY_CEILING,
         limit: volume.bytes,
-        onProgress: (value) => (this.progress = value)
+        onProgress: (value) => {
+          if (token === this.token) this.progress = value
+        }
       })
 
       const element = await decode(encoded.blob)
@@ -148,7 +150,7 @@ export class ConvertSession extends ImageSession {
   async copy(): Promise<void> {
     const result = this.result
     if (!result || this.busy) return
-
+    this.busy = true
     try {
       const bytes = new Uint8Array(await result.blob.arrayBuffer())
       const ok = await bridge.imaging.copyImage(bytes)
@@ -159,13 +161,20 @@ export class ConvertSession extends ImageSession {
       )
     } catch {
       pushMessage({ title: '复制失败', tone: 'error' })
+    } finally {
+      this.busy = false
     }
   }
 
   async save(): Promise<void> {
     const result = this.result
-    if (!result) return
-    await exportImage(result.blob, result.ext)
+    if (!result || this.busy) return
+    this.busy = true
+    try {
+      await exportImage(result.blob, result.ext)
+    } finally {
+      this.busy = false
+    }
   }
 
   protected async attach(blob: Blob): Promise<HTMLImageElement | null> {

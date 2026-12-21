@@ -45,7 +45,6 @@ export const IPC = {
   imagingPaste: 'briarwick:imaging:paste',
   imagingCopySource: 'briarwick:imaging:copy-source',
   imagingSave: 'briarwick:imaging:save',
-  modelsPick: 'briarwick:models:pick',
   pastebinList: 'briarwick:pastebin:list',
   pastebinCreate: 'briarwick:pastebin:create',
   pastebinUpdate: 'briarwick:pastebin:update',
@@ -376,12 +375,18 @@ export type LibrarySort = 'name-asc' | 'name-desc' | 'count-asc' | 'count-desc'
 export type LibraryLayout = 'grid' | 'masonry'
 
 /** 文件树里的一个目录节点。imageCount 为含子目录在内的图像总数。 */
+export interface FolderPreviewImage {
+  readonly path: string
+  readonly modifiedAt: number
+}
+
 export interface LibraryFolder {
   readonly name: string
   readonly path: string
   readonly imageCount: number
   /** 直属子目录数量，用来判断这一层还要不要展开箭头。 */
   readonly folderCount: number
+  readonly previewImages: readonly FolderPreviewImage[]
 }
 
 /** 图库里的一张图，只带列表需要的元信息，图像本体走缩略图协议。 */
@@ -406,6 +411,7 @@ export interface LibraryListing {
   readonly path: string
   readonly folders: readonly LibraryFolder[]
   readonly images: readonly LibraryImage[]
+  readonly covers: readonly string[]
 }
 
 /** 图库操作失败的原因，渲染层据此给出对应文案而不必解析错误串。 */
@@ -738,24 +744,6 @@ export interface ImagingBridge {
   saveImage(bytes: Uint8Array, ext: string): Promise<ImageDownloadResult>
 }
 
-/**
- * 打开一个 glTF 模型后回传的来源信息。
- *
- * 模型会引用同目录下的 .bin 与贴图，渲染层没法直接读盘，所以由主进程
- * 把所在目录登记成一次性可读范围，url 就是这个范围里的绝对地址。
- */
-export interface ModelSource {
-  readonly path: string
-  readonly name: string
-  readonly size: number
-  readonly url: string
-}
-
-export interface ModelsBridge {
-  /** 弹出系统文件选择框；取消或选中不受支持的文件时返回 null。 */
-  pick(): Promise<ModelSource | null>
-}
-
 /** 预加载脚本注入到 window.briarwick 的能力集合。 */
 export interface BriarwickBridge {
   readonly window: {
@@ -804,7 +792,7 @@ export interface BriarwickBridge {
     /** 读取上一次退出时的界面状态。 */
     read(): Promise<UsageState>
     /** 保存界面状态，由主进程合并写盘。 */
-    save(state: UsageState): void
+    save(state: UsageState): Promise<UsageState>
   }
   readonly library: {
     /** 读取指定目录（须位于图像资源根目录内）的直属内容。 */
@@ -843,6 +831,8 @@ export interface BriarwickBridge {
     onImportProgress(listener: (progress: ImportProgress) => void): () => void
     /** 弹出目录选择框，返回选中的绝对路径，取消则返回 null。 */
     pickFolder(title?: string): Promise<string | null>
+    /** 切换某张直属图片是否作为目录封面，返回该目录新的封面列表。 */
+    toggleFolderCover(folder: string, image: string): Promise<readonly string[]>
   }
   readonly logs: {
     /** 取一次内存中的历史日志，进入页面时先铺满再增量。 */
@@ -869,7 +859,6 @@ export interface BriarwickBridge {
   readonly notes: NotesBridge
   readonly journal: NotesBridge
   readonly imaging: ImagingBridge
-  readonly models: ModelsBridge
   readonly sync: {
     /** 开始一次本地到 COS 的同步；scope 决定同步哪一份目录。 */
     start(scope?: SyncScope): Promise<SyncResult>

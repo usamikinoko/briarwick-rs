@@ -1,11 +1,13 @@
-import { onCleanup, onMount } from 'solid-js'
+import { createEffect, onCleanup } from 'solid-js'
 import LevelFilter from '$lib/components/logs/LevelFilter'
 import LogPruneButton from '$lib/components/logs/LogPruneButton'
 import LogStream from '$lib/components/logs/LogStream'
 import { bindLogFeed, logFeed } from '$lib/stores/log-feed.svelte'
+import { route } from '$lib/stores/route.svelte'
 
 export default function LogMonitorPage() {
-  onMount(() => {
+  createEffect(() => {
+    if (route.active !== 'logs') return
     const release = bindLogFeed()
     onCleanup(release)
   })

@@ -2,15 +2,12 @@ import { Menu as MenuIcon } from 'lucide-solid'
 import { For, Show } from 'solid-js'
 import { bridge } from '$lib/bridge'
 import { DropdownMenu } from '$lib/components/ui/dropdown-menu'
-import { NAV_ITEMS, SPECIAL_ITEMS, type PageId } from '$lib/routes/nav'
 import { route } from '$lib/stores/route.svelte'
-import { theme } from '$lib/stores/theme.svelte'
 
 interface MenuItem {
   readonly id: string
   readonly label: string
   readonly keycap?: string
-  readonly page?: PageId
   readonly run?: () => void
 }
 
@@ -80,14 +77,6 @@ export function MenuBar() {
       ]
     },
     {
-      id: 'view',
-      label: '视图',
-      items: [
-        { id: 'theme', label: '切换明暗主题', run: () => theme.toggle() },
-        { id: 'settings', label: '设置', run: () => route.go('settings') }
-      ]
-    },
-    {
       id: 'help',
       label: '帮助',
       items: [
@@ -99,23 +88,10 @@ export function MenuBar() {
         },
         { id: 'data-dir', label: '打开数据目录', run: () => void bridge.system.openDataDir() }
       ]
-    },
-    {
-      id: 'navigation',
-      label: '导航',
-      items: [...NAV_ITEMS, ...SPECIAL_ITEMS].map((item) => ({
-        id: `page-${item.id}`,
-        label: item.label,
-        page: item.id
-      }))
     }
   ]
 
   function select(item: MenuItem): void {
-    if (item.page) {
-      route.go(item.page)
-      return
-    }
     item.run?.()
   }
 

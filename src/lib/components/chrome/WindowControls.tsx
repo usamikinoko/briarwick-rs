@@ -3,8 +3,19 @@ import { bridge } from '$lib/bridge'
 import { WindowControlButton } from './WindowControlButton'
 
 export function WindowControls() {
+  let maximizeBusy = false
   const minimize = (): void => bridge.window.minimize()
-  const toggleMaximize = (): void => void bridge.window.toggleMaximize()
+  const toggleMaximize = async (): Promise<void> => {
+    if (maximizeBusy) return
+    maximizeBusy = true
+    try {
+      await bridge.window.toggleMaximize()
+    } finally {
+      window.setTimeout(() => {
+        maximizeBusy = false
+      }, 180)
+    }
+  }
   const close = (): void => bridge.window.close()
 
   return (
@@ -12,7 +23,7 @@ export function WindowControls() {
       <WindowControlButton label="最小化" onClick={minimize}>
         <Minus class="size-4" strokeWidth={2} />
       </WindowControlButton>
-      <WindowControlButton label="最大化/还原" onClick={toggleMaximize}>
+      <WindowControlButton label="最大化/还原" onClick={() => void toggleMaximize()}>
         <Square class="size-4" strokeWidth={2} />
       </WindowControlButton>
       <WindowControlButton label="关闭" tone="danger" onClick={close}>

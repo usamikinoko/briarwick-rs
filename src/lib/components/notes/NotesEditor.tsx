@@ -94,12 +94,20 @@ export default function NotesEditor(props: {
     if (!syncTimer) syncTimer = setTimeout(flush, SYNC_DELAY_MS)
   }
 
+  let attaching = false
+
   async function attachImages(files: readonly File[], target: EditorView): Promise<void> {
-    for (const file of files) {
-      const path = await props.store.pasteImage(await file.arrayBuffer())
-      if (path) insertImage(target, path)
+    if (attaching) return
+    attaching = true
+    try {
+      for (const file of files) {
+        const path = await props.store.pasteImage(await file.arrayBuffer())
+        if (path) insertImage(target, path)
+      }
+    } finally {
+      attaching = false
+      target.focus()
     }
-    target.focus()
   }
 
   function extensions(path: string): Extension[] {
