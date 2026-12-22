@@ -139,13 +139,31 @@ export function CompressDialog() {
           onOpenChange={(open) => !open && resolveCompress('abort')}
           title={current().title}
           footer={
-            <button
-              type="button"
-              class={buttonVariants({ variant: 'ghost', size: 'sm', class: 'px-3 text-muted-foreground' })}
-              onClick={() => resolveCompress('abort')}
-            >
-              取消
-            </button>
+            <>
+              <button
+                type="button"
+                class={buttonVariants({ variant: 'outline', size: 'sm', class: 'flex-1' })}
+                onClick={() => resolveCompress('abort')}
+              >
+                取消
+              </button>
+              <button
+                type="button"
+                class={buttonVariants({ variant: 'solid', size: 'sm', class: 'flex-1' })}
+                onClick={() => resolveCompress('compress')}
+              >
+                <FileDown class="size-4 shrink-0" strokeWidth={1.9} />
+                压缩导入
+              </button>
+              <button
+                type="button"
+                class={buttonVariants({ variant: 'outline', size: 'sm', class: 'flex-1' })}
+                onClick={() => resolveCompress('original')}
+              >
+                <ImageIcon class="size-4 shrink-0 text-muted-foreground" strokeWidth={1.9} />
+                原图导入
+              </button>
+            </>
           }
         >
           <div class="flex items-center gap-2.5">
@@ -178,25 +196,6 @@ export function CompressDialog() {
             </div>
           </Show>
 
-          <div class="mt-3 flex gap-2">
-            <button
-              type="button"
-              class="flex h-8 min-w-0 flex-1 items-center justify-center gap-2 rounded-[4px] bg-primary px-2.5 text-primary-foreground outline-none transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/40"
-              onClick={() => resolveCompress('compress')}
-            >
-              <FileDown class="size-4 shrink-0" strokeWidth={1.9} />
-              <span class="truncate text-[13px] font-medium leading-5">压缩导入</span>
-            </button>
-
-            <button
-              type="button"
-              class="flex h-8 min-w-0 flex-1 items-center justify-center gap-2 rounded-[4px] border border-line bg-surface px-2.5 text-foreground outline-none transition-colors hover:border-line-strong hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/40"
-              onClick={() => resolveCompress('original')}
-            >
-              <ImageIcon class="size-4 shrink-0 text-muted-foreground" strokeWidth={1.9} />
-              <span class="truncate text-[13px] font-medium leading-5">原样导入</span>
-            </button>
-          </div>
         </Modal>
       )}
     </Show>
