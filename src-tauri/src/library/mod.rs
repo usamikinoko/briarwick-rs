@@ -146,7 +146,7 @@ pub async fn library_paste(app: AppHandle, path: String, options: Option<ImportO
 pub async fn library_paste_preview() -> PastePreview {
     tauri::async_runtime::spawn_blocking(preview_paste)
         .await
-        .unwrap_or_else(|_| PastePreview { ok: false, code: Some("failed".into()), size: None })
+        .unwrap_or_else(|_| PastePreview { ok: false, code: Some("failed".into()), size: None, width: None, height: None })
 }
 
 #[tauri::command]

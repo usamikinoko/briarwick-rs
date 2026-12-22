@@ -6,7 +6,7 @@ use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
 use image::codecs::png::{CompressionType, FilterType as PngFilterType, PngEncoder};
-use image::ImageEncoder;
+use image::{DynamicImage, ImageEncoder};
 use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Emitter};
 
@@ -85,6 +85,10 @@ pub struct PastePreview {
     pub code: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub size: Option<usize>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub width: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height: Option<u32>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -92,6 +96,8 @@ pub struct ImportProgress {
     pub done: usize,
     pub total: usize,
     pub current: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub percent: Option<u8>,
 }
 
 #[derive(Debug, Clone, Deserialize, Default)]
@@ -170,8 +176,8 @@ pub fn create_folder(app: &AppHandle, root: &str, dir: &str, raw_name: &str) -> 
     }
 }
 
-fn encode_png(image: &image::DynamicImage) -> Result<Vec<u8>, String> {
-    let mut buffer = Vec::with_capacity(64 * 1024);
+fn encode_png(image: &DynamicImage) -> Result<Vec<u8>, String> {
+    let mut buffer = Vec::with_capacity(128 * 1024);
     let encoder =
         PngEncoder::new_with_quality(&mut buffer, CompressionType::Fast, PngFilterType::Sub);
     encoder
@@ -185,21 +191,42 @@ fn encode_png(image: &image::DynamicImage) -> Result<Vec<u8>, String> {
     Ok(buffer)
 }
 
-fn compress_image(image: &image::DynamicImage, max_bytes: usize) -> Result<Vec<u8>, String> {
-    let mut buffer = encode_png(image)?;
+fn encode_png_rgba(bytes: &[u8], width: u32, height: u32) -> Result<Vec<u8>, String> {
+    let mut buffer = Vec::with_capacity(128 * 1024);
+    let encoder =
+        PngEncoder::new_with_quality(&mut buffer, CompressionType::Fast, PngFilterType::Sub);
+    encoder
+        .write_image(bytes, width, height, image::ExtendedColorType::Rgba8)
+        .map_err(|e| e.to_string())?;
+    Ok(buffer)
+}
+
+fn compress_image<F: FnMut(u8)>(
+    image: &DynamicImage,
+    max_bytes: usize,
+    initial: Option<Vec<u8>>,
+    mut report: F,
+) -> Result<Vec<u8>, String> {
+    let mut buffer = match initial {
+        Some(bytes) => bytes,
+        None => encode_png(image)?,
+    };
+    report(12);
     if buffer.len() <= max_bytes || image.width() == 0 || image.height() == 0 {
+        report(100);
         return Ok(buffer);
     }
     let ratio = (max_bytes as f64 / buffer.len() as f64).sqrt() * 0.96;
     let mut target_width = ((image.width() as f64 * ratio).round() as u32).max(64);
     let mut target_height = ((image.height() as f64 * ratio).round() as u32).max(64);
 
-    for _ in 0..5 {
+    for attempt in 0..5 {
         if target_width == image.width() && target_height == image.height() {
             break;
         }
         let resized = image.resize(target_width, target_height, image::imageops::FilterType::Triangle);
         buffer = encode_png(&resized)?;
+        report((28 + attempt * 15).min(88) as u8);
         if buffer.len() <= max_bytes {
             break;
         }
@@ -210,6 +237,7 @@ fn compress_image(image: &image::DynamicImage, max_bytes: usize) -> Result<Vec<u
         target_width = ((target_width as f64 * shrink).round() as u32).max(64);
         target_height = ((target_height as f64 * shrink).round() as u32).max(64);
     }
+    report(100);
     Ok(buffer)
 }
 
@@ -238,13 +266,37 @@ pub fn import_images(
         if !is_image_name(&name) {
             continue;
         }
-        let _ = app.emit("library-import-progress", &ImportProgress { done: index, total, current: name });
+        let _ = app.emit(
+            "library-import-progress",
+            &ImportProgress {
+                done: index,
+                total,
+                current: name.clone(),
+                percent: Some(((index as f64 / total.max(1) as f64) * 100.0).round() as u8),
+            },
+        );
         let dir_path = Path::new(dir);
         let ext = file_extension_lower(Path::new(file));
         let result = if compress {
-            decode_file(file).and_then(|image| compress_image(&image, limit)).and_then(|bytes| {
-                fs::write(auto_path(dir_path, "png"), bytes).map_err(|e| e.to_string())
-            })
+            decode_file(file)
+                .and_then(|image| {
+                    compress_image(&image, limit, None, |percent| {
+                        let overall = (((index as f64 + percent as f64 / 100.0) / total.max(1) as f64)
+                            * 100.0)
+                            .round()
+                            .clamp(0.0, 100.0) as u8;
+                        let _ = app.emit(
+                            "library-import-progress",
+                            &ImportProgress {
+                                done: index,
+                                total,
+                                current: name.clone(),
+                                percent: Some(overall),
+                            },
+                        );
+                    })
+                })
+                .and_then(|bytes| fs::write(auto_path(dir_path, "png"), bytes).map_err(|e| e.to_string()))
         } else {
             fs::copy(file, auto_path(dir_path, &ext)).map(|_| ()).map_err(|e| e.to_string())
         };
@@ -253,7 +305,10 @@ pub fn import_images(
             Err(error) => crate::logging::log_warn("library", &format!("导入失败 {file}：{error}")),
         }
     }
-    let _ = app.emit("library-import-progress", &ImportProgress { done: total, total, current: String::new() });
+    let _ = app.emit(
+        "library-import-progress",
+        &ImportProgress { done: total, total, current: String::new(), percent: Some(100) },
+    );
 
     if added == 0 {
         return LibraryOutcome::fail("failed", Some("所选文件不是支持的图片格式".into()));
@@ -266,64 +321,101 @@ pub fn import_images(
     }
 }
 
-struct ClipboardCache {
-    bytes: Vec<u8>,
+struct ClipboardImage {
+    width: u32,
+    height: u32,
+    rgba: Vec<u8>,
+    png: Vec<u8>,
     at: Instant,
 }
 
-static CLIPBOARD_CACHE: Mutex<Option<ClipboardCache>> = Mutex::new(None);
+static CLIPBOARD_CACHE: Mutex<Option<ClipboardImage>> = Mutex::new(None);
 
-fn read_clipboard_image_bytes() -> Option<Vec<u8>> {
+fn read_clipboard_image() -> Option<ClipboardImage> {
     let mut clipboard = arboard::Clipboard::new().ok()?;
     let image = clipboard.get_image().ok()?;
-    let rgba = image::RgbaImage::from_raw(image.width as u32, image.height as u32, image.bytes.into_owned())?;
-    encode_png(&image::DynamicImage::ImageRgba8(rgba)).ok()
+    let width = image.width as u32;
+    let height = image.height as u32;
+    if width == 0 || height == 0 {
+        return None;
+    }
+    let rgba = image.bytes.into_owned();
+    if rgba.len() != width as usize * height as usize * 4 {
+        return None;
+    }
+    let png = encode_png_rgba(&rgba, width, height).ok()?;
+    Some(ClipboardImage { width, height, rgba, png, at: Instant::now() })
 }
 
-fn store_clipboard(bytes: Vec<u8>) -> usize {
-    let size = bytes.len();
+fn store_clipboard(image: ClipboardImage) -> usize {
+    let size = image.png.len();
     if let Ok(mut guard) = CLIPBOARD_CACHE.lock() {
-        *guard = Some(ClipboardCache { bytes, at: Instant::now() });
+        *guard = Some(image);
     }
     size
 }
 
-fn take_clipboard() -> Option<Vec<u8>> {
+fn take_clipboard() -> Option<ClipboardImage> {
     let entry = CLIPBOARD_CACHE.lock().ok()?.take()?;
     if entry.at.elapsed() > Duration::from_secs(120) {
         return None;
     }
-    Some(entry.bytes)
+    Some(entry)
 }
 
 pub fn preview_paste() -> PastePreview {
-    match read_clipboard_image_bytes() {
-        Some(bytes) => {
-            let size = store_clipboard(bytes);
-            PastePreview { ok: true, code: None, size: Some(size) }
+    match read_clipboard_image() {
+        Some(image) => {
+            let width = image.width;
+            let height = image.height;
+            let size = store_clipboard(image);
+            PastePreview { ok: true, code: None, size: Some(size), width: Some(width), height: Some(height) }
         }
-        None => PastePreview { ok: false, code: Some("no-image".into()), size: None },
+        None => PastePreview { ok: false, code: Some("no-image".into()), size: None, width: None, height: None },
     }
 }
 
 pub fn paste_image(app: &AppHandle, root: &str, dir: &str, compress: bool) -> LibraryOutcome {
-    let Some(bytes) = take_clipboard().or_else(read_clipboard_image_bytes) else {
+    let Some(cached) = take_clipboard().or_else(read_clipboard_image) else {
         return LibraryOutcome::fail("no-image", None);
     };
+    let ClipboardImage { width, height, rgba, png, .. } = cached;
+    let limit = max_upload_bytes() as usize;
     let _ = app.emit(
         "library-import-progress",
-        &ImportProgress { done: 0, total: 1, current: "正在导入图片".into() },
+        &ImportProgress {
+            done: 0,
+            total: 1,
+            current: if compress { "正在压缩图片".into() } else { "正在导入图片".into() },
+            percent: Some(if compress { 0 } else { 50 }),
+        },
     );
     let dir_path = Path::new(dir);
     let result = if compress {
-        image::load_from_memory(&bytes)
-            .map_err(|e| e.to_string())
-            .and_then(|image| compress_image(&image, max_upload_bytes() as usize))
+        image::RgbaImage::from_raw(width, height, rgba)
+            .ok_or_else(|| "invalid image".to_string())
+            .map(DynamicImage::ImageRgba8)
+            .and_then(|image| {
+                compress_image(&image, limit, Some(png), |percent| {
+                    let _ = app.emit(
+                        "library-import-progress",
+                        &ImportProgress {
+                            done: 0,
+                            total: 1,
+                            current: "正在压缩图片".into(),
+                            percent: Some(percent),
+                        },
+                    );
+                })
+            })
             .and_then(|data| fs::write(auto_path(dir_path, "png"), data).map_err(|e| e.to_string()))
     } else {
-        fs::write(auto_path(dir_path, "png"), bytes).map_err(|e| e.to_string())
+        fs::write(auto_path(dir_path, "png"), png).map_err(|e| e.to_string())
     };
-    let _ = app.emit("library-import-progress", &ImportProgress { done: 1, total: 1, current: String::new() });
+    let _ = app.emit(
+        "library-import-progress",
+        &ImportProgress { done: 1, total: 1, current: String::new(), percent: Some(100) },
+    );
     match result {
         Ok(()) => {
             crate::logging::log_info("library", &format!("粘贴图片 {dir}"));

@@ -604,6 +604,7 @@ interface ImportJob {
   readonly dir: string
   readonly files: readonly UploadCandidate[]
   readonly compress: boolean
+  readonly meta?: string
 }
 
 const importQueue: ImportJob[] = []
@@ -631,7 +632,7 @@ async function drainImports(): Promise<void> {
 async function runImport(job: ImportJob): Promise<void> {
   const messageId = pushMessage({
     title: job.compress ? '正在压缩图像' : '正在导入图像',
-    description: job.compress ? '压缩并转为 PNG…' : '复制到图库…',
+    description: job.meta ?? '准备中…',
     progress: 0,
     duration: 0,
     timing: true
@@ -643,12 +644,21 @@ async function runImport(job: ImportJob): Promise<void> {
     const done = progress.current
       ? Math.min(progress.done + 1, progress.total)
       : progress.done
-    const ratio = progress.total > 0 ? progress.done / progress.total : 0
+    const ratio =
+      typeof progress.percent === 'number'
+        ? progress.percent / 100
+        : progress.total > 0
+          ? progress.done / progress.total
+          : 0
+    const description =
+      progress.total <= 1
+        ? (job.meta ?? progress.current ?? (job.compress ? '压缩中…' : '导入中…'))
+        : job.compress
+          ? `压缩 ${done}/${progress.total}${progress.current ? ` · ${progress.current}` : ''}`
+          : `导入 ${done}/${progress.total}${progress.current ? ` · ${progress.current}` : ''}`
     updateMessage(messageId, {
-      progress: ratio,
-      description: job.compress
-        ? `压缩 ${done}/${progress.total}${progress.current ? ` · ${progress.current}` : ''}`
-        : `导入 ${done}/${progress.total}${progress.current ? ` · ${progress.current}` : ''}`
+      progress: Math.min(Math.max(ratio, 0), 1),
+      description
     })
   })
 
@@ -668,7 +678,7 @@ async function runImport(job: ImportJob): Promise<void> {
     }
 
     updateMessage(messageId, {
-      title: job.compress ? '已压缩并导入' : '已导入',
+      title: job.compress ? '压缩完成' : '导入完成',
       description: '',
       tone: 'success',
       progress: 1,
@@ -701,8 +711,13 @@ export async function uploadImages(): Promise<void> {
     if (preview.canceled || !preview.files || preview.files.length === 0) return
 
     const limit = appConfig.maxUploadBytes
-    const oversized = preview.files.filter((file) => file.size > limit).length
-    const decision = oversized > 0 ? await confirmCompress(oversized, limit) : 'original'
+    const oversizedFiles = preview.files.filter((file) => file.size > limit)
+    const oversized = oversizedFiles.length
+    const oversizedSize = oversizedFiles.reduce((sum, file) => sum + file.size, 0)
+    const decision =
+      oversized > 0
+        ? await confirmCompress(oversized, limit, { size: oversizedSize })
+        : 'original'
     if (decision === 'abort') return
 
     enqueueImport({
@@ -732,14 +747,24 @@ export async function pasteImage(): Promise<void> {
 
     const limit = appConfig.maxUploadBytes
     const oversized = preview.size > limit
-    const decision = oversized ? await confirmCompress(1, limit) : 'original'
+    const decision = oversized
+      ? await confirmCompress(1, limit, {
+          size: preview.size,
+          width: preview.width,
+          height: preview.height
+        })
+      : 'original'
     if (decision === 'abort') return
 
+    const dimensions =
+      preview.width && preview.height ? `${preview.width} × ${preview.height}` : ''
+    const meta = [dimensions, formatFileSize(preview.size)].filter(Boolean).join(' · ')
     enqueueImport({
       kind: 'paste',
       dir: current.path,
       files: [],
-      compress: decision === 'compress'
+      compress: decision === 'compress',
+      meta
     })
   } catch {
     flash(failureText('failed'), 'error')
@@ -748,10 +773,22 @@ export async function pasteImage(): Promise<void> {
   }
 }
 
-async function confirmCompress(oversizedCount: number, limit: number): Promise<CompressDecision> {
+async function confirmCompress(
+  oversizedCount: number,
+  limit: number,
+  info?: { size?: number; width?: number; height?: number }
+): Promise<CompressDecision> {
   return askCompress({
     title: '图像体积超出上限',
-    message: `${oversizedCount} 张图像超过 ${formatFileSize(limit)} 上限。可以压缩后入库（统一转 PNG 并尽量贴近该体积），也可以保持原始画质、按原体积直接入库。`
+    message:
+      oversizedCount > 1
+        ? `有 ${oversizedCount} 张图像超过 ${formatFileSize(limit)} 上限`
+        : `图像体积超过 ${formatFileSize(limit)} 上限`,
+    count: oversizedCount,
+    limit,
+    size: info?.size,
+    width: info?.width,
+    height: info?.height
   })
 }
 

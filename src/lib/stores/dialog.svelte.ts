@@ -17,6 +17,11 @@ export interface ConfirmRequest {
 export interface CompressRequest {
   readonly title: string
   readonly message: string
+  readonly count?: number
+  readonly limit?: number
+  readonly size?: number
+  readonly width?: number
+  readonly height?: number
 }
 
 export type CompressDecision = 'compress' | 'original' | 'abort'

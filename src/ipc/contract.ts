@@ -466,13 +466,15 @@ export interface UploadCandidate {
 /** 粘贴预览：读取剪贴板图像，只回传体积，落盘等渲染层定夺。 */
 export type PastePreview =
   | { readonly ok: false; readonly code: LibraryErrorCode }
-  | { readonly ok: true; readonly size: number }
+  | { readonly ok: true; readonly size: number; readonly width?: number; readonly height?: number }
 
 /** 导入进度：压缩与写入过程中逐张回传。 */
 export interface ImportProgress {
   readonly done: number
   readonly total: number
   readonly current: string
+  /** 当前图像处理进度百分比；缺省时按 done/total 计算。 */
+  readonly percent?: number
 }
 
 /** 导入选项：压缩时统一转 PNG 并尽量贴近体积阈值。 */
