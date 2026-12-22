@@ -76,3 +76,21 @@ journal:
     skipSizeLargerThan: -1
     deleteRemote: false
     protectModifyPercentage: 100
+
+music:
+  # 音乐播放根目录：根目录下的子目录作为音乐分组，留空则音乐页只提示前往设置。
+  rootDir: ''
+  # 音乐自己的 COS 参数，同样独立一个存储桶。
+  sync:
+    endpoint: ''
+    region: ''
+    bucket: ''
+    accessKeyId: ''
+    secretAccessKey: ''
+    remotePrefix: ''
+    forcePathStyle: false
+    generateFolderObject: false
+    concurrency: 5
+    skipSizeLargerThan: -1
+    deleteRemote: false
+    protectModifyPercentage: 100

@@ -254,7 +254,7 @@ export default function NotesTree(props: { store: NotesStore }) {
           tabindex="-1"
           data-note-drop={isFolder ? node.path : undefined}
           class={cn(
-            'flex h-7 items-center gap-1 rounded-[4px] pr-2 text-[12px] transition-colors',
+            'flex h-7 items-center gap-1 rounded-[4px] pr-2 text-[14px] transition-colors',
             active()
               ? 'bg-accent font-medium text-foreground'
               : marked()
@@ -280,7 +280,7 @@ export default function NotesTree(props: { store: NotesStore }) {
               onClick={() => props.store.toggleExpand(node.path)}
             >
               <ChevronRight
-                class={cn('size-3 transition-transform', open() && 'rotate-90')}
+                class={cn('size-[18px] transition-transform', open() && 'rotate-90')}
                 strokeWidth={2.2}
               />
             </button>
@@ -295,23 +295,23 @@ export default function NotesTree(props: { store: NotesStore }) {
               when={isFolder}
               fallback={
                 <>
-                  <FileText class="size-3.5 shrink-0" strokeWidth={1.8} />
+                  <FileText class="size-[18px] shrink-0" strokeWidth={1.8} />
                   <span class="truncate">{displayName(node.name)}</span>
                 </>
               }
             >
               <Show
                 when={open()}
-                fallback={<Folder class="size-3.5 shrink-0" strokeWidth={1.9} />}
+                fallback={<Folder class="size-[18px] shrink-0" strokeWidth={1.9} />}
               >
-                <FolderOpen class="size-3.5 shrink-0" strokeWidth={1.9} />
+                <FolderOpen class="size-[18px] shrink-0" strokeWidth={1.9} />
               </Show>
               <span class="truncate">{node.name}</span>
             </Show>
           </button>
 
           <Show when={notesPrefs.treeWords && node.words}>
-            <span class="shrink-0 pl-1 text-[10px] tabular-nums text-muted-foreground/45">
+            <span class="shrink-0 pl-1 text-[14px] tabular-nums text-muted-foreground/45">
               {formatWords(node.words ?? 0)}
             </span>
           </Show>
@@ -345,7 +345,7 @@ export default function NotesTree(props: { store: NotesStore }) {
           tooltip="新建目录"
           onClick={() => void askNew('folder', props.store.targetDir)}
         >
-          <FolderPlus class="size-4" strokeWidth={1.9} />
+          <FolderPlus class="size-[18px]" strokeWidth={1.9} />
         </Button>
         <Button
           size="icon"
@@ -355,7 +355,7 @@ export default function NotesTree(props: { store: NotesStore }) {
           onClick={() => void props.store.refresh()}
         >
           <RefreshCw
-            class={cn('size-4', props.store.phase === 'loading' && 'animate-spin')}
+            class={cn('size-[18px]', props.store.phase === 'loading' && 'animate-spin')}
             strokeWidth={1.9}
           />
         </Button>
@@ -365,7 +365,7 @@ export default function NotesTree(props: { store: NotesStore }) {
           tooltip={props.store.sortLabel}
           onClick={() => props.store.cycleSort()}
         >
-          <ArrowUpDown class="size-4" strokeWidth={1.9} />
+          <ArrowUpDown class="size-[18px]" strokeWidth={1.9} />
         </Button>
         <Button
           size="icon"
@@ -375,9 +375,9 @@ export default function NotesTree(props: { store: NotesStore }) {
         >
           <Show
             when={props.store.anyExpanded}
-            fallback={<ChevronsUpDown class="size-4" strokeWidth={1.9} />}
+            fallback={<ChevronsUpDown class="size-[18px]" strokeWidth={1.9} />}
           >
-            <ChevronsDownUp class="size-4" strokeWidth={1.9} />
+            <ChevronsDownUp class="size-[18px]" strokeWidth={1.9} />
           </Show>
         </Button>
         <Button
@@ -391,9 +391,9 @@ export default function NotesTree(props: { store: NotesStore }) {
         >
           <Show
             when={sync.running}
-            fallback={<CloudUpload class="size-4" strokeWidth={1.9} />}
+            fallback={<CloudUpload class="size-[18px]" strokeWidth={1.9} />}
           >
-            <Square class="size-3.5" strokeWidth={2} />
+            <Square class="size-[18px]" strokeWidth={2} />
           </Show>
         </Button>
       </header>
@@ -412,7 +412,7 @@ export default function NotesTree(props: { store: NotesStore }) {
             <Show
               when={props.store.phase === 'ready'}
               fallback={
-                <p class="px-2 py-3 text-[12px] text-muted-foreground">正在读取目录…</p>
+                <p class="px-2 py-3 text-[14px] text-muted-foreground">正在读取目录…</p>
               }
             >
               <div
@@ -423,13 +423,13 @@ export default function NotesTree(props: { store: NotesStore }) {
                 tabindex="-1"
                 data-note-drop={props.store.root}
                 class={cn(
-                  'flex h-7 items-center gap-1 rounded-[4px] px-2 text-[12px] text-foreground',
+                  'flex h-7 items-center gap-1 rounded-[4px] px-2 text-[14px] text-foreground',
                   dropping() === props.store.root && 'bg-accent ring-1 ring-inset ring-ring/40'
                 )}
                 onContextMenu={(event) => contextMenu.show(event, rootMenu())}
               >
                 <span class="grid size-5 shrink-0 place-items-center">
-                  <FolderOpen class="size-3.5" strokeWidth={1.9} />
+                  <FolderOpen class="size-[18px]" strokeWidth={1.9} />
                 </span>
                 <span class="min-w-0 flex-1 cursor-default truncate text-left">
                   {props.store.rootName}
@@ -437,7 +437,7 @@ export default function NotesTree(props: { store: NotesStore }) {
               </div>
 
               <Show when={props.store.nodes.length === 0}>
-                <p class="px-2 py-2 text-[12px] leading-relaxed text-muted-foreground">
+                <p class="px-2 py-2 text-[14px] leading-relaxed text-muted-foreground">
                   目录里还没有文件，右键根目录即可新建
                 </p>
               </Show>
@@ -446,7 +446,7 @@ export default function NotesTree(props: { store: NotesStore }) {
             </Show>
           }
         >
-          <p class="px-2 py-3 text-[12px] leading-relaxed text-muted-foreground">
+          <p class="px-2 py-3 text-[14px] leading-relaxed text-muted-foreground">
             {props.store.reason === 'no-root'
               ? `未设置${props.store.label}目录，请到设置页选择`
               : '目录不存在或无法访问'}
@@ -459,14 +459,14 @@ export default function NotesTree(props: { store: NotesStore }) {
           <Show when={cursor()}>
             {(pos) => (
               <div
-                class="pointer-events-none fixed z-50 flex items-center gap-2 rounded-[4px] border border-line bg-surface px-2 py-1 text-[12px] text-foreground shadow-floating"
+                class="pointer-events-none fixed z-50 flex items-center gap-2 rounded-[4px] border border-line bg-surface px-2 py-1 text-[14px] text-foreground shadow-floating"
                 style={{ left: `${pos().x + 14}px`, top: `${pos().y + 10}px` }}
               >
                 <Show
                   when={item().kind === 'folder'}
-                  fallback={<FileText class="size-3.5 shrink-0" strokeWidth={1.8} />}
+                  fallback={<FileText class="size-[18px] shrink-0" strokeWidth={1.8} />}
                 >
-                  <Folder class="size-3.5 shrink-0" strokeWidth={1.9} />
+                  <Folder class="size-[18px] shrink-0" strokeWidth={1.9} />
                 </Show>
                 <span class="max-w-[150px] truncate">{displayName(item().name)}</span>
               </div>

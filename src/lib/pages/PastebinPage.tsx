@@ -120,8 +120,8 @@ export default function PastebinPage() {
     <section class="flex min-h-0 flex-1 flex-col bg-surface" aria-label="贴文简仓">
       <header class="flex h-10 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
         <div class="flex items-baseline gap-2">
-          <h1 class="text-sm font-semibold leading-5 text-foreground">贴文简仓</h1>
-          <span class="text-[12px] text-muted-foreground">
+          <h1 class="text-base font-semibold leading-6 text-foreground">贴文简仓</h1>
+          <span class="text-[14px] text-muted-foreground">
             {pastebin.total} 条{pastebin.query ? ` · 筛选出 ${pastebin.filtered.length} 条` : ''}
           </span>
         </div>
@@ -134,7 +134,7 @@ export default function PastebinPage() {
           aria-label="新建贴文"
           onClick={() => void startNew()}
         >
-          <Plus class="size-4" strokeWidth={2.2} />
+          <Plus class="size-[18px]" strokeWidth={2.2} />
         </Button>
       </header>
 

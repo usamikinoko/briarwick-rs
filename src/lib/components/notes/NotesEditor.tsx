@@ -260,12 +260,12 @@ export default function NotesEditor(props: {
   return (
     <div class="flex min-h-0 flex-1 flex-col">
       <NotesToolbar
-        store={props.store}
-        tab={props.tab}
         view={view()}
         format={format()}
         tocOpen={notesPrefs.outline}
+        statsOpen={notesPrefs.editorStats}
         onToggleToc={() => notesPrefs.toggleOutline()}
+        onToggleStats={() => notesPrefs.toggleEditorStats()}
       />
 
       <div class="note-scroll">
@@ -285,14 +285,7 @@ export default function NotesEditor(props: {
         </Show>
 
         <Show when={notesPrefs.outline && view()}>
-          <NotesOutline
-            view={view()}
-            tick={outlineTick()}
-            onClose={() => {
-              notesPrefs.toggleOutline()
-              view()?.focus()
-            }}
-          />
+          <NotesOutline view={view()} tick={outlineTick()} />
         </Show>
       </div>
     </div>

@@ -29,7 +29,7 @@ interface MessageState {
 
 const MAX_VISIBLE = 4
 const DEFAULT_DURATION = 4000
-const TICK_MS = 200
+const TICK_MS = 100
 const EXIT_MS = 200
 
 const [state, setState] = createStore<MessageState>({ items: [] })

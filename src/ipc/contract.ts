@@ -70,6 +70,12 @@ export const IPC = {
   journalShow: 'briarwick:journal:show',
   journalPasteImage: 'briarwick:journal:paste-image',
   journalPruneAttachments: 'briarwick:journal:prune-attachments',
+  musicTree: 'briarwick:music:tree',
+  musicCreate: 'briarwick:music:create',
+  musicRename: 'briarwick:music:rename',
+  musicDelete: 'briarwick:music:delete',
+  musicMove: 'briarwick:music:move',
+  musicShow: 'briarwick:music:show',
   syncStart: 'briarwick:sync:start',
   syncCancel: 'briarwick:sync:cancel',
   syncProgress: 'briarwick:sync:progress',
@@ -124,6 +130,9 @@ export interface NotesConfig {
  */
 export type JournalConfig = NotesConfig
 
+/** 音乐播放相关设置：本地音乐根目录与独立的 COS 同步参数。 */
+export type MusicConfig = NotesConfig
+
 /** 两套 markdown 目录的标识：正文里的本地图像按它决定去哪个根目录取。 */
 export type NoteScope = 'notes' | 'journal'
 
@@ -175,6 +184,7 @@ export interface AppConfig {
   readonly imaging: ImagingConfig
   readonly notes: NotesConfig
   readonly journal: JournalConfig
+  readonly music: MusicConfig
 }
 
 /** 可写回配置文件的部分：只开放设置页能改的字段，未出现的键保持原值。 */
@@ -194,6 +204,10 @@ export interface AppConfigPatch {
     readonly sync?: Partial<CosSyncConfig>
   }
   readonly journal?: {
+    readonly rootDir?: string
+    readonly sync?: Partial<CosSyncConfig>
+  }
+  readonly music?: {
     readonly rootDir?: string
     readonly sync?: Partial<CosSyncConfig>
   }
@@ -301,6 +315,7 @@ export type SettingsSectionId =
   | 'imaging'
   | 'notes'
   | 'journal'
+  | 'music'
   | 'pastebin'
   | 'logs'
   | 'dashboard'
@@ -577,8 +592,8 @@ export type NotePruneResult =
   | { readonly ok: true; readonly count: number }
   | { readonly ok: false; readonly code: NoteErrorCode; readonly detail?: string }
 
-/** 同步的适用范围：图像图库、知识仓库与流年碎记共用同一套 COS 参数与引擎。 */
-export type SyncScope = 'images' | 'notes' | 'journal'
+/** 同步的适用范围：图像图库、知识仓库、流年碎记与音乐共用同一套 COS 参数与引擎。 */
+export type SyncScope = 'images' | 'notes' | 'journal' | 'music'
 
 /** 同步所处的阶段，渲染层据此换提示文案。 */
 export type SyncPhase =
@@ -698,6 +713,43 @@ export interface NotesBridge {
   pasteImage(bytes: ArrayBuffer): Promise<NoteImageResult>
   /** 统计或清理 .attachments/images 下没有被任何笔记引用的图像。 */
   pruneAttachments(dryRun: boolean): Promise<NotePruneResult>
+}
+
+/** 音乐目录里的一个节点。 */
+export interface MusicNode {
+  readonly name: string
+  readonly path: string
+  readonly kind: 'folder' | 'file'
+  readonly children?: readonly MusicNode[]
+  /** 目录及其子目录下的音频总数；文件节点缺省。 */
+  readonly tracks?: number
+}
+
+export interface MusicTree {
+  readonly rootDir: string
+  readonly nodes: readonly MusicNode[]
+}
+
+export type MusicErrorCode =
+  | 'no-root'
+  | 'missing-root'
+  | 'outside-root'
+  | 'invalid-name'
+  | 'exists'
+  | 'failed'
+
+export type MusicTreeResult =
+  | { readonly ok: true; readonly tree: MusicTree }
+  | { readonly ok: false; readonly code: MusicErrorCode; readonly detail?: string }
+
+/** 音乐播放的文件树读写能力。 */
+export interface MusicBridge {
+  tree(): Promise<MusicTreeResult>
+  create(dirPath: string, name: string): Promise<MusicTreeResult>
+  rename(path: string, name: string): Promise<MusicTreeResult>
+  remove(path: string): Promise<MusicTreeResult>
+  move(path: string, targetDir: string): Promise<MusicTreeResult>
+  reveal(path: string): Promise<void>
 }
 
 /**
@@ -858,6 +910,7 @@ export interface BriarwickBridge {
   }
   readonly notes: NotesBridge
   readonly journal: NotesBridge
+  readonly music: MusicBridge
   readonly imaging: ImagingBridge
   readonly sync: {
     /** 开始一次本地到 COS 的同步；scope 决定同步哪一份目录。 */

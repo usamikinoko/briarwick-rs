@@ -17,7 +17,7 @@ export default function StitchThumbs(props: {
               alt=""
               draggable={false}
             />
-            <span class="min-w-0 flex-1 truncate text-[11px] tabular-nums text-muted-foreground">
+            <span class="min-w-0 flex-1 truncate text-[14px] tabular-nums text-muted-foreground">
               {image.width}×{image.height}
             </span>
             <button
@@ -26,7 +26,7 @@ export default function StitchThumbs(props: {
               aria-label={`移除 ${image.width}×${image.height} 这张图`}
               onClick={() => props.onRemove(image.id)}
             >
-              <X class="size-3.5" strokeWidth={2} />
+              <X class="size-[18px]" strokeWidth={2} />
             </button>
           </div>
         )}

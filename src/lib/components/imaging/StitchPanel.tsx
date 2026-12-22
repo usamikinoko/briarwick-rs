@@ -43,7 +43,7 @@ export default function StitchPanel(props: { session: StitchSession }) {
             disabled={props.session.busy || props.session.full}
             onClick={() => picker?.click()}
           >
-            <Upload class="size-3.5" strokeWidth={1.9} />
+            <Upload class="size-[18px]" strokeWidth={1.9} />
             上传
           </Button>
           <Button
@@ -53,7 +53,7 @@ export default function StitchPanel(props: { session: StitchSession }) {
             disabled={props.session.busy || props.session.full}
             onClick={() => void props.session.paste()}
           >
-            <ClipboardPaste class="size-3.5" strokeWidth={1.9} />
+            <ClipboardPaste class="size-[18px]" strokeWidth={1.9} />
             粘贴
           </Button>
         </div>
@@ -83,7 +83,7 @@ export default function StitchPanel(props: { session: StitchSession }) {
                   aria-pressed={props.session.layout === layout.id}
                   onClick={() => props.session.setLayout(layout.id)}
                 >
-                  <svg viewBox="0 0 20 20" class="size-4" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" class="size-[18px]" aria-hidden="true">
                     <For each={layout.glyph}>
                       {(cell) => (
                         <rect x={cell[0]} y={cell[1]} width={cell[2]} height={cell[3]} rx="1.6" fill="currentColor" />
@@ -99,7 +99,7 @@ export default function StitchPanel(props: { session: StitchSession }) {
 
       <PanelSection title="输出">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[13px] text-muted-foreground">压缩图像</span>
+          <span class="text-[14px] text-muted-foreground">压缩图像</span>
           <Switch
             checked={params().compress}
             label="压缩图像"

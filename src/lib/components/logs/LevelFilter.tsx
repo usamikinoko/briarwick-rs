@@ -14,13 +14,13 @@ export default function LevelFilter() {
             <label class="flex cursor-pointer select-none items-center gap-2">
               <input
                 type="checkbox"
-                class="size-3.5 cursor-pointer rounded-[3px] accent-primary"
+                class="size-[16px] cursor-pointer rounded-[3px] accent-primary"
                 checked={checked()}
                 onChange={() => toggleLevel(level)}
               />
               <span
                 class={cn(
-                  'text-[11px] tracking-wide transition-colors',
+                  'text-[14px] tracking-wide transition-colors',
                   checked() ? cn(tone.text, 'font-semibold') : 'font-medium text-muted-foreground'
                 )}
               >

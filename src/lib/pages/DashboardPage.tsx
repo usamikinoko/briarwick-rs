@@ -87,10 +87,10 @@ export default function DashboardPage() {
     <section class="flex min-h-0 flex-1 flex-col bg-surface" aria-label="全量看板">
       <header class="flex h-10 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
         <div class="flex min-w-0 items-center gap-2">
-          <LayoutDashboard class="size-4 shrink-0 text-muted-foreground" strokeWidth={1.9} />
-          <h1 class="shrink-0 text-sm font-semibold leading-5 text-foreground">全量看板</h1>
+          <LayoutDashboard class="size-[18px] shrink-0 text-muted-foreground" strokeWidth={1.9} />
+          <h1 class="shrink-0 text-base font-semibold leading-6 text-foreground">全量看板</h1>
           <Show when={collectedAt() > 0}>
-            <span class="truncate text-[11px] text-muted-foreground">
+            <span class="truncate text-[14px] text-muted-foreground">
               上次统计 {formatStamp(collectedAt())}
             </span>
           </Show>
@@ -107,7 +107,7 @@ export default function DashboardPage() {
             onClick={() => void recollect()}
           >
             <RefreshCw
-              class={`size-3.5 ${dashboard.collecting ? 'animate-spin' : ''}`}
+              class={`size-[18px] ${dashboard.collecting ? 'animate-spin' : ''}`}
               strokeWidth={1.9}
             />
           </Button>
@@ -120,7 +120,7 @@ export default function DashboardPage() {
                 class={cn(buttonVariants({ variant: 'outline', size: 'icon' }), 'shrink-0')}
                 aria-label="选择展示内容"
               >
-                <Ellipsis class="size-4" strokeWidth={1.9} />
+                <Ellipsis class="size-[18px]" strokeWidth={1.9} />
               </DropdownMenu.Trigger>
             </Tooltip>
             <DropdownMenu.Content align="end" class="w-44">
@@ -129,7 +129,7 @@ export default function DashboardPage() {
                   <DropdownMenu.CheckboxItem
                     checked={view.get()}
                     closeOnSelect={false}
-                    onCheckedChange={(on) => view.set(on)}
+                    onSelect={() => view.set(!view.get())}
                   >
                     {view.label}
                   </DropdownMenu.CheckboxItem>
@@ -153,7 +153,7 @@ export default function DashboardPage() {
               <Show
                 when={ready()}
                 keyed
-                fallback={<p class="py-8 text-center text-[13px] text-muted-foreground">正在读取看板…</p>}
+                fallback={<p class="py-8 text-center text-[14px] text-muted-foreground">正在读取看板…</p>}
               >
                 {(info) => (
                   <Show
@@ -272,14 +272,14 @@ export default function DashboardPage() {
                   >
                     <div class="flex flex-col items-center gap-3 text-center">
                       <Inbox class="size-8 text-muted-foreground/40" strokeWidth={1.4} />
-                      <p class="text-[13px] text-muted-foreground">无可展示数据</p>
+                      <p class="text-[14px] text-muted-foreground">无可展示数据</p>
                     </div>
                   </Show>
                 )}
               </Show>
             }
           >
-            <p class="py-8 text-center text-[13px] text-muted-foreground">
+            <p class="py-8 text-center text-[14px] text-muted-foreground">
               看板数据读取失败，稍后再试或点右上角重新统计。
             </p>
           </Show>

@@ -1,14 +1,10 @@
 import type { EditorView } from '@codemirror/view'
-import { AlignLeft, X } from 'lucide-solid'
+import { AlignLeft } from 'lucide-solid'
 import { createEffect, createMemo, createSignal, For, onCleanup, Show } from 'solid-js'
 import { Tooltip } from '$lib/components/ui/tooltip'
 import { activeHeading, outlineOf, revealHeading } from './outline'
 
-export default function NotesOutline(props: {
-  view: EditorView | null
-  tick: number
-  onClose: () => void
-}) {
+export default function NotesOutline(props: { view: EditorView | null; tick: number }) {
   const [scrollTop, setScrollTop] = createSignal(0)
   const [list, setList] = createSignal<HTMLUListElement | null>(null)
 
@@ -62,16 +58,6 @@ export default function NotesOutline(props: {
       <div class="note-outline__head">
         <AlignLeft class="note-outline__mark" />
         <span class="note-outline__title">目录</span>
-        <Tooltip label="关闭目录" class="ml-auto">
-          <button
-            type="button"
-            class="note-outline__close"
-            aria-label="关闭目录"
-            onClick={() => props.onClose()}
-          >
-            <X />
-          </button>
-        </Tooltip>
       </div>
 
       <Show

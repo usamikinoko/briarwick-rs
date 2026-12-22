@@ -16,17 +16,17 @@ export default function PrimaryColorSelect(props: {
     <div class="flex shrink-0 items-center gap-2">
       <DropdownMenu.Root>
         <DropdownMenu.Trigger
-          class="flex h-7 w-28 shrink-0 items-center justify-between gap-2 rounded-[4px] border border-line bg-surface px-2 text-[12px] leading-4 text-foreground outline-none transition-colors hover:border-line-strong focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15 data-[expanded]:border-ring data-[expanded]:ring-2 data-[expanded]:ring-ring/15"
+          class="flex h-7 w-28 shrink-0 items-center justify-between gap-2 rounded-[4px] border border-line bg-surface px-2 text-[14px] leading-4 text-foreground outline-none transition-colors hover:border-line-strong focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15 data-[expanded]:border-ring data-[expanded]:ring-2 data-[expanded]:ring-ring/15"
           aria-label="主题色"
         >
           <span class="flex min-w-0 items-center gap-2">
             <span
-              class="size-3.5 shrink-0 rounded-[3px] ring-1 ring-inset ring-line"
+              class="size-[18px] shrink-0 rounded-[3px] ring-1 ring-inset ring-line"
               style={`background: hsl(${props.value})`}
             />
             <span class="truncate">{currentName()}</span>
           </span>
-          <ChevronDown class="size-3.5 shrink-0 text-muted-foreground" strokeWidth={1.9} />
+          <ChevronDown class="size-[18px] shrink-0 text-muted-foreground" strokeWidth={1.9} />
         </DropdownMenu.Trigger>
 
         <DropdownMenu.Content class="min-w-32">
@@ -37,12 +37,12 @@ export default function PrimaryColorSelect(props: {
                 onSelect={() => props.onchange(color.value)}
               >
                 <span
-                  class="size-3.5 shrink-0 rounded-[3px] ring-1 ring-inset ring-line"
+                  class="size-[18px] shrink-0 rounded-[3px] ring-1 ring-inset ring-line"
                   style={`background: hsl(${color.value})`}
                 />
                 <span>{color.name}</span>
                 {color.value === props.value && (
-                  <Check class="ml-auto size-3.5 shrink-0 text-primary" strokeWidth={2.6} />
+                  <Check class="ml-auto size-[18px] shrink-0 text-primary" strokeWidth={2.6} />
                 )}
               </DropdownMenu.Item>
             )}
@@ -57,7 +57,7 @@ export default function PrimaryColorSelect(props: {
           aria-label="自定义颜色"
           onClick={props.oncustom}
         >
-          <Palette class="size-3.5" strokeWidth={1.9} />
+          <Palette class="size-[18px]" strokeWidth={1.9} />
         </button>
       </Tooltip>
     </div>

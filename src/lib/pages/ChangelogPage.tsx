@@ -12,10 +12,10 @@ export default function ChangelogPage() {
   return (
     <section class="relative flex min-h-0 flex-1 flex-col bg-surface" aria-label="开发日志">
       <header class="absolute inset-x-0 top-0 z-10 flex h-10 items-center gap-3 border-b border-line bg-surface px-4">
-        <h1 class="text-sm font-semibold leading-5 text-foreground">开发日志</h1>
+        <h1 class="text-base font-semibold leading-6 text-foreground">开发日志</h1>
         <Show when={changelog.status === 'ready'}>
           <Tooltip label="读取自根目录 update.yaml">
-            <span class="text-[12px] text-muted-foreground">{changelog.total} 条</span>
+            <span class="text-[14px] text-muted-foreground">{changelog.total} 条</span>
           </Tooltip>
         </Show>
       </header>
@@ -43,15 +43,15 @@ export default function ChangelogPage() {
                       </>
                     }
                   >
-                    <p class="text-[12px] text-muted-foreground">还没有开发日志，先往 update.yaml 里补几条吧。</p>
+                    <p class="text-[14px] text-muted-foreground">还没有开发日志，先往 update.yaml 里补几条吧。</p>
                   </Show>
                 }
               >
-                <p class="text-[12px] text-destructive">读取 update.yaml 失败，请检查文件是否存在且格式正确。</p>
+                <p class="text-[14px] text-destructive">读取 update.yaml 失败，请检查文件是否存在且格式正确。</p>
               </Show>
             }
           >
-            <p class="text-[12px] text-muted-foreground">正在读取开发日志…</p>
+            <p class="text-[14px] text-muted-foreground">正在读取开发日志…</p>
           </Show>
         </div>
       </div>

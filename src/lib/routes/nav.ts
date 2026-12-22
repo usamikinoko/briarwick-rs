@@ -5,6 +5,7 @@ import {
   Feather,
   Image,
   LayoutDashboard,
+  Music,
   NotebookPen,
   ScrollText,
   Settings,
@@ -18,6 +19,7 @@ export type PageId =
   | 'imaging'
   | 'notes'
   | 'journal'
+  | 'music'
   | 'pastebin'
   | 'logs'
   | 'settings'
@@ -34,6 +36,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { id: 'dashboard', label: '全局总览', icon: LayoutDashboard },
   { id: 'notes', label: '知识仓库', icon: BookOpen },
   { id: 'journal', label: '流年碎记', icon: Feather },
+  { id: 'music', label: '音乐播放', icon: Music },
   { id: 'images', label: '图库管理', icon: Image },
   { id: 'imaging', label: '图像编辑', icon: WandSparkles },
   { id: 'pastebin', label: '剪贴板库', icon: ClipboardList },

@@ -7,7 +7,7 @@ const contentClass =
   'z-[75] min-w-40 overflow-hidden rounded-[4px] border border-line bg-popover p-1 text-popover-foreground shadow-floating outline-none'
 
 const itemClass =
-  'relative flex h-7 cursor-default select-none items-center rounded-[4px] px-2 text-left text-[13px] text-foreground outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground'
+  'relative flex h-7 cursor-default select-none items-center rounded-[4px] px-2 text-left text-[14px] text-foreground outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground'
 
 function Trigger(props: ComponentProps<typeof KDropdownMenu.Trigger>) {
   return <KDropdownMenu.Trigger {...props} />
@@ -58,15 +58,15 @@ function CheckboxItem(
       <span class="min-w-0 flex-1 truncate text-left">{local.children}</span>
       <KDropdownMenu.ItemIndicator
         as="span"
-        class="grid size-4 shrink-0 place-items-center text-foreground"
+        class="grid size-[18px] shrink-0 place-items-center text-foreground"
       >
         <Show
           when={local.checkedIcon}
-          fallback={<Check class="size-3.5" strokeWidth={2.2} />}
+          fallback={<Check class="size-[18px]" strokeWidth={2.2} />}
         >
           {(icon) => {
             const Icon = icon()
-            return <Icon class="size-4" strokeWidth={1.9} />
+            return <Icon class="size-[18px]" strokeWidth={1.9} />
           }}
         </Show>
       </KDropdownMenu.ItemIndicator>
@@ -99,7 +99,7 @@ function SubTrigger(props: ComponentProps<typeof KDropdownMenu.SubTrigger>) {
       )}
     >
       {local.children}
-      <ChevronRight class="size-3.5 shrink-0" strokeWidth={1.9} />
+      <ChevronRight class="size-[18px] shrink-0" strokeWidth={1.9} />
     </KDropdownMenu.SubTrigger>
   )
 }

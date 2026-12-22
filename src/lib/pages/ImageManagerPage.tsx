@@ -197,13 +197,13 @@ export default function ImageManagerPage() {
     {
       label: '上传图片',
       icon: ImageUp,
-      disabled: !library.listing || library.busy,
+      disabled: !library.listing,
       onSelect: () => void uploadImages()
     },
     {
       label: '粘贴图片',
       icon: ClipboardPaste,
-      disabled: !library.listing || library.busy,
+      disabled: !library.listing,
       onSelect: () => void pasteImage()
     }
   ]
@@ -218,7 +218,7 @@ export default function ImageManagerPage() {
       <div class="flex min-h-0 flex-1">
         <div
           class={cn(
-            'min-h-0 overflow-hidden transition-[width] duration-200 ease-out',
+            'min-h-0 overflow-hidden',
             library.treeOpen ? 'w-60' : 'w-0'
           )}
         >
@@ -235,7 +235,7 @@ export default function ImageManagerPage() {
                   tooltip="展开文件树"
                   onClick={() => toggleTree()}
                 >
-                  <PanelLeftOpen class="size-4" strokeWidth={1.9} />
+                  <PanelLeftOpen class="size-[18px]" strokeWidth={1.9} />
                 </Button>
               </Show>
               <LibraryBreadcrumb />
@@ -249,7 +249,7 @@ export default function ImageManagerPage() {
                 tooltip={library.cardSizeLabel}
                 onClick={() => cycleCardSize()}
               >
-                <Scaling class="size-4" strokeWidth={1.9} />
+                <Scaling class="size-[18px]" strokeWidth={1.9} />
               </Button>
               <Button
                 variant="outline"
@@ -266,30 +266,30 @@ export default function ImageManagerPage() {
               >
                 <Show
                   when={library.layout === 'masonry'}
-                  fallback={<LayoutGrid class="size-4" strokeWidth={1.9} />}
+                  fallback={<LayoutGrid class="size-[18px]" strokeWidth={1.9} />}
                 >
-                  <Columns3 class="size-4" strokeWidth={1.9} />
+                  <Columns3 class="size-[18px]" strokeWidth={1.9} />
                 </Show>
               </Button>
               <Button
                 variant="outline"
                 size="icon"
                 class="shrink-0"
-                disabled={!library.listing || library.busy}
+                disabled={!library.listing}
                 tooltip="上传图片"
                 onClick={() => void uploadImages()}
               >
-                <ImageUp class="size-4" strokeWidth={1.9} />
+                <ImageUp class="size-[18px]" strokeWidth={1.9} />
               </Button>
               <Button
                 variant="outline"
                 size="icon"
                 class="shrink-0"
-                disabled={!library.listing || library.busy}
+                disabled={!library.listing}
                 tooltip="粘贴图片"
                 onClick={() => void pasteImage()}
               >
-                <ClipboardPaste class="size-4" strokeWidth={1.9} />
+                <ClipboardPaste class="size-[18px]" strokeWidth={1.9} />
               </Button>
             </div>
           </header>
@@ -304,7 +304,7 @@ export default function ImageManagerPage() {
               <Match when={library.phase === 'error'}>
                 <div class="flex h-full flex-col items-center justify-center gap-3 text-center">
                   <Images class="size-8 text-muted-foreground/40" strokeWidth={1.4} />
-                  <p class="text-[13px] text-muted-foreground">
+                  <p class="text-[14px] text-muted-foreground">
                     {library.reason === 'no-root' ? '还没有设置图像资源目录' : reasonText()}
                   </p>
                   <Show when={library.reason === 'no-root'}>
@@ -316,7 +316,7 @@ export default function ImageManagerPage() {
               </Match>
               <Match when={!library.listing}>
                 <div class="flex h-full items-center justify-center">
-                  <p class="text-[13px] text-muted-foreground">正在读取目录…</p>
+                  <p class="text-[14px] text-muted-foreground">正在读取目录…</p>
                 </div>
               </Match>
               <Match when={library.masonry}>
@@ -358,7 +358,7 @@ export default function ImageManagerPage() {
 
                 <Show when={library.isEmpty}>
                   <div class="pointer-events-none flex h-full min-h-[200px] items-center justify-center">
-                    <p class="text-[13px] text-muted-foreground">这个目录还是空的，右键可以新建目录</p>
+                    <p class="text-[14px] text-muted-foreground">这个目录还是空的，右键可以新建目录</p>
                   </div>
                 </Show>
               </Match>

@@ -146,8 +146,8 @@ fn layout_of(value: Option<&Value>) -> String {
 fn section_of(value: Option<&Value>) -> String {
     let text = string_of(value, "image");
     match text.as_str() {
-        "general" | "appearance" | "image" | "imaging" | "notes" | "journal" | "pastebin"
-        | "logs" | "dashboard" => text,
+        "general" | "appearance" | "image" | "imaging" | "notes" | "journal" | "music"
+        | "pastebin" | "logs" | "dashboard" => text,
         _ => "image".into(),
     }
 }

@@ -23,7 +23,7 @@
   .cm-editor {
     height: 100%;
     background: transparent;
-    color: hsl(var(--foreground));
+    color: rgb(var(--foreground));
 
     &.cm-focused {
       outline: none;
@@ -37,9 +37,9 @@
   .cm-scroller {
     justify-content: center;
     padding: 16px 48px 160px 0;
-    font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-family: 'Inter', 'Briarwick Sans', 'Microsoft YaHei', sans-serif;
     font-size: var(--note-font-size, 14px);
-    font-weight: 400;
+    font-weight: 500;
     line-height: var(--note-line);
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -77,9 +77,9 @@
     margin-right: 16px;
     border: 0;
     background: transparent;
-    color: hsl(var(--muted-foreground) / 0.45);
-    font-family: 'Cascadia Mono', 'JetBrains Mono', 'SF Mono', Consolas, monospace;
-    font-size: 11px;
+    color: rgb(var(--muted-foreground) / 0.45);
+    font-family: 'Inter', 'Briarwick Sans', 'Microsoft YaHei', sans-serif;
+    font-size: 14px;
     line-height: var(--note-line);
     font-variant-numeric: tabular-nums;
     -webkit-user-select: none;
@@ -96,13 +96,13 @@
   }
 
   .cm-selectionBackground {
-    background: hsl(var(--primary) / 0.16) !important;
+    background: rgb(var(--primary) / 0.16) !important;
   }
 
   // 光标：1px 细线，落在字符边界上，不额外位移也不虚化
   .cm-cursor {
     margin-left: 0;
-    border-left: 1px solid hsl(var(--caret));
+    border-left: 1px solid rgb(var(--caret));
     box-shadow: none;
   }
 

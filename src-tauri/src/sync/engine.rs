@@ -97,6 +97,21 @@ fn is_note_file(name: &str) -> bool {
     name.to_lowercase().ends_with(".md")
 }
 
+#[derive(Clone, Copy)]
+enum ScanKind {
+    Images,
+    Notes,
+    Music,
+}
+
+fn accepts(kind: ScanKind, name: &str) -> bool {
+    match kind {
+        ScanKind::Notes => is_note_file(name),
+        ScanKind::Music => crate::music::tree::is_audio_name(name),
+        ScanKind::Images => crate::library::listing::is_image_name(name),
+    }
+}
+
 fn content_type_of(name: &str) -> &'static str {
     let ext = name.rsplit_once('.').map(|(_, ext)| ext.to_lowercase()).unwrap_or_default();
     match ext.as_str() {
@@ -107,6 +122,13 @@ fn content_type_of(name: &str) -> &'static str {
         "bmp" => "image/bmp",
         "avif" => "image/avif",
         "md" => "text/markdown",
+        "mp3" => "audio/mpeg",
+        "m4a" => "audio/mp4",
+        "wav" => "audio/wav",
+        "flac" => "audio/flac",
+        "aac" => "audio/aac",
+        "ogg" | "oga" | "opus" => "audio/ogg",
+        "webm" => "audio/webm",
         _ => "application/octet-stream",
     }
 }
@@ -119,7 +141,7 @@ fn modified_millis(meta: &std::fs::Metadata) -> i64 {
         .unwrap_or(0)
 }
 
-fn scan_local(root: &str, prefix: &str, notes_only: bool) -> Vec<LocalFile> {
+fn scan_local(root: &str, prefix: &str, kind: ScanKind) -> Vec<LocalFile> {
     let mut files = Vec::new();
     let mut queue: VecDeque<PathBuf> = VecDeque::new();
     queue.push_back(PathBuf::from(root));
@@ -134,19 +156,18 @@ fn scan_local(root: &str, prefix: &str, notes_only: bool) -> Vec<LocalFile> {
         for entry in entries.flatten() {
             let name = entry.file_name().to_string_lossy().to_string();
             let full = current.join(&name);
-            let Ok(kind) = entry.file_type() else { continue };
-            if kind.is_dir() {
+            let Ok(file_type) = entry.file_type() else { continue };
+            if file_type.is_dir() {
                 if name.starts_with('.') || SKIP_DIRECTORIES.contains(&name.to_lowercase().as_str()) {
                     continue;
                 }
                 queue.push_back(full);
                 continue;
             }
-            if !kind.is_file() {
+            if !file_type.is_file() {
                 continue;
             }
-            let accept = if notes_only { is_note_file(&name) } else { crate::library::listing::is_image_name(&name) };
-            if !accept {
+            if !accepts(kind, &name) {
                 continue;
             }
             let Ok(meta) = std::fs::metadata(&full) else { continue };
@@ -208,10 +229,11 @@ pub async fn run_sync(app: AppHandle, config: CosSyncConfig, scope: String, canc
         );
     }
 
-    let (root, notes_only, label) = match scope.as_str() {
-        "notes" => (crate::config::notes_root_dir(), true, "笔记"),
-        "journal" => (crate::config::journal_root_dir(), true, "日记"),
-        _ => (crate::config::image_root_dir(), false, "图片"),
+    let (root, kind, label) = match scope.as_str() {
+        "notes" => (crate::config::notes_root_dir(), ScanKind::Notes, "笔记"),
+        "journal" => (crate::config::journal_root_dir(), ScanKind::Notes, "日记"),
+        "music" => (crate::config::music_root_dir(), ScanKind::Music, "音乐"),
+        _ => (crate::config::image_root_dir(), ScanKind::Images, "图片"),
     };
     if root.is_empty() {
         crate::logging::log_warn("sync", &format!("{scope} 同步前未设置根目录"));
@@ -232,7 +254,7 @@ pub async fn run_sync(app: AppHandle, config: CosSyncConfig, scope: String, canc
     });
     emit_progress(&app, &progress, &last_emit, true);
 
-    let local_files = scan_local(&root, &prefix, notes_only);
+    let local_files = scan_local(&root, &prefix, kind);
     crate::logging::log_info(
         "sync",
         &format!("本地扫描完成：{} 个{label}文件，前缀：{}", local_files.len(), if prefix.is_empty() { "桶根目录" } else { &prefix }),

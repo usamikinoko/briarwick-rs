@@ -69,7 +69,7 @@ export function NameDialog() {
               ref={input}
               value={value()}
               onInput={(event) => setValue(event.currentTarget.value)}
-              class="h-7 w-full rounded-[4px] border border-line bg-surface px-2 text-[13px] leading-4 text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/15"
+              class="h-7 w-full rounded-[4px] border border-line bg-surface px-2 text-[14px] leading-4 text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/15"
               placeholder={current().placeholder ?? '名称'}
               spellcheck={false}
               autocomplete="off"
@@ -110,7 +110,7 @@ export function ConfirmDialog() {
             </>
           }
         >
-          <p class="whitespace-pre-wrap text-[13px] leading-5 text-foreground">{current().message}</p>
+          <p class="whitespace-pre-wrap text-[14px] leading-5 text-foreground">{current().message}</p>
         </Modal>
       )}
     </Show>
@@ -136,13 +136,13 @@ export function CompressDialog() {
                 不压缩，原样
               </button>
               <button type="button" class={buttonVariants({ variant: 'solid', size: 'sm' })} onClick={() => resolveCompress('compress')}>
-                <FileDown class="size-4" strokeWidth={1.9} />
+                <FileDown class="size-[18px]" strokeWidth={1.9} />
                 压缩后导入
               </button>
             </>
           }
         >
-          <p class="whitespace-pre-wrap text-[13px] leading-5 text-foreground">{current().message}</p>
+          <p class="whitespace-pre-wrap text-[14px] leading-5 text-foreground">{current().message}</p>
         </Modal>
       )}
     </Show>

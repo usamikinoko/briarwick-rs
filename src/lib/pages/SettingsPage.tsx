@@ -8,6 +8,7 @@ import GeneralSection from '$lib/components/settings/sections/GeneralSection'
 import ImageSection from '$lib/components/settings/sections/ImageSection'
 import ImagingSection from '$lib/components/settings/sections/ImagingSection'
 import JournalSection from '$lib/components/settings/sections/JournalSection'
+import MusicSection from '$lib/components/settings/sections/MusicSection'
 import NotesSection from '$lib/components/settings/sections/NotesSection'
 import { Button } from '$lib/components/ui/button'
 import { cancelDraft, commitDraft, resetDraft, settingsDraft } from '$lib/stores/settings-draft.svelte'
@@ -25,12 +26,13 @@ export default function SettingsPage() {
     section() === 'image' ||
     section() === 'imaging' ||
     section() === 'notes' ||
-    section() === 'journal'
+    section() === 'journal' ||
+    section() === 'music'
 
   return (
     <section class="flex min-h-0 flex-1 flex-col bg-surface" aria-label="设置">
       <header class="flex h-10 shrink-0 items-center border-b border-line px-4">
-        <h1 class="text-sm font-semibold leading-5 text-foreground">设置</h1>
+        <h1 class="text-base font-semibold leading-6 text-foreground">设置</h1>
       </header>
 
       <div class="min-h-0 flex-1 overflow-y-auto">
@@ -57,6 +59,9 @@ export default function SettingsPage() {
               <Match when={section() === 'journal'}>
                 <JournalSection />
               </Match>
+              <Match when={section() === 'music'}>
+                <MusicSection />
+              </Match>
               <Match when={section() === 'dashboard'}>
                 <DashboardSection />
               </Match>
@@ -69,7 +74,7 @@ export default function SettingsPage() {
         <footer class="flex h-10 shrink-0 items-center justify-between gap-4 border-t border-line px-4">
           <p
             class={cn(
-              'text-[13px] leading-5',
+              'text-[14px] leading-5',
               saveState() === 'error' ? 'text-destructive' : 'text-muted-foreground'
             )}
             aria-live="polite"

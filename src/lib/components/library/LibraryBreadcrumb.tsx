@@ -14,11 +14,11 @@ export default function LibraryBreadcrumb() {
           return (
             <>
               <Show when={index() > 0}>
-                <ChevronRight class="size-3 shrink-0 text-muted-foreground/45" strokeWidth={2} />
+                <ChevronRight class="size-[18px] shrink-0 text-muted-foreground/45" strokeWidth={2} />
               </Show>
               <button
                 class={cn(
-                  'flex h-7 max-w-[176px] items-center truncate rounded-[4px] px-2 text-[12px] leading-4 transition-colors',
+                  'flex h-7 max-w-[176px] items-center truncate rounded-[4px] px-2 text-[14px] leading-4 transition-colors',
                   last()
                     ? 'font-medium text-foreground'
                     : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground'

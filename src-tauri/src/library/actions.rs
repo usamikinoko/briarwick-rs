@@ -1,12 +1,12 @@
 use std::borrow::Cow;
 use std::collections::HashSet;
 use std::fs;
-use std::io::Cursor;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
+use std::time::{Duration, Instant};
 
-use image::imageops::FilterType;
-use image::ImageFormat;
+use image::codecs::png::{CompressionType, FilterType as PngFilterType, PngEncoder};
+use image::ImageEncoder;
 use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Emitter};
 
@@ -171,9 +171,16 @@ pub fn create_folder(app: &AppHandle, root: &str, dir: &str, raw_name: &str) -> 
 }
 
 fn encode_png(image: &image::DynamicImage) -> Result<Vec<u8>, String> {
-    let mut buffer = Vec::new();
-    image
-        .write_to(&mut Cursor::new(&mut buffer), ImageFormat::Png)
+    let mut buffer = Vec::with_capacity(64 * 1024);
+    let encoder =
+        PngEncoder::new_with_quality(&mut buffer, CompressionType::Fast, PngFilterType::Sub);
+    encoder
+        .write_image(
+            image.as_bytes(),
+            image.width(),
+            image.height(),
+            image.color().into(),
+        )
         .map_err(|e| e.to_string())?;
     Ok(buffer)
 }
@@ -183,12 +190,15 @@ fn compress_image(image: &image::DynamicImage, max_bytes: usize) -> Result<Vec<u
     if buffer.len() <= max_bytes || image.width() == 0 || image.height() == 0 {
         return Ok(buffer);
     }
-    let ratio = (max_bytes as f64 / buffer.len() as f64).sqrt();
+    let ratio = (max_bytes as f64 / buffer.len() as f64).sqrt() * 0.96;
     let mut target_width = ((image.width() as f64 * ratio).round() as u32).max(64);
     let mut target_height = ((image.height() as f64 * ratio).round() as u32).max(64);
 
-    for _ in 0..6 {
-        let resized = image.resize(target_width, target_height, FilterType::Lanczos3);
+    for _ in 0..5 {
+        if target_width == image.width() && target_height == image.height() {
+            break;
+        }
+        let resized = image.resize(target_width, target_height, image::imageops::FilterType::Triangle);
         buffer = encode_png(&resized)?;
         if buffer.len() <= max_bytes {
             break;
@@ -196,7 +206,7 @@ fn compress_image(image: &image::DynamicImage, max_bytes: usize) -> Result<Vec<u
         if target_width <= 64 && target_height <= 64 {
             break;
         }
-        let shrink = (max_bytes as f64 / buffer.len() as f64).sqrt();
+        let shrink = (max_bytes as f64 / buffer.len() as f64).sqrt() * 0.96;
         target_width = ((target_width as f64 * shrink).round() as u32).max(64);
         target_height = ((target_height as f64 * shrink).round() as u32).max(64);
     }
@@ -249,11 +259,19 @@ pub fn import_images(
         return LibraryOutcome::fail("failed", Some("所选文件不是支持的图片格式".into()));
     }
     crate::logging::log_info("library", &format!("导入 {added} 张到 {dir}"));
+    invalidate_count_cache();
     match read_listing(app, root, dir) {
         Ok(listing) => LibraryOutcome::success(listing, Some(added)),
         Err(error) => LibraryOutcome::fail("failed", Some(error)),
     }
 }
+
+struct ClipboardCache {
+    bytes: Vec<u8>,
+    at: Instant,
+}
+
+static CLIPBOARD_CACHE: Mutex<Option<ClipboardCache>> = Mutex::new(None);
 
 fn read_clipboard_image_bytes() -> Option<Vec<u8>> {
     let mut clipboard = arboard::Clipboard::new().ok()?;
@@ -262,15 +280,34 @@ fn read_clipboard_image_bytes() -> Option<Vec<u8>> {
     encode_png(&image::DynamicImage::ImageRgba8(rgba)).ok()
 }
 
+fn store_clipboard(bytes: Vec<u8>) -> usize {
+    let size = bytes.len();
+    if let Ok(mut guard) = CLIPBOARD_CACHE.lock() {
+        *guard = Some(ClipboardCache { bytes, at: Instant::now() });
+    }
+    size
+}
+
+fn take_clipboard() -> Option<Vec<u8>> {
+    let entry = CLIPBOARD_CACHE.lock().ok()?.take()?;
+    if entry.at.elapsed() > Duration::from_secs(120) {
+        return None;
+    }
+    Some(entry.bytes)
+}
+
 pub fn preview_paste() -> PastePreview {
     match read_clipboard_image_bytes() {
-        Some(bytes) => PastePreview { ok: true, code: None, size: Some(bytes.len()) },
+        Some(bytes) => {
+            let size = store_clipboard(bytes);
+            PastePreview { ok: true, code: None, size: Some(size) }
+        }
         None => PastePreview { ok: false, code: Some("no-image".into()), size: None },
     }
 }
 
 pub fn paste_image(app: &AppHandle, root: &str, dir: &str, compress: bool) -> LibraryOutcome {
-    let Some(bytes) = read_clipboard_image_bytes() else {
+    let Some(bytes) = take_clipboard().or_else(read_clipboard_image_bytes) else {
         return LibraryOutcome::fail("no-image", None);
     };
     let _ = app.emit(
@@ -290,6 +327,7 @@ pub fn paste_image(app: &AppHandle, root: &str, dir: &str, compress: bool) -> Li
     match result {
         Ok(()) => {
             crate::logging::log_info("library", &format!("粘贴图片 {dir}"));
+            invalidate_count_cache();
             match read_listing(app, root, dir) {
                 Ok(listing) => LibraryOutcome::success(listing, Some(1)),
                 Err(error) => LibraryOutcome::fail("failed", Some(error)),
@@ -465,11 +503,11 @@ pub fn pick_upload_preview(dir: &str) -> UploadPreview {
         return UploadPreview { canceled: true, dir: None, files: None };
     }
     let mut files = Vec::new();
-    let mut approved = HashSet::new();
+    let mut picked = Vec::new();
     for path in paths {
         if let Ok(meta) = fs::metadata(&path) {
             let path_text = path.to_string_lossy().to_string();
-            approved.insert(path_text.clone());
+            picked.push(path_text.clone());
             files.push(UploadCandidate {
                 path: path_text,
                 name: path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default(),
@@ -477,13 +515,19 @@ pub fn pick_upload_preview(dir: &str) -> UploadPreview {
             });
         }
     }
-    *approved_store() = Some(approved);
+    let mut guard = approved_store();
+    let approved = guard.get_or_insert_with(HashSet::new);
+    if approved.len() > 2048 {
+        approved.clear();
+    }
+    approved.extend(picked);
+    drop(guard);
     UploadPreview { canceled: false, dir: Some(dir.to_string()), files: Some(files) }
 }
 
 pub fn take_approved(files: &[UploadCandidate]) -> Option<Vec<String>> {
-    let mut guard = approved_store();
-    let approved = guard.take().unwrap_or_default();
+    let guard = approved_store();
+    let approved = guard.as_ref()?;
     if files.is_empty() {
         return None;
     }

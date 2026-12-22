@@ -5,6 +5,7 @@ mod config;
 mod dashboard;
 mod library;
 mod logging;
+mod music;
 mod notes;
 mod pastebin;
 mod paths;
@@ -88,6 +89,12 @@ pub fn run() {
             notes::notes_show,
             notes::notes_paste_image,
             notes::notes_prune_attachments,
+            music::music_tree,
+            music::music_create,
+            music::music_rename,
+            music::music_delete,
+            music::music_move,
+            music::music_show,
             sync::sync_start,
             sync::sync_cancel,
             dashboard::dashboard_summary,

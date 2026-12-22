@@ -34,11 +34,11 @@ export default function ConvertTool() {
         <ConvertStage session={session} />
 
         <footer class="flex h-10 shrink-0 items-center justify-between gap-4 border-t border-line px-4">
-          <span class="truncate text-[12px] tabular-nums text-muted-foreground">{info()}</span>
+          <span class="truncate text-[14px] tabular-nums text-muted-foreground">{info()}</span>
 
           <div class="flex shrink-0 items-center gap-2">
             <Button variant="outline" size="sm" disabled={empty()} onClick={() => session.clear()}>
-              <Trash class="size-3.5" strokeWidth={1.9} />
+              <Trash class="size-[18px]" strokeWidth={1.9} />
               清空
             </Button>
             <Button
@@ -47,7 +47,7 @@ export default function ConvertTool() {
               disabled={empty() || session.busy}
               onClick={() => void session.convert()}
             >
-              <Repeat class="size-3.5" strokeWidth={1.9} />
+              <Repeat class="size-[18px]" strokeWidth={1.9} />
               转换
             </Button>
             <Button
@@ -56,7 +56,7 @@ export default function ConvertTool() {
               disabled={!session.result || session.busy}
               onClick={() => void session.copy()}
             >
-              <Copy class="size-3.5" strokeWidth={1.9} />
+              <Copy class="size-[18px]" strokeWidth={1.9} />
               复制
             </Button>
             <Button
@@ -65,7 +65,7 @@ export default function ConvertTool() {
               disabled={!session.result || session.busy}
               onClick={() => void session.save()}
             >
-              <Download class="size-3.5" strokeWidth={2} />
+              <Download class="size-[18px]" strokeWidth={2} />
               下载
             </Button>
           </div>

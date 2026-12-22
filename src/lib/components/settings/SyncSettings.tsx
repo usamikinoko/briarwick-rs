@@ -51,7 +51,7 @@ export default function SyncSettings(props: {
     <>
       <Show when={title()}>
         <div class="border-y border-line bg-accent/60 px-4 py-2">
-          <span class="text-[12px] font-medium tracking-wide text-muted-foreground">
+          <span class="text-[14px] font-medium tracking-wide text-muted-foreground">
             {title()}
           </span>
         </div>
@@ -120,8 +120,8 @@ export default function SyncSettings(props: {
                 aria-label={revealSecret() ? '隐藏密钥' : '显示密钥'}
                 onClick={() => setRevealSecret(!revealSecret())}
               >
-                <Show when={revealSecret()} fallback={<Eye class="size-3.5" strokeWidth={1.9} />}>
-                  <EyeOff class="size-3.5" strokeWidth={1.9} />
+                <Show when={revealSecret()} fallback={<Eye class="size-[18px]" strokeWidth={1.9} />}>
+                  <EyeOff class="size-[18px]" strokeWidth={1.9} />
                 </Show>
               </button>
             </Tooltip>

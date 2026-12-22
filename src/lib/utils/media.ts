@@ -19,3 +19,8 @@ export function noteMediaUrl(scope: 'notes' | 'journal', path: string, width = 0
   if (width > 0) search.set('w', String(Math.round(width)))
   return `${mediaBase}${search.toString()}`
 }
+
+export function musicMediaUrl(path: string): string {
+  const search = new URLSearchParams({ scope: 'music', src: path })
+  return `${mediaBase}${search.toString()}`
+}

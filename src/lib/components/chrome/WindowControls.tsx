@@ -21,13 +21,13 @@ export function WindowControls() {
   return (
     <div class="flex items-center gap-0.5">
       <WindowControlButton label="最小化" onClick={minimize}>
-        <Minus class="size-4" strokeWidth={2} />
+        <Minus class="size-[18px]" strokeWidth={2} />
       </WindowControlButton>
       <WindowControlButton label="最大化/还原" onClick={() => void toggleMaximize()}>
-        <Square class="size-4" strokeWidth={2} />
+        <Square class="size-[18px]" strokeWidth={2} />
       </WindowControlButton>
       <WindowControlButton label="关闭" tone="danger" onClick={close}>
-        <X class="size-4" strokeWidth={2} />
+        <X class="size-[18px]" strokeWidth={2} />
       </WindowControlButton>
     </div>
   )

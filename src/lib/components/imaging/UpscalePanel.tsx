@@ -51,7 +51,7 @@ export default function UpscalePanel(props: { session: UpscaleSession }) {
             disabled={props.session.busy}
             onClick={() => picker?.click()}
           >
-            <Upload class="size-3.5" strokeWidth={1.9} />
+            <Upload class="size-[18px]" strokeWidth={1.9} />
             上传
           </Button>
           <Button
@@ -61,7 +61,7 @@ export default function UpscalePanel(props: { session: UpscaleSession }) {
             disabled={props.session.busy}
             onClick={() => void props.session.paste()}
           >
-            <ClipboardPaste class="size-3.5" strokeWidth={1.9} />
+            <ClipboardPaste class="size-[18px]" strokeWidth={1.9} />
             粘贴
           </Button>
         </div>
@@ -81,7 +81,7 @@ export default function UpscalePanel(props: { session: UpscaleSession }) {
         </div>
 
         <Show when={outcome()}>
-          <p class={cn('text-[11px] tabular-nums text-muted-foreground/80', !plan()?.ok && 'text-destructive')}>
+          <p class={cn('text-[14px] tabular-nums text-muted-foreground/80', !plan()?.ok && 'text-destructive')}>
             {outcome()}
           </p>
         </Show>
@@ -89,7 +89,7 @@ export default function UpscalePanel(props: { session: UpscaleSession }) {
 
       <PanelSection title="输出">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[13px] text-muted-foreground">压缩体积</span>
+          <span class="text-[14px] text-muted-foreground">压缩体积</span>
           <Switch
             checked={params().compress}
             label="压缩体积"

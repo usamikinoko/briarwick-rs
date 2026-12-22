@@ -10,7 +10,7 @@ export default function PickFolderButton(props: { onclick: () => void }) {
         aria-label="选择目录"
         onClick={props.onclick}
       >
-        <FolderOpen class="size-3.5" strokeWidth={1.9} />
+        <FolderOpen class="size-[18px]" strokeWidth={1.9} />
       </button>
     </Tooltip>
   )

@@ -1,6 +1,5 @@
 import { bridge, startWindowDrag } from '$lib/bridge'
 import { MenuBar } from './MenuBar'
-import { SidebarToggle } from './SidebarToggle'
 import { ViewMenu } from './ViewMenu'
 import { WindowControls } from './WindowControls'
 
@@ -39,7 +38,6 @@ export function TitleBar() {
       <div class="flex shrink-0 items-center gap-1 pl-2">
         <MenuBar />
         <ViewMenu />
-        <SidebarToggle />
       </div>
       <WindowControls />
     </header>

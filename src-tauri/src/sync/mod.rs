@@ -14,6 +14,7 @@ fn scope_of(value: Option<&str>) -> String {
     match value {
         Some("notes") => "notes".into(),
         Some("journal") => "journal".into(),
+        Some("music") => "music".into(),
         _ => "images".into(),
     }
 }

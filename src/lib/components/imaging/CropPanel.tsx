@@ -43,7 +43,7 @@ export default function CropPanel(props: { session: CropSession }) {
             disabled={props.session.busy}
             onClick={() => picker?.click()}
           >
-            <Upload class="size-3.5" strokeWidth={1.9} />
+            <Upload class="size-[18px]" strokeWidth={1.9} />
             上传
           </Button>
           <Button
@@ -53,7 +53,7 @@ export default function CropPanel(props: { session: CropSession }) {
             disabled={props.session.busy}
             onClick={() => void props.session.paste()}
           >
-            <ClipboardPaste class="size-3.5" strokeWidth={1.9} />
+            <ClipboardPaste class="size-[18px]" strokeWidth={1.9} />
             粘贴
           </Button>
         </div>
@@ -127,7 +127,7 @@ export default function CropPanel(props: { session: CropSession }) {
                       value={params().ratioW}
                       onchange={(value) => props.session.setRatioValue('ratioW', value)}
                     />
-                    <span class="shrink-0 text-[13px] text-muted-foreground">:</span>
+                    <span class="shrink-0 text-[14px] text-muted-foreground">:</span>
                     <PanelField
                       label="高"
                       value={params().ratioH}
@@ -150,7 +150,7 @@ export default function CropPanel(props: { session: CropSession }) {
 
       <PanelSection title="输出">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[13px] text-muted-foreground">压缩图像</span>
+          <span class="text-[14px] text-muted-foreground">压缩图像</span>
           <Switch
             checked={params().compress}
             label="压缩图像"

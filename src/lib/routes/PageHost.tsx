@@ -10,6 +10,7 @@ const loaders: Record<PageId, () => Promise<{ default: Component }>> = {
   imaging: () => import('$lib/pages/ImageEditorPage'),
   notes: () => import('$lib/pages/NotesPage'),
   journal: () => import('$lib/pages/JournalPage'),
+  music: () => import('$lib/pages/MusicPage'),
   pastebin: () => import('$lib/pages/PastebinPage'),
   logs: () => import('$lib/pages/LogMonitorPage'),
   settings: () => import('$lib/pages/SettingsPage'),
@@ -106,6 +107,7 @@ export default function PageHost() {
               class="absolute inset-0 flex min-h-0 flex-col"
               style={{
                 visibility: active() ? 'visible' : 'hidden',
+                'content-visibility': active() ? 'visible' : 'hidden',
                 'pointer-events': active() ? undefined : 'none',
                 'z-index': active() ? 1 : 0
               }}
@@ -120,7 +122,7 @@ export default function PageHost() {
 
       <Show when={!activeMounted()}>
         <div class="flex min-h-0 flex-1 items-center justify-center">
-          <LoaderCircle class="size-4 animate-spin text-muted-foreground/60" strokeWidth={1.9} />
+          <LoaderCircle class="size-[18px] animate-spin text-muted-foreground/60" strokeWidth={1.9} />
         </div>
       </Show>
     </div>

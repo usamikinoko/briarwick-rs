@@ -4,7 +4,7 @@ import { cn } from '$lib/utils/cn'
 export function AppLogo(props: { class?: string }) {
   const uid = createUniqueId()
   return (
-    <span class={cn('brand-mark', props.class ?? 'size-4')} aria-hidden="true">
+    <span class={cn('brand-mark', props.class ?? 'size-[18px]')} aria-hidden="true">
       <svg viewBox="0 0 64 64" class="size-full">
         <defs>
           <linearGradient id={`${uid}-bg`} x1="0" y1="0" x2="1" y2="1">

@@ -7,7 +7,7 @@
 // 又正好与正文反相，混出来的悬停色因此在两种模式下都是「离正文更远一档」。
 
 :root {
-  --md-accent: hsl(var(--primary));
-  --md-link: hsl(var(--primary));
-  --md-link-hover: color-mix(in srgb, hsl(var(--primary)) 74%, hsl(var(--foreground)));
+  --md-accent: rgb(var(--primary));
+  --md-link: rgb(var(--primary));
+  --md-link-hover: color-mix(in srgb, rgb(var(--primary)) 74%, rgb(var(--foreground)));
 }

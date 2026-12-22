@@ -68,6 +68,7 @@ pub struct NotesConfig {
 }
 
 pub type JournalConfig = NotesConfig;
+pub type MusicConfig = NotesConfig;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct WindowConfig {
@@ -83,6 +84,7 @@ pub struct AppConfig {
     pub imaging: ImagingConfig,
     pub notes: NotesConfig,
     pub journal: JournalConfig,
+    pub music: MusicConfig,
 }
 
 impl Default for AppConfig {
@@ -99,6 +101,7 @@ impl Default for AppConfig {
             imaging: ImagingConfig { download_dir: String::new() },
             notes: NotesConfig { root_dir: String::new(), sync: CosSyncConfig::default() },
             journal: NotesConfig { root_dir: String::new(), sync: CosSyncConfig::default() },
+            music: NotesConfig { root_dir: String::new(), sync: CosSyncConfig::default() },
         }
     }
 }
@@ -148,6 +151,7 @@ pub struct AppConfigPatch {
     pub imaging: Option<ImagingPatch>,
     pub notes: Option<NotesPatch>,
     pub journal: Option<NotesPatch>,
+    pub music: Option<NotesPatch>,
 }
 
 static CACHE: Mutex<Option<AppConfig>> = Mutex::new(None);
@@ -269,6 +273,7 @@ fn normalize(raw: &Value) -> AppConfig {
     let imaging = root("imaging");
     let notes = root("notes");
     let journal = root("journal");
+    let music = root("music");
     let legacy_sync = root("sync");
 
     AppConfig {
@@ -312,6 +317,13 @@ fn normalize(raw: &Value) -> AppConfig {
                 _ => "",
             }),
             sync: normalize_sync(map_get(journal, "sync"), &defaults.journal.sync),
+        },
+        music: NotesConfig {
+            root_dir: normalize_directory(match map_get(music, "rootDir") {
+                Some(Value::String(text)) => text,
+                _ => "",
+            }),
+            sync: normalize_sync(map_get(music, "sync"), &defaults.music.sync),
         },
     }
 }
@@ -464,6 +476,18 @@ pub fn save_app_config(patch: AppConfigPatch) -> Result<AppConfig, String> {
         }
     }
 
+    if let Some(music) = &patch.music {
+        if let Some(root) = &music.root_dir {
+            doc.try_set_path("music.rootDir", normalize_directory(root))
+                .map_err(|e| format!("{e:?}"))?;
+        }
+        if let Some(sync_patch) = &music.sync {
+            let sync = sync_patch_to_value(&current.music.sync, sync_patch);
+            set_sync_path(&doc, "music", &sync)?;
+            touched_sync = true;
+        }
+    }
+
     if touched_sync {
         if let Some(mapping) = doc.as_mapping() {
             mapping.remove("sync");
@@ -516,6 +540,10 @@ pub fn journal_root_dir() -> String {
     load_app_config().journal.root_dir
 }
 
+pub fn music_root_dir() -> String {
+    load_app_config().music.root_dir
+}
+
 pub fn imaging_download_dir() -> String {
     load_app_config().imaging.download_dir
 }
@@ -524,6 +552,7 @@ pub fn scope_root(scope: &str) -> String {
     match scope {
         "journal" => journal_root_dir(),
         "notes" => notes_root_dir(),
+        "music" => music_root_dir(),
         _ => image_root_dir(),
     }
 }
@@ -533,6 +562,7 @@ pub fn sync_config(scope: &str) -> CosSyncConfig {
     match scope {
         "notes" => config.notes.sync,
         "journal" => config.journal.sync,
+        "music" => config.music.sync,
         _ => config.image.sync,
     }
 }

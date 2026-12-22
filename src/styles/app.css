@@ -10,88 +10,102 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Briarwick Sans';
+  src: url('/fonts/PingFang-SC-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
   :root {
     color-scheme: light;
 
-    --background: 0 0% 94%;
-    --foreground: 0 0% 11%;
+    --background: 239 239 239;
+    --foreground: 28 28 28;
 
-    --surface: 0 0% 99%;
-    --surface-raised: 0 0% 100%;
+    --surface: 252 252 252;
+    --surface-raised: 255 255 255;
 
-    --line: 0 0% 85%;
-    --line-strong: 0 0% 72%;
+    --line: 216 216 216;
+    --line-strong: 208 208 208;
 
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 41%;
+    --secondary: 230 230 230;
+    --secondary-foreground: 38 38 38;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 11%;
+    --muted: 244 244 244;
+    --muted-foreground: 104 104 104;
 
-    --primary: 0 0% 41%;
-    --primary-foreground: 0 0% 100%;
+    --popover: 255 255 255;
+    --popover-foreground: 28 28 28;
 
-    --accent: 0 0% 87%;
-    --accent-foreground: 0 0% 9%;
-    --keycap: 0 0% 81%;
-    --keycap-foreground: 0 0% 23%;
+    --primary: 104 104 104;
+    --primary-foreground: 255 255 255;
 
-    --destructive: 0 58% 54%;
-    --destructive-foreground: 0 0% 100%;
+    --accent: 222 222 222;
+    --accent-foreground: 24 24 24;
+    --keycap: 206 206 206;
+    --keycap-foreground: 58 58 58;
 
-    --info: 212 72% 44%;
-    --warn: 28 80% 38%;
+    --destructive: 205 68 68;
+    --destructive-foreground: 255 255 255;
 
-    --tip: 0 0% 16%;
-    --tip-foreground: 0 0% 100%;
+    --info: 31 113 193;
+    --warn: 173 90 19;
 
-    --ring: 0 0% 41%;
+    --tip: 41 41 41;
+    --tip-foreground: 255 255 255;
+
+    --ring: 124 124 124;
     --radius: 0.25rem;
 
-    --caret: 0 0% 11%;
-    --stage: 0 0% 94%;
+    --caret: 28 28 28;
+    --stage: 239 239 239;
   }
 
   html[data-theme='dark'] {
     color-scheme: dark;
 
-    --background: 0 0% 9%;
-    --foreground: 0 0% 93%;
+    --background: 23 23 23;
+    --foreground: 237 237 237;
 
-    --surface: 0 0% 13%;
-    --surface-raised: 0 0% 15%;
+    --surface: 32 32 32;
+    --surface-raised: 38 38 38;
 
-    --line: 0 0% 20%;
-    --line-strong: 0 0% 30%;
+    --line: 52 52 52;
+    --line-strong: 61 61 61;
 
-    --muted: 0 0% 16%;
-    --muted-foreground: 0 0% 60%;
+    --secondary: 44 44 44;
+    --secondary-foreground: 237 237 237;
 
-    --popover: 0 0% 14%;
-    --popover-foreground: 0 0% 93%;
+    --muted: 42 42 42;
+    --muted-foreground: 154 154 154;
 
-    --primary: 0 0% 66%;
-    --primary-foreground: 0 0% 10%;
+    --popover: 36 36 36;
+    --popover-foreground: 237 237 237;
 
-    --accent: 0 0% 18%;
-    --accent-foreground: 0 0% 96%;
-    --keycap: 0 0% 11%;
-    --keycap-foreground: 0 0% 78%;
+    --primary: 168 168 168;
+    --primary-foreground: 26 26 26;
 
-    --destructive: 0 65% 62%;
-    --destructive-foreground: 0 0% 100%;
+    --accent: 46 46 46;
+    --accent-foreground: 245 245 245;
+    --keycap: 28 28 28;
+    --keycap-foreground: 200 200 200;
 
-    --info: 212 70% 66%;
-    --warn: 32 80% 60%;
+    --destructive: 224 91 91;
+    --destructive-foreground: 255 255 255;
 
-    --tip: 0 0% 26%;
-    --tip-foreground: 0 0% 96%;
+    --info: 110 172 240;
+    --warn: 236 165 82;
 
-    --ring: 0 0% 66%;
+    --tip: 66 66 66;
+    --tip-foreground: 245 245 245;
 
-    --caret: 0 0% 90%;
-    --stage: 0 0% 16%;
+    --ring: 168 168 168;
+
+    --caret: 230 230 230;
+    --stage: 41 41 41;
   }
 
   * {
@@ -109,10 +123,20 @@
   body {
     @apply bg-background font-sans text-foreground antialiased;
     font-size: 14px;
+    font-weight: 500;
     line-height: 1.5;
     overflow: hidden;
     user-select: none;
     -webkit-user-select: none;
+    font-synthesis: weight;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+    font-weight: inherit;
   }
 
   :is(input, textarea, [contenteditable='true']) {
@@ -131,19 +155,19 @@
   input[type='range']::-webkit-slider-runnable-track {
     height: 4px;
     border-radius: 2px;
-    background: hsl(var(--line));
+    background: rgb(var(--line));
   }
 
   input[type='range']::-webkit-slider-thumb {
     appearance: none;
     -webkit-appearance: none;
-    width: 12px;
-    height: 12px;
-    margin-top: -4px;
+    width: 14px;
+    height: 14px;
+    margin-top: -5px;
     border: 0;
     border-radius: 2px;
-    background: hsl(var(--primary));
-    box-shadow: 0 1px 2px hsl(0 0% 0% / 0.2);
+    background: rgb(var(--primary));
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
   }
 
   *::-webkit-scrollbar {
@@ -157,11 +181,11 @@
 
   *::-webkit-scrollbar-thumb {
     border-radius: 9999px;
-    background-color: hsl(var(--line));
+    background-color: rgb(var(--line));
   }
 
   *::-webkit-scrollbar-thumb:hover {
-    background-color: hsl(var(--muted-foreground));
+    background-color: rgb(var(--muted-foreground));
   }
 
   .bw-no-scrollbar {

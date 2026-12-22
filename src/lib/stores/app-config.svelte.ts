@@ -24,7 +24,8 @@ const FALLBACK: AppConfig = {
   image: { rootDir: '', maxUploadBytes: 2 * 1024 * 1024, sync: EMPTY_SYNC },
   imaging: { downloadDir: '' },
   notes: { rootDir: '', sync: EMPTY_SYNC },
-  journal: { rootDir: '', sync: EMPTY_SYNC }
+  journal: { rootDir: '', sync: EMPTY_SYNC },
+  music: { rootDir: '', sync: EMPTY_SYNC }
 }
 
 const [current, setCurrent] = createSignal<AppConfig>(FALLBACK)
@@ -54,6 +55,9 @@ export const appConfig = {
   get journalRoot(): string {
     return current().journal.rootDir
   },
+  get musicRoot(): string {
+    return current().music.rootDir
+  },
   get imageSync(): CosSyncConfig {
     return current().image.sync
   },
@@ -62,6 +66,9 @@ export const appConfig = {
   },
   get journalSync(): CosSyncConfig {
     return current().journal.sync
+  },
+  get musicSync(): CosSyncConfig {
+    return current().music.sync
   }
 }
 

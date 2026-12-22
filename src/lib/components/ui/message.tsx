@@ -38,22 +38,22 @@ function MessageBox(props: { item: MessageItem }) {
                 fallback={
                   <Show
                     when={props.item.tone === 'error'}
-                    fallback={<Info class="size-4 text-muted-foreground" strokeWidth={2} />}
+                    fallback={<Info class="size-[18px] text-muted-foreground" strokeWidth={2} />}
                   >
-                    <CircleAlert class="size-4 text-destructive" strokeWidth={2} />
+                    <CircleAlert class="size-[18px] text-destructive" strokeWidth={2} />
                   </Show>
                 }
               >
-                <CircleCheck class="size-4 text-foreground" strokeWidth={2} />
+                <CircleCheck class="size-[18px] text-foreground" strokeWidth={2} />
               </Show>
             </span>
             <div class="min-w-0 flex-1">
               <div class="flex items-baseline gap-2">
-                <p class="min-w-0 truncate text-[13px] font-semibold leading-5 tracking-[-0.01em] text-foreground">
+                <p class="min-w-0 truncate text-[14px] font-semibold leading-5 tracking-[-0.01em] text-foreground">
                   {props.item.title}
                 </p>
                 <Show when={props.item.timing || props.item.elapsed > 0}>
-                  <span class="ml-auto shrink-0 font-mono text-[11px] tabular-nums leading-4 text-muted-foreground">
+                  <span class="ml-auto shrink-0 font-mono text-[14px] tabular-nums leading-4 text-muted-foreground">
                     {elapsedText()}
                   </span>
                 </Show>
@@ -61,7 +61,7 @@ function MessageBox(props: { item: MessageItem }) {
               <Show when={props.item.description}>
                 <p
                   class={cn(
-                    'mt-1 line-clamp-2 whitespace-pre-line break-words text-[12px] leading-[1.45] text-muted-foreground',
+                    'mt-1 line-clamp-2 whitespace-pre-line break-words text-[14px] leading-[1.45] text-muted-foreground',
                     props.item.timing && 'min-h-[2.9em]'
                   )}
                 >
@@ -76,7 +76,7 @@ function MessageBox(props: { item: MessageItem }) {
             aria-label="关闭提示"
             onClick={() => dismissMessage(props.item.id)}
           >
-            <X class="size-3" strokeWidth={2.2} />
+            <X class="size-4" strokeWidth={2.2} />
           </button>
           <Show when={determinate() || props.item.duration > 0}>
             <div class="absolute inset-x-0 bottom-0 h-[3px] bg-accent/60">

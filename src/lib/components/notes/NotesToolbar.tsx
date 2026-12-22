@@ -1,9 +1,7 @@
 import type { EditorView } from '@codemirror/view'
 import {
   Bold,
-  BookOpenText,
   Check,
-  ChevronRight,
   Code,
   Ellipsis,
   Eye,
@@ -12,10 +10,10 @@ import {
   SquareCode,
   Strikethrough
 } from 'lucide-solid'
-import { createMemo, For, Show } from 'solid-js'
+import { For, Show } from 'solid-js'
 import { DropdownMenu } from '$lib/components/ui/dropdown-menu'
 import { Tooltip } from '$lib/components/ui/tooltip'
-import { displayName, type NotesStore, type NoteTab } from '$lib/stores/notes.svelte'
+
 import { heading, insertLink } from './commands'
 import { applyHighlight, clearHeading, toggleInline } from './format'
 import { chordLabel, chordOf } from './hotkeys'
@@ -25,29 +23,13 @@ import ToolButton from './ToolButton'
 import type { NoteFormat } from './toolbar-state'
 
 export default function NotesToolbar(props: {
-  store: NotesStore
-  tab: NoteTab
   view: EditorView | null
   format: NoteFormat
   tocOpen: boolean
+  statsOpen: boolean
   onToggleToc: () => void
+  onToggleStats: () => void
 }) {
-  const crumb = createMemo(() => {
-    const root = props.store.root.replace(/[\\/]+$/, '')
-    const path = props.tab.path.replace(/[\\/]+$/, '')
-    const relative =
-      root && path.toLowerCase().startsWith(root.toLowerCase()) ? path.slice(root.length) : path
-    const parts = relative.split(/[\\/]/).filter(Boolean)
-    return {
-      root: props.store.rootName,
-      dirs: parts.slice(0, -1),
-      file: displayName(parts[parts.length - 1] ?? props.tab.name)
-    }
-  })
-
-  const fullPath = createMemo(() =>
-    [crumb().root, ...crumb().dirs, crumb().file].filter(Boolean).join(' / ')
-  )
 
   function run(command: (target: EditorView) => boolean): void {
     const target = props.view
@@ -74,23 +56,6 @@ export default function NotesToolbar(props: {
 
   return (
     <div class="note-toolbar">
-      <Tooltip label={fullPath()} class="note-crumb">
-        <BookOpenText class="note-crumb__icon" />
-        <Show when={crumb().root}>
-          <span class="note-crumb__part">{crumb().root}</span>
-        </Show>
-        <For each={crumb().dirs}>
-          {(dir) => (
-            <>
-              <ChevronRight class="note-crumb__sep" />
-              <span class="note-crumb__part">{dir}</span>
-            </>
-          )}
-        </For>
-        <ChevronRight class="note-crumb__sep" />
-        <span class="note-crumb__file">{crumb().file}</span>
-      </Tooltip>
-
       <div class="note-tools" role="toolbar" aria-label="文本格式">
         <DropdownMenu.Root onOpenChange={restoreFocus}>
           <Tooltip
@@ -115,7 +80,7 @@ export default function NotesToolbar(props: {
                 >
                   <span>{level === 0 ? '正文' : `标题 ${level}`}</span>
                   <Show when={props.format.level === level}>
-                    <Check class="size-3.5 text-primary" strokeWidth={2.6} />
+                    <Check class="size-[18px] text-primary" strokeWidth={2.6} />
                   </Show>
                 </DropdownMenu.Item>
               )}
@@ -202,19 +167,19 @@ export default function NotesToolbar(props: {
                   onSelect={() => paint(entry.name)}
                 >
                   <span
-                    class="size-3 shrink-0 rounded-[3px]"
+                    class="size-4 shrink-0 rounded-[3px]"
                     style={{ background: `var(--md-hl-${entry.name})` }}
                   ></span>
                   <span>{entry.label}</span>
                   <Show when={props.format.color === entry.name}>
-                    <Check class="ml-auto size-3.5 shrink-0 text-primary" strokeWidth={2.6} />
+                    <Check class="ml-auto size-[18px] shrink-0 text-primary" strokeWidth={2.6} />
                   </Show>
                 </DropdownMenu.Item>
               )}
             </For>
             <div class="my-1 h-px bg-line/60"></div>
             <DropdownMenu.Item class="justify-start gap-2 px-2" onSelect={() => paint(null)}>
-              <span class="size-3 shrink-0 rounded-[3px] border border-line/80"></span>
+              <span class="size-4 shrink-0 rounded-[3px] border border-line/80"></span>
               <span>清除高亮</span>
             </DropdownMenu.Item>
           </DropdownMenu.Content>
@@ -248,9 +213,17 @@ export default function NotesToolbar(props: {
           <DropdownMenu.Content class="w-40">
             <DropdownMenu.CheckboxItem
               checked={props.tocOpen}
-              onCheckedChange={() => props.onToggleToc()}
+              closeOnSelect={false}
+              onSelect={() => props.onToggleToc()}
             >
               悬浮目录
+            </DropdownMenu.CheckboxItem>
+            <DropdownMenu.CheckboxItem
+              checked={props.statsOpen}
+              closeOnSelect={false}
+              onSelect={() => props.onToggleStats()}
+            >
+              字数统计
             </DropdownMenu.CheckboxItem>
           </DropdownMenu.Content>
         </DropdownMenu.Root>

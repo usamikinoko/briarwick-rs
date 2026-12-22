@@ -7,7 +7,8 @@ import type {
   LibraryLayout,
   LibraryListing,
   LibraryOutcome,
-  LibrarySort
+  LibrarySort,
+  UploadCandidate
 } from '@ipc/contract'
 import { bridge } from '$lib/bridge'
 import { appConfig } from '$lib/stores/app-config.svelte'
@@ -591,35 +592,130 @@ export async function moveImage(path: string, targetDir: string): Promise<boolea
   return true
 }
 
+interface ImportJob {
+  readonly kind: 'upload' | 'paste'
+  readonly dir: string
+  readonly files: readonly UploadCandidate[]
+  readonly compress: boolean
+}
+
+const importQueue: ImportJob[] = []
+let drainingImports = false
+let openingImport = false
+
+function enqueueImport(job: ImportJob): void {
+  importQueue.push(job)
+  void drainImports()
+}
+
+async function drainImports(): Promise<void> {
+  if (drainingImports) return
+  drainingImports = true
+  try {
+    while (importQueue.length > 0) {
+      const job = importQueue.shift() as ImportJob
+      await runImport(job)
+    }
+  } finally {
+    drainingImports = false
+  }
+}
+
+async function runImport(job: ImportJob): Promise<void> {
+  const messageId = pushMessage({
+    title: job.compress ? '正在压缩图像' : '正在导入图像',
+    description: job.compress ? '压缩并转为 PNG…' : '复制到图库…',
+    progress: 0,
+    duration: 0,
+    timing: true
+  })
+
+  let stopped = false
+  const unsubscribe = bridge.library.onImportProgress((progress) => {
+    if (stopped) return
+    const done = progress.current
+      ? Math.min(progress.done + 1, progress.total)
+      : progress.done
+    const ratio = progress.total > 0 ? progress.done / progress.total : 0
+    updateMessage(messageId, {
+      progress: ratio,
+      description: job.compress
+        ? `压缩 ${done}/${progress.total}${progress.current ? ` · ${progress.current}` : ''}`
+        : `导入 ${done}/${progress.total}${progress.current ? ` · ${progress.current}` : ''}`
+    })
+  })
+
+  try {
+    const outcome =
+      job.kind === 'upload'
+        ? await bridge.library.importUpload(job.dir, job.files, { compress: job.compress })
+        : await bridge.library.importPaste(job.dir, { compress: job.compress })
+
+    stopped = true
+    unsubscribe()
+
+    if (!outcome.ok) {
+      dismissMessage(messageId)
+      flash(failureText(outcome.code, outcome.detail), 'error')
+      return
+    }
+
+    updateMessage(messageId, {
+      title: job.compress ? '已压缩并导入' : '已导入',
+      description: '',
+      tone: 'success',
+      progress: 1,
+      timing: false,
+      duration: 4000
+    })
+
+    const current = listing()
+    if (current && lowered(current.path) === lowered(outcome.listing.path)) {
+      setListing(outcome.listing)
+    }
+    setPhase('ready')
+    setReason(null)
+    void refreshCounts(job.dir)
+  } catch {
+    stopped = true
+    unsubscribe()
+    dismissMessage(messageId)
+    flash(failureText('failed'), 'error')
+  }
+}
+
 export async function uploadImages(): Promise<void> {
   const current = listing()
-  if (!current || busy()) return
+  if (!current || openingImport) return
 
-  setBusy(true)
+  openingImport = true
   try {
     const preview = await bridge.library.uploadPreview(current.path)
-    if (preview.canceled || preview.files.length === 0) return
+    if (preview.canceled || !preview.files || preview.files.length === 0) return
 
     const limit = appConfig.maxUploadBytes
     const oversized = preview.files.filter((file) => file.size > limit).length
     const decision = oversized > 0 ? await confirmCompress(oversized, limit) : 'original'
     if (decision === 'abort') return
 
-    await importWithProgress('upload', preview.dir, preview.files, {
+    enqueueImport({
+      kind: 'upload',
+      dir: preview.dir ?? current.path,
+      files: preview.files,
       compress: decision === 'compress'
     })
   } catch {
     flash(failureText('failed'), 'error')
   } finally {
-    setBusy(false)
+    openingImport = false
   }
 }
 
 export async function pasteImage(): Promise<void> {
   const current = listing()
-  if (!current || busy()) return
+  if (!current || openingImport) return
 
-  setBusy(true)
+  openingImport = true
   try {
     const preview = await bridge.library.pastePreview()
     if (!preview.ok) {
@@ -632,13 +728,16 @@ export async function pasteImage(): Promise<void> {
     const decision = oversized ? await confirmCompress(1, limit) : 'original'
     if (decision === 'abort') return
 
-    await importWithProgress('paste', listing()?.path ?? current.path, [], {
+    enqueueImport({
+      kind: 'paste',
+      dir: current.path,
+      files: [],
       compress: decision === 'compress'
     })
   } catch {
     flash(failureText('failed'), 'error')
   } finally {
-    setBusy(false)
+    openingImport = false
   }
 }
 
@@ -647,62 +746,6 @@ async function confirmCompress(oversizedCount: number, limit: number): Promise<C
     title: '图像体积超出上限',
     message: `${oversizedCount} 张图像超过 ${formatFileSize(limit)} 上限。可以压缩后入库（统一转 PNG 并尽量贴近该体积），也可以保持原始画质、按原体积直接入库。`
   })
-}
-
-async function importWithProgress(
-  kind: 'upload' | 'paste',
-  dir: string,
-  files: readonly { path: string; name: string; size: number }[],
-  options: { compress: boolean }
-): Promise<void> {
-  const messageId = pushMessage({
-    title: options.compress ? '正在压缩图像' : '正在导入图像',
-    description: options.compress ? '压缩并转为 PNG…' : '复制到图库…',
-    progress: 0,
-    duration: 0
-  })
-
-  const unsubscribe = bridge.library.onImportProgress((progress) => {
-    const ratio = progress.total > 0 ? progress.done / progress.total : 0
-    updateMessage(messageId, {
-      progress: ratio,
-      description: options.compress
-        ? `压缩 ${progress.done}/${progress.total}${progress.current ? ` · ${progress.current}` : ''}`
-        : `导入 ${progress.done}/${progress.total}`
-    })
-  })
-
-  try {
-    const outcome =
-      kind === 'upload'
-        ? await bridge.library.importUpload(dir, files, options)
-        : await bridge.library.importPaste(dir, options)
-
-    unsubscribe()
-
-    if (!outcome.ok) {
-      dismissMessage(messageId)
-      flash(failureText(outcome.code, outcome.detail), 'error')
-      return
-    }
-
-    updateMessage(messageId, {
-      title: options.compress ? '已压缩并导入' : '已导入',
-      description: '',
-      tone: 'success',
-      progress: 1,
-      duration: 4000
-    })
-
-    setListing(outcome.listing)
-    setPhase('ready')
-    setReason(null)
-    void refreshCounts(outcome.listing.path)
-  } catch {
-    unsubscribe()
-    dismissMessage(messageId)
-    flash(failureText('failed'), 'error')
-  }
 }
 
 export function cycleSort(): void {

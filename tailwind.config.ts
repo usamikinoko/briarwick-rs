@@ -1,68 +1,74 @@
 import type { Config } from 'tailwindcss'
 
-const withOpacity = (variable: string): string => `hsl(var(${variable}) / <alpha-value>)`
+const token = (name: string): string => `rgb(var(--${name}) / <alpha-value>)`
 
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   blocklist: ['[-:?!]'],
   theme: {
     extend: {
       colors: {
-        background: withOpacity('--background'),
-        foreground: withOpacity('--foreground'),
+        background: token('background'),
+        foreground: token('foreground'),
         surface: {
-          DEFAULT: withOpacity('--surface'),
-          raised: withOpacity('--surface-raised')
+          DEFAULT: token('surface'),
+          raised: token('surface-raised')
         },
-        card: withOpacity('--surface'),
+        card: token('surface'),
         line: {
-          DEFAULT: withOpacity('--line'),
-          strong: withOpacity('--line-strong')
+          DEFAULT: token('line'),
+          strong: token('line-strong')
         },
-        input: withOpacity('--line-strong'),
+        border: token('line'),
+        input: token('line-strong'),
+        secondary: {
+          DEFAULT: token('secondary'),
+          foreground: token('secondary-foreground')
+        },
         muted: {
-          DEFAULT: withOpacity('--muted'),
-          foreground: withOpacity('--muted-foreground')
+          DEFAULT: token('muted'),
+          foreground: token('muted-foreground')
         },
         popover: {
-          DEFAULT: withOpacity('--popover'),
-          foreground: withOpacity('--popover-foreground')
+          DEFAULT: token('popover'),
+          foreground: token('popover-foreground')
         },
         primary: {
-          DEFAULT: withOpacity('--primary'),
-          foreground: withOpacity('--primary-foreground')
+          DEFAULT: token('primary'),
+          foreground: token('primary-foreground')
         },
         accent: {
-          DEFAULT: withOpacity('--accent'),
-          foreground: withOpacity('--accent-foreground')
+          DEFAULT: token('accent'),
+          foreground: token('accent-foreground')
         },
         keycap: {
-          DEFAULT: withOpacity('--keycap'),
-          foreground: withOpacity('--keycap-foreground')
+          DEFAULT: token('keycap'),
+          foreground: token('keycap-foreground')
         },
         destructive: {
-          DEFAULT: withOpacity('--destructive'),
-          foreground: withOpacity('--destructive-foreground')
+          DEFAULT: token('destructive'),
+          foreground: token('destructive-foreground')
         },
-        info: withOpacity('--info'),
-        warn: withOpacity('--warn'),
-        stage: withOpacity('--stage'),
+        info: token('info'),
+        warn: token('warn'),
+        stage: token('stage'),
         tip: {
-          DEFAULT: withOpacity('--tip'),
-          foreground: withOpacity('--tip-foreground')
+          DEFAULT: token('tip'),
+          foreground: token('tip-foreground')
         },
-        ring: withOpacity('--ring')
+        ring: token('ring')
       },
       borderRadius: {
         DEFAULT: '4px',
         lg: '4px',
         md: '4px',
-        sm: '3px',
+        sm: '4px',
         xl: '6px',
         '2xl': '8px'
       },
       fontFamily: {
-        sans: ['Inter', 'PingFang SC', 'Microsoft YaHei', 'sans-serif'],
+        sans: ['Inter', 'Briarwick Sans', 'Microsoft YaHei', 'sans-serif'],
         mono: ['Cascadia Mono', 'JetBrains Mono', 'SF Mono', 'Consolas', 'monospace']
       },
       boxShadow: {

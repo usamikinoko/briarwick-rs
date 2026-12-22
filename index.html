@@ -10,7 +10,10 @@
       ;(function () {
         try {
           var saved = localStorage.getItem('briarwick-theme')
-          if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved
+          if (saved === 'dark' || saved === 'light') {
+            document.documentElement.dataset.theme = saved
+            document.documentElement.classList.toggle('dark', saved === 'dark')
+          }
         } catch (error) {}
       })()
     </script>
@@ -54,7 +57,7 @@
         gap: 36px;
       }
       #boot-splash .boot-splash__word {
-        font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        font-family: 'Inter', 'Briarwick Sans', 'Microsoft YaHei', sans-serif;
         font-size: 40px;
         font-weight: 700;
         line-height: 1;

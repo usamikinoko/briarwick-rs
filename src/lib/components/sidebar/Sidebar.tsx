@@ -9,8 +9,7 @@ export function Sidebar() {
   return (
     <aside
       class={cn(
-        'group flex h-full shrink-0 flex-col overflow-hidden rounded-[4px] border border-line bg-surface shadow-soft',
-        'transition-[width] duration-200 ease-out motion-reduce:transition-none',
+        'flex h-full shrink-0 flex-col overflow-hidden rounded-[4px] border border-line bg-surface shadow-soft',
         collapsed() ? 'w-12' : 'w-60'
       )}
       data-state={collapsed() ? 'collapsed' : 'expanded'}

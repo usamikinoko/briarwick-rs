@@ -15,6 +15,8 @@ import type {
   LogPruneResult,
   LogReport,
   MemorySnapshot,
+  MusicBridge,
+  MusicTreeResult,
   NoteImageResult,
   NotePruneResult,
   NoteReadResult,
@@ -87,6 +89,15 @@ function notesBridge(scope: NoteScope): NotesBridge {
     pruneAttachments: (dryRun) =>
       invoke<NotePruneResult>('notes_prune_attachments', { scope, dryRun })
   }
+}
+
+const musicBridge: MusicBridge = {
+  tree: () => invoke<MusicTreeResult>('music_tree'),
+  create: (dirPath, name) => invoke<MusicTreeResult>('music_create', { dirPath, name }),
+  rename: (path, name) => invoke<MusicTreeResult>('music_rename', { path, name }),
+  remove: (path) => invoke<MusicTreeResult>('music_delete', { path }),
+  move: (path, targetDir) => invoke<MusicTreeResult>('music_move', { path, targetDir }),
+  reveal: (path) => invoke<void>('music_show', { path })
 }
 
 export function startWindowDrag(): void {
@@ -176,6 +187,7 @@ export const bridge: BriarwickBridge = {
   },
   notes: notesBridge('notes'),
   journal: notesBridge('journal'),
+  music: musicBridge,
   logs: {
     read: () => invoke<readonly LogEntry[]>('logs_read'),
     report: (input: LogReport) => void invoke<void>('logs_report', { input }).catch(() => undefined),

@@ -135,12 +135,18 @@ pub async fn library_paste(app: AppHandle, path: String, options: Option<ImportO
         Err(code) => return outcome_failure(code),
     };
     let compress = options.and_then(|value| value.compress).unwrap_or(false);
-    paste_image(&app, &guard.root, &guard.target, compress)
+    tauri::async_runtime::spawn_blocking(move || {
+        paste_image(&app, &guard.root, &guard.target, compress)
+    })
+    .await
+    .unwrap_or_else(|_| outcome_failure("failed"))
 }
 
 #[tauri::command]
 pub async fn library_paste_preview() -> PastePreview {
-    preview_paste()
+    tauri::async_runtime::spawn_blocking(preview_paste)
+        .await
+        .unwrap_or_else(|_| PastePreview { ok: false, code: Some("failed".into()), size: None })
 }
 
 #[tauri::command]
@@ -167,7 +173,11 @@ pub async fn library_upload(
         return outcome_failure("outside-root");
     };
     let compress = options.and_then(|value| value.compress).unwrap_or(false);
-    import_images(&app, &guard.root, &guard.target, &sources, compress)
+    tauri::async_runtime::spawn_blocking(move || {
+        import_images(&app, &guard.root, &guard.target, &sources, compress)
+    })
+    .await
+    .unwrap_or_else(|_| outcome_failure("failed"))
 }
 
 #[tauri::command]

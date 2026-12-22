@@ -22,7 +22,7 @@ export default function GeneralSection() {
         hint="界面设置、看板统计与贴文都存在这里；升级或换机时拷走这个文件夹就能带上全部使用现场。它与图像、知识仓库的目录无关。"
         last
       >
-        <span class="max-w-[260px] truncate text-[12px] leading-4 text-muted-foreground" title={dir()}>
+        <span class="max-w-[260px] truncate text-[14px] leading-4 text-muted-foreground" title={dir()}>
           {dir()}
         </span>
         <Button
@@ -33,7 +33,7 @@ export default function GeneralSection() {
           aria-label="打开数据目录"
           onClick={() => void bridge.system.openDataDir()}
         >
-          <FolderOpen class="size-3.5" strokeWidth={1.9} />
+          <FolderOpen class="size-[18px]" strokeWidth={1.9} />
         </Button>
       </SettingsRow>
     </SettingsGroup>

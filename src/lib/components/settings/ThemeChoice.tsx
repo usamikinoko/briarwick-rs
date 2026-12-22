@@ -16,12 +16,12 @@ export default function ThemeChoice() {
     >
       <Show
         when={dark()}
-        fallback={<Moon class="absolute right-1 top-1/2 size-2.5 -translate-y-1/2 text-muted-foreground" strokeWidth={2} />}
+        fallback={<Moon class="absolute right-1 top-1/2 size-3 -translate-y-1/2 text-muted-foreground" strokeWidth={2} />}
       >
-        <Sun class="absolute left-1 top-1/2 size-2.5 -translate-y-1/2 text-primary-foreground/80" strokeWidth={2} />
+        <Sun class="absolute left-1 top-1/2 size-3 -translate-y-1/2 text-primary-foreground/80" strokeWidth={2} />
       </Show>
       <span
-        class={`absolute left-1 top-1/2 size-3 -translate-y-1/2 rounded-[2px] shadow-sm transition-transform ${dark() ? 'translate-x-3 bg-primary-foreground' : 'translate-x-0 bg-foreground/50'}`}
+        class={`absolute left-1 top-1/2 size-4 -translate-y-1/2 rounded-[2px] shadow-sm transition-transform ${dark() ? 'translate-x-3 bg-primary-foreground' : 'translate-x-0 bg-foreground/50'}`}
       />
     </button>
   )

@@ -1,73 +1,14 @@
-// 知识仓库编辑区的两块界面：顶部工具栏与悬浮目录。
-//
-// 颜色全部取自 app.css 的设计令牌，与编辑器骨架（editor.scss）、正文样式
-// （markdown.scss）分开维护；这里只管「界面」这层，不碰正文排版。
-
 .note-toolbar {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 12px;
+  position: relative;
+  display: flex;
   flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
   height: 40px;
   padding: 0 12px;
-  border-bottom: 1px solid hsl(var(--line) / 0.55);
+  border-bottom: 1px solid rgb(var(--line) / 0.55);
 }
 
-// ── 左侧：面包屑 ──────────────────────────────────────────────────────
-// 不可点击，只是「我在仓库的哪个位置」的坐标；目录段可被压缩省略，
-// 文件名固定不缩，长路径下优先保住当前文件的名字。
-.note-crumb {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 4px;
-  overflow: hidden;
-  font-size: 12px;
-  line-height: 1;
-  color: hsl(var(--muted-foreground));
-
-  svg {
-    flex: none;
-  }
-}
-
-.note-crumb__icon {
-  width: 14px;
-  height: 14px;
-  margin-right: 4px;
-  color: hsl(var(--muted-foreground));
-}
-
-.note-crumb__sep {
-  width: 12px;
-  height: 12px;
-  color: hsl(var(--muted-foreground) / 0.35);
-}
-
-.note-crumb svg {
-  stroke-width: 2;
-}
-
-.note-crumb__part {
-  min-width: 0;
-  max-width: 148px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.note-crumb__file {
-  flex: none;
-  max-width: 260px;
-  overflow: hidden;
-  color: hsl(var(--foreground));
-  font-weight: 500;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-// ── 中部：格式化按钮 ──────────────────────────────────────────────────
 .note-tools {
   display: flex;
   align-items: center;
@@ -78,7 +19,7 @@
   width: 1px;
   height: 16px;
   margin: 0 4px;
-  background: hsl(var(--line) / 0.5);
+  background: rgb(var(--line) / 0.5);
 }
 
 .note-tool {
@@ -88,20 +29,19 @@
   width: 28px;
   height: 28px;
   border-radius: 4px;
-  color: hsl(var(--muted-foreground));
+  color: rgb(var(--muted-foreground));
   transition:
     background-color 140ms ease,
     color 140ms ease,
     transform 140ms ease;
 
-
   &:hover:not(:disabled) {
-    background: hsl(var(--accent));
-    color: hsl(var(--foreground));
+    background: rgb(var(--accent));
+    color: rgb(var(--foreground));
   }
 
   &:active:not(:disabled) {
-    background: hsl(var(--accent) / 0.8);
+    background: rgb(var(--accent) / 0.8);
   }
 
   &:disabled {
@@ -109,38 +49,31 @@
     opacity: 0.35;
   }
 
-  // 键盘走到这里时给一圈提示：工具栏不在编辑区里，光靠光标位置看不出焦点
   &:focus-visible {
-    outline: 2px solid hsl(var(--ring) / 0.45);
+    outline: 2px solid rgb(var(--ring) / 0.45);
     outline-offset: 1px;
   }
 
-  // 选区已经带有这个语法：底色点亮，图标也换成主题色
   &[data-active='true'] {
-    background: hsl(var(--accent));
-    color: hsl(var(--foreground));
+    background: rgb(var(--accent));
+    color: rgb(var(--foreground));
   }
 
-  // 图标统一成同一套：16px 方框、一笔 2.2（按 24 视图缩到 16px 约 1.47px）。
-  // 之前每颗按观感各补 1.8–2.4，摆在一起反而粗细不一致。
   svg {
-    width: 15px;
-    height: 15px;
+    width: 17px;
+    height: 17px;
     stroke-width: 2.1;
   }
 }
 
-// 用字母做图标的按钮：字号与字重按 2.2 的线宽配，视觉重量和 svg 图标齐平
 .note-tool__glyph {
-  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
-  font-size: 12px;
+  font-family: 'Inter', 'Briarwick Sans', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.01em;
 }
 
-// 高亮按钮：字母 A 落在按钮正中，色条压在下边的留白里。
-// 之前用 flex 列排版，A 被色条挤得整体偏高，看着不在中间。
 .note-tool--mark .note-tool__glyph {
   transform: translateY(-1px);
 }
@@ -155,35 +88,34 @@
   transform: translateX(-50%);
 }
 
-// ── 右侧：模式与更多 ──────────────────────────────────────────────────
 .note-controls {
+  position: absolute;
+  top: 0;
+  right: 12px;
+  bottom: 0;
   display: flex;
   align-items: center;
-  justify-self: end;
   gap: 4px;
 }
 
-// ── 字数卡片 ──────────────────────────────────────────────────────────
-// 和悬浮目录同一套定位思路：绝对定位贴住右下角，不参与布局，开关它时正文
-// 一个像素都不位移。玻璃感取到 0.92，压住正文最后一两行也不至于糊成一片。
 .note-stats {
   position: absolute;
   right: 12px;
   bottom: 12px;
   z-index: 6;
   display: flex;
-  height: 28px;
+  height: 30px;
   align-items: center;
   gap: 12px;
   padding: 0 10px;
-  border: 1px solid hsl(var(--line-strong));
+  border: 1px solid rgb(var(--line-strong));
   border-radius: 4px;
-  background: hsl(var(--surface-raised));
+  background: rgb(var(--surface-raised));
   box-shadow:
-    0 4px 12px -6px hsl(0 0% 0% / 0.22),
-    0 1px 2px hsl(0 0% 0% / 0.06);
-  color: hsl(var(--muted-foreground));
-  font-size: 12px;
+    0 4px 12px -6px rgb(0 0 0 / 0.22),
+    0 1px 2px rgb(0 0 0 / 0.06);
+  color: rgb(var(--muted-foreground));
+  font-size: 14px;
   line-height: 1;
   pointer-events: none;
 }
@@ -195,8 +127,8 @@
   font-variant-numeric: tabular-nums;
 
   b {
-    color: hsl(var(--foreground));
-    font-size: 12px;
+    color: rgb(var(--foreground));
+    font-size: 14px;
     font-weight: 600;
   }
 }
@@ -208,17 +140,17 @@
   z-index: 5;
   display: flex;
   flex-direction: column;
-  width: 52px;
+  width: 56px;
   max-width: calc(100% - 24px);
   max-height: min(54%, calc(100% - 112px));
   overflow: hidden;
   padding: 5px;
-  border: 1px solid hsl(var(--line-strong));
+  border: 1px solid rgb(var(--line-strong));
   border-radius: 4px;
-  background: hsl(var(--surface-raised));
+  background: rgb(var(--surface-raised));
   box-shadow:
-    0 6px 16px -8px hsl(0 0% 0% / 0.24),
-    0 1px 2px hsl(0 0% 0% / 0.06);
+    0 6px 16px -8px rgb(0 0 0 / 0.24),
+    0 1px 2px rgb(0 0 0 / 0.06);
   transition:
     width 240ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 180ms ease,
@@ -226,10 +158,10 @@
 
   &:hover,
   &:focus-within {
-    width: 220px;
+    width: 232px;
     box-shadow:
-      0 12px 26px -10px hsl(0 0% 0% / 0.3),
-      0 2px 6px hsl(0 0% 0% / 0.08);
+      0 12px 26px -10px rgb(0 0 0 / 0.3),
+      0 2px 6px rgb(0 0 0 / 0.08);
   }
 }
 
@@ -239,17 +171,17 @@
   flex: none;
   align-items: center;
   gap: 6px;
-  height: 28px;
-  padding: 0 2px 4px;
-  color: hsl(var(--muted-foreground));
-  font-size: 12px;
+  height: 30px;
+  padding: 0 4px 4px;
+  color: rgb(var(--muted-foreground));
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.02em;
 }
 
 .note-outline__mark {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   flex: none;
   stroke-width: 2.1;
 }
@@ -262,41 +194,10 @@
   transition: opacity 140ms ease 80ms;
 }
 
-.note-outline__close {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  flex: none;
-  margin-left: auto;
-  border-radius: 4px;
-  color: hsl(var(--muted-foreground));
-  transition:
-    background-color 140ms ease,
-    color 140ms ease,
-    opacity 120ms ease;
-
-  &:hover {
-    background: hsl(var(--accent));
-    color: hsl(var(--foreground));
-  }
-
-  &:focus-visible {
-    outline: 2px solid hsl(var(--ring) / 0.45);
-    outline-offset: 1px;
-  }
-
-  svg {
-    width: 12px;
-    height: 12px;
-    stroke-width: 2.2;
-  }
-}
-
 .note-outline__empty {
   padding: 2px 4px;
-  color: hsl(var(--muted-foreground));
-  font-size: 12px;
+  color: rgb(var(--muted-foreground));
+  font-size: 14px;
   line-height: 1.5;
   transition: opacity 140ms ease 80ms;
 }
@@ -323,13 +224,13 @@
   display: flex;
   align-items: center;
   width: 100%;
-  height: 28px;
+  height: 30px;
   overflow: hidden;
   padding: 0 8px 0 calc(6px + (var(--level) - 1) * 12px);
   border-radius: 4px;
-  color: hsl(var(--muted-foreground));
-  font-size: 12px;
-  line-height: 18px;
+  color: rgb(var(--muted-foreground));
+  font-size: 14px;
+  line-height: 20px;
   text-align: left;
   transition:
     padding-left 220ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -350,18 +251,18 @@
   }
 
   &[data-level='1'] {
-    color: hsl(var(--foreground) / 0.86);
+    color: rgb(var(--foreground) / 0.86);
     font-weight: 500;
   }
 
   &:hover {
-    background: hsl(var(--accent) / 0.65);
-    color: hsl(var(--foreground));
+    background: rgb(var(--accent) / 0.65);
+    color: rgb(var(--foreground));
   }
 
   &[data-active='true'] {
-    background: hsl(var(--accent));
-    color: hsl(var(--foreground));
+    background: rgb(var(--accent));
+    color: rgb(var(--foreground));
     font-weight: 500;
   }
 }
@@ -394,7 +295,6 @@
 
     .note-outline__title,
     .note-outline__empty,
-    .note-outline__close,
     .note-outline__label {
       visibility: hidden;
       opacity: 0;
@@ -423,8 +323,7 @@
   .note-outline__item::before,
   .note-outline__title,
   .note-outline__empty,
-  .note-outline__label,
-  .note-outline__close {
+  .note-outline__label {
     transition: none;
   }
 }

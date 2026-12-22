@@ -3,7 +3,7 @@ export function ProgressBar(props: { value?: number; label?: string }) {
 
   return (
     <div class="flex w-44 flex-col gap-2">
-      <div class="flex items-center justify-between gap-3 text-[11px] tabular-nums text-muted-foreground">
+      <div class="flex items-center justify-between gap-3 text-[14px] tabular-nums text-muted-foreground">
         <span class="truncate">{props.label ?? '正在处理'}</span>
         <span class="shrink-0">{percent()}%</span>
       </div>

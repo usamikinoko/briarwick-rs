@@ -75,7 +75,7 @@ export default function ConvertStage(props: { session: ConvertSession }) {
       <Show when={!picture()}>
         <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2">
           <ImagePlus class="size-8 text-muted-foreground/25" strokeWidth={1.4} />
-          <p class="text-[13px] text-muted-foreground/70">还没有图像</p>
+          <p class="text-[14px] text-muted-foreground/70">还没有图像</p>
         </div>
       </Show>
 

@@ -2,7 +2,7 @@
 
 .titlebar {
   -webkit-app-region: drag;
-  background-color: hsl(var(--background));
+  background-color: rgb(var(--background));
 
   :is(button, a, input, select, textarea, [role='menu'], [data-no-drag]) {
     -webkit-app-region: no-drag;
@@ -14,14 +14,14 @@
   flex-shrink: 0;
   overflow: hidden;
   border-radius: 4px;
-  box-shadow: 0 0 0 1px hsl(var(--line)), 0 1px 2px hsl(0 0% 40% / 0.12);
+  box-shadow: 0 0 0 1px rgb(var(--line)), 0 1px 2px hsl(0 0% 40% / 0.12);
 }
 
 .titlebar__divider {
   width: 1px;
   height: 12px;
   margin-inline: 4px;
-  background-color: hsl(var(--line));
+  background-color: rgb(var(--line));
 }
 
 .win-control {
@@ -30,43 +30,43 @@
   width: 32px;
   height: 32px;
   border-radius: 4px;
-  color: hsl(var(--muted-foreground));
+  color: rgb(var(--muted-foreground));
   transition:
     color motion.$duration-quick ease,
     background-color motion.$duration-quick ease;
 
   &:hover {
-    color: hsl(var(--foreground));
-    background-color: hsl(var(--accent));
+    color: rgb(var(--foreground));
+    background-color: rgb(var(--accent));
   }
 
   &:active {
-    background-color: hsl(var(--accent) / 0.8);
+    background-color: rgb(var(--accent) / 0.8);
   }
 
   &:focus-visible {
-    outline: 2px solid hsl(var(--ring) / 0.5);
+    outline: 2px solid rgb(var(--ring) / 0.5);
     outline-offset: -2px;
   }
 
   &--close:hover {
-    color: hsl(var(--destructive-foreground));
-    background-color: hsl(var(--destructive));
+    color: rgb(var(--destructive-foreground));
+    background-color: rgb(var(--destructive));
   }
 
   &--close:active {
-    color: hsl(var(--destructive-foreground));
-    background-color: hsl(var(--destructive) / 0.9);
+    color: rgb(var(--destructive-foreground));
+    background-color: rgb(var(--destructive) / 0.9);
   }
 
   &--close:focus-visible {
-    outline-color: hsl(var(--destructive) / 0.5);
+    outline-color: rgb(var(--destructive) / 0.5);
   }
 }
 
 .statusbar {
-  background-color: hsl(var(--surface));
-  border-top: 1px solid hsl(var(--line));
+  background-color: rgb(var(--surface));
+  border-top: 1px solid rgb(var(--line));
 }
 
 .bw-tip {
@@ -75,11 +75,11 @@
   max-width: 260px;
   padding: 4px 8px;
   border-radius: 4px;
-  background-color: hsl(var(--tip) / 0.97);
-  box-shadow: 0 4px 10px -4px hsl(0 0% 0% / 0.18), 0 0 0 1px hsl(var(--tip) / 0.9);
-  color: hsl(var(--tip-foreground));
-  font-size: 12px;
-  line-height: 16px;
+  background-color: rgb(var(--tip) / 0.97);
+  box-shadow: 0 4px 10px -4px hsl(0 0% 0% / 0.18), 0 0 0 1px rgb(var(--tip) / 0.9);
+  color: rgb(var(--tip-foreground));
+  font-size: 14px;
+  line-height: 20px;
   text-align: center;
   pointer-events: none;
   opacity: 0;
@@ -102,7 +102,7 @@
 
     &::after {
       top: 100%;
-      border-top-color: hsl(var(--tip) / 0.97);
+      border-top-color: rgb(var(--tip) / 0.97);
     }
   }
 
@@ -111,7 +111,7 @@
 
     &::after {
       bottom: 100%;
-      border-bottom-color: hsl(var(--tip) / 0.97);
+      border-bottom-color: rgb(var(--tip) / 0.97);
     }
   }
 
@@ -123,6 +123,6 @@
 
 html[data-theme='dark'] {
   .brand-mark {
-    box-shadow: 0 0 0 1px hsl(var(--line)), 0 1px 3px hsl(0 0% 0% / 0.45);
+    box-shadow: 0 0 0 1px rgb(var(--line)), 0 1px 3px hsl(0 0% 0% / 0.45);
   }
 }

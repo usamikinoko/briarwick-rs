@@ -10,7 +10,8 @@ const [progress, setProgress] = createSignal<SyncProgress | null>(null)
 const SUBJECT: Record<SyncScope, string> = {
   images: '图库资源目录',
   notes: '知识仓库目录',
-  journal: '日记仓库目录'
+  journal: '日记仓库目录',
+  music: '音乐目录'
 }
 
 const ERROR_TEXT: Record<SyncErrorCode, string> = {

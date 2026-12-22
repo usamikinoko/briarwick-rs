@@ -188,7 +188,7 @@ export default function LibraryTree() {
           aria-level={depth + 2}
           tabindex="-1"
           class={cn(
-            'flex h-7 items-center gap-1 rounded-[4px] pr-2 text-[12px] transition-colors',
+            'flex h-7 items-center gap-1 rounded-[4px] pr-2 text-[14px] transition-colors',
             active()
               ? 'bg-accent font-medium text-foreground'
               : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground',
@@ -214,7 +214,7 @@ export default function LibraryTree() {
               onClick={() => void toggleExpand(folder.path)}
             >
               <ChevronRight
-                class={cn('size-3 transition-transform', open() && 'rotate-90')}
+                class={cn('size-[18px] transition-transform', open() && 'rotate-90')}
                 strokeWidth={2.2}
               />
             </button>
@@ -225,15 +225,15 @@ export default function LibraryTree() {
             onClick={() => void navigate(folder.path)}
             aria-current={active() ? 'page' : undefined}
           >
-            <Show when={open()} fallback={<Folder class="size-3.5 shrink-0" strokeWidth={1.9} />}>
-              <FolderOpen class="size-3.5 shrink-0" strokeWidth={1.9} />
+            <Show when={open()} fallback={<Folder class="size-[18px] shrink-0" strokeWidth={1.9} />}>
+              <FolderOpen class="size-[18px] shrink-0" strokeWidth={1.9} />
             </Show>
             <span class="truncate">{folder.name}</span>
           </button>
 
           <span
             class={cn(
-              'min-w-[20px] shrink-0 rounded-[4px] px-1.5 text-center text-[10px] leading-4 tabular-nums',
+              'min-w-[20px] shrink-0 rounded-[4px] px-1.5 text-center text-[14px] leading-4 tabular-nums',
               active()
                 ? 'bg-accent text-foreground'
                 : folder.imageCount > 0
@@ -263,10 +263,10 @@ export default function LibraryTree() {
           tooltip="新建目录"
           onClick={() => void createInside(library.currentPath || library.root)}
         >
-          <FolderPlus class="size-4" strokeWidth={1.9} />
+          <FolderPlus class="size-[18px]" strokeWidth={1.9} />
         </Button>
         <Button size="icon" class="text-muted-foreground" tooltip={library.sortLabel} onClick={() => cycleSort()}>
-          <ArrowUpDown class="size-4" strokeWidth={1.9} />
+          <ArrowUpDown class="size-[18px]" strokeWidth={1.9} />
         </Button>
         <Button
           size="icon"
@@ -276,9 +276,9 @@ export default function LibraryTree() {
         >
           <Show
             when={allOpen()}
-            fallback={<ChevronsUpDown class="size-4" strokeWidth={1.9} />}
+            fallback={<ChevronsUpDown class="size-[18px]" strokeWidth={1.9} />}
           >
-            <ChevronsDownUp class="size-4" strokeWidth={1.9} />
+            <ChevronsDownUp class="size-[18px]" strokeWidth={1.9} />
           </Show>
         </Button>
         <Button
@@ -288,19 +288,19 @@ export default function LibraryTree() {
           disabled={!library.root}
           onClick={() => (sync.running ? cancelSync() : void startSync())}
         >
-          <Show when={sync.running} fallback={<CloudUpload class="size-4" strokeWidth={1.9} />}>
-            <Square class="size-3.5" strokeWidth={2} />
+          <Show when={sync.running} fallback={<CloudUpload class="size-[18px]" strokeWidth={1.9} />}>
+            <Square class="size-[18px]" strokeWidth={2} />
           </Show>
         </Button>
         <Button size="icon" class="text-muted-foreground" tooltip="收起文件树" onClick={() => toggleTree()}>
-          <PanelLeftClose class="size-4" strokeWidth={1.9} />
+          <PanelLeftClose class="size-[18px]" strokeWidth={1.9} />
         </Button>
       </header>
 
       <div class="min-h-0 flex-1 overflow-y-auto px-2 py-2" role="tree" aria-label="目录树" tabindex="-1">
         <Show
           when={library.root}
-          fallback={<p class="px-2 py-3 text-[12px] text-muted-foreground">未设置图像资源目录</p>}
+          fallback={<p class="px-2 py-3 text-[14px] text-muted-foreground">未设置图像资源目录</p>}
         >
           <div
             role="treeitem"
@@ -309,7 +309,7 @@ export default function LibraryTree() {
             aria-level={1}
             tabindex="-1"
             class={cn(
-              'flex h-7 items-center gap-1 rounded-[4px] px-2 text-[12px] transition-colors',
+              'flex h-7 items-center gap-1 rounded-[4px] px-2 text-[14px] transition-colors',
               isActive(library.root)
                 ? 'bg-accent font-medium text-foreground'
                 : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground',
@@ -321,7 +321,7 @@ export default function LibraryTree() {
             onDrop={(event) => void drop(event, library.root)}
           >
             <span class="grid size-5 shrink-0 place-items-center">
-              <FolderOpen class="size-3.5" strokeWidth={1.9} />
+              <FolderOpen class="size-[18px]" strokeWidth={1.9} />
             </span>
             <button
               class="min-w-0 flex-1 truncate text-left"
@@ -332,7 +332,7 @@ export default function LibraryTree() {
             </button>
             <span
               class={cn(
-                'min-w-[22px] shrink-0 rounded-[4px] px-2 text-center text-[10px] leading-4 tabular-nums',
+                'min-w-[22px] shrink-0 rounded-[4px] px-2 text-center text-[14px] leading-4 tabular-nums',
                 isActive(library.root)
                   ? 'bg-accent text-foreground'
                   : 'bg-muted text-muted-foreground'

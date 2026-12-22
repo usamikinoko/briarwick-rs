@@ -21,7 +21,8 @@ export function SidebarNavItem(props: {
       <button
         type="button"
         class={cn(
-          'relative flex h-8 w-full shrink-0 items-center gap-2 overflow-hidden rounded-[4px] px-2 text-left text-[13px] outline-none',
+          'relative flex h-8 w-full shrink-0 items-center gap-2 overflow-hidden rounded-[4px] text-left text-[14px] outline-none',
+          props.collapsed ? 'justify-center px-0' : 'px-2',
           'transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.98]',
           'focus-visible:ring-2 focus-visible:ring-ring/40',
           props.active
@@ -37,12 +38,12 @@ export function SidebarNavItem(props: {
         <Show when={props.item.icon}>
           {(icon) => {
             const Icon = icon()
-            return <Icon class="size-4 shrink-0" strokeWidth={1.9} />
+            return <Icon class="size-[18px] shrink-0" strokeWidth={1.9} />
           }}
         </Show>
-        <span class="min-w-0 flex-1 truncate text-left transition-opacity duration-150 ease-out group-data-[state=collapsed]:opacity-0">
-          {props.item.label}
-        </span>
+        <Show when={!props.collapsed}>
+          <span class="min-w-0 flex-1 truncate text-left">{props.item.label}</span>
+        </Show>
       </button>
     </Tooltip>
   )

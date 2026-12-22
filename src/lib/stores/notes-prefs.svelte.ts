@@ -39,6 +39,9 @@ export const notesPrefs = {
   get editorStats(): boolean {
     return preference.editorStats
   },
+  toggleEditorStats(): void {
+    rememberUsage({ editorStats: !preference.editorStats })
+  },
   set editorStats(next: boolean) {
     rememberUsage({ editorStats: next })
   },

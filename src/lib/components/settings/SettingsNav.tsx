@@ -15,7 +15,7 @@ export default function SettingsNav() {
             <button
               type="button"
               class={cn(
-                'flex h-7 w-full items-center gap-2 rounded-[4px] px-2.5 text-left text-[12px] outline-none transition-colors',
+                'flex h-7 w-full items-center gap-2 rounded-[4px] px-2.5 text-left text-[14px] outline-none transition-colors',
                 'focus-visible:ring-2 focus-visible:ring-ring/30',
                 active() === section.id
                   ? 'bg-accent font-medium text-foreground'
@@ -24,7 +24,7 @@ export default function SettingsNav() {
               aria-current={active() === section.id ? 'true' : undefined}
               onClick={() => rememberUsage({ settingsSection: section.id })}
             >
-              <Dynamic component={section.icon} class="size-4 shrink-0" strokeWidth={1.9} />
+              <Dynamic component={section.icon} class="size-[18px] shrink-0" strokeWidth={1.9} />
               <span class="truncate">{section.label}</span>
             </button>
           )}

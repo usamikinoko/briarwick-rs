@@ -187,21 +187,21 @@ export default function ImageViewer() {
 
             <div class="flex shrink-0 flex-col gap-2 border-t border-line bg-surface px-4 py-2">
               <div class="flex items-center gap-3">
-                <p class="min-w-0 flex-1 truncate text-[13px] font-medium text-foreground">{current().name}</p>
-                <span class="shrink-0 font-mono text-[12px] tabular-nums text-muted-foreground">
+                <p class="min-w-0 flex-1 truncate text-[14px] font-medium text-foreground">{current().name}</p>
+                <span class="shrink-0 font-mono text-[14px] tabular-nums text-muted-foreground">
                   {formatFileSize(current().size)}
                 </span>
               </div>
 
               <div class="flex items-center gap-2">
                 <Button variant="outline" size="icon" tooltip="打开图片位置" onClick={() => void revealInFolder()}>
-                  <FolderOpen class="size-3.5" strokeWidth={1.9} />
+                  <FolderOpen class="size-[18px]" strokeWidth={1.9} />
                 </Button>
                 <Button variant="outline" size="icon" tooltip="复制图像" onClick={() => void copy()}>
-                  <Copy class="size-3.5" strokeWidth={1.9} />
+                  <Copy class="size-[18px]" strokeWidth={1.9} />
                 </Button>
                 <Button variant="outline" size="icon" tooltip="图像复位" onClick={reset}>
-                  <RotateCcw class="size-3.5" strokeWidth={1.9} />
+                  <RotateCcw class="size-[18px]" strokeWidth={1.9} />
                 </Button>
 
                 <div class="ml-auto flex items-center gap-2">
@@ -233,7 +233,7 @@ export default function ImageViewer() {
                   >
                     +
                   </button>
-                  <span class="w-10 shrink-0 text-right font-mono text-[11px] tabular-nums text-muted-foreground">
+                  <span class="w-10 shrink-0 text-right font-mono text-[14px] tabular-nums text-muted-foreground">
                     {scalePercent()}%
                   </span>
                 </div>

@@ -7,7 +7,7 @@ import type { TooltipOptions, TooltipPlacement } from './tooltip'
 export const buttonVariants = tv({
   base: [
     'inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[4px] outline-none',
-    'gap-1.5 text-[13px] font-medium leading-4 transition-[background-color,color,border-color,transform,opacity] duration-150 ease-out active:scale-[0.96]',
+    'gap-1.5 text-[14px] font-medium leading-4 transition-[background-color,color,border-color,transform,opacity] duration-150 ease-out active:scale-[0.96]',
     'focus-visible:ring-2 focus-visible:ring-ring/40',
     'disabled:pointer-events-none disabled:opacity-50',
     '[&_svg]:pointer-events-none [&_svg]:shrink-0'
@@ -74,7 +74,7 @@ export function Button(props: ButtonProps) {
         </KTooltip.Trigger>
         <KTooltip.Portal>
           <KTooltip.Content
-            class="bw-tooltip-in z-[90] max-w-[260px] rounded-[4px] bg-tip px-2 py-1 text-[12px] leading-4 text-tip-foreground shadow-floating outline-none"
+            class="bw-tooltip-in z-[90] max-w-[260px] rounded-[4px] bg-tip px-2 py-1 text-[14px] leading-4 text-tip-foreground shadow-floating outline-none"
             style={{ 'transform-origin': 'var(--kb-popper-content-transform-origin)' }}
           >
             {typeof local.tooltip === 'string' ? local.tooltip : local.tooltip?.label}

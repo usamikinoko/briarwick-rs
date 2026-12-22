@@ -45,7 +45,7 @@ export default function ConvertPanel(props: { session: ConvertSession }) {
             disabled={props.session.busy}
             onClick={() => picker?.click()}
           >
-            <Upload class="size-3.5" strokeWidth={1.9} />
+            <Upload class="size-[18px]" strokeWidth={1.9} />
             上传
           </Button>
           <Button
@@ -55,7 +55,7 @@ export default function ConvertPanel(props: { session: ConvertSession }) {
             disabled={props.session.busy}
             onClick={() => void props.session.paste()}
           >
-            <ClipboardPaste class="size-3.5" strokeWidth={1.9} />
+            <ClipboardPaste class="size-[18px]" strokeWidth={1.9} />
             粘贴
           </Button>
         </div>

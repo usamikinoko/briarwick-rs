@@ -4,7 +4,7 @@ import { bridge } from '$lib/bridge'
 import { appConfig, saveAppConfig } from '$lib/stores/app-config.svelte'
 
 export type SaveState = 'idle' | 'saving' | 'saved' | 'error'
-export type SyncTarget = 'image' | 'notes' | 'journal'
+export type SyncTarget = 'image' | 'notes' | 'journal' | 'music'
 
 function normalize(path: string): string {
   return path.trim().replace(/[\\/]+$/, '').toLowerCase()
@@ -21,11 +21,13 @@ function signature(sync: CosSyncConfig): string {
 const [draftImageRoot, setDraftImageRoot] = createSignal('')
 const [draftNotesRoot, setDraftNotesRoot] = createSignal('')
 const [draftJournalRoot, setDraftJournalRoot] = createSignal('')
+const [draftMusicRoot, setDraftMusicRoot] = createSignal('')
 const [draftMaxUpload, setDraftMaxUpload] = createSignal(2 * 1024 * 1024)
 const [draftDownloadDir, setDraftDownloadDir] = createSignal('')
 const [draftImageSync, setDraftImageSync] = createSignal<CosSyncConfig>({ ...appConfig.imageSync })
 const [draftNotesSync, setDraftNotesSync] = createSignal<CosSyncConfig>({ ...appConfig.notesSync })
 const [draftJournalSync, setDraftJournalSync] = createSignal<CosSyncConfig>({ ...appConfig.journalSync })
+const [draftMusicSync, setDraftMusicSync] = createSignal<CosSyncConfig>({ ...appConfig.musicSync })
 const [state, setState] = createSignal<SaveState>('idle')
 
 export const settingsDraft = {
@@ -37,6 +39,9 @@ export const settingsDraft = {
   },
   get journalRoot(): string {
     return draftJournalRoot()
+  },
+  get musicRoot(): string {
+    return draftMusicRoot()
   },
   get maxUploadBytes(): number {
     return draftMaxUpload()
@@ -53,16 +58,21 @@ export const settingsDraft = {
   get journalSync(): CosSyncConfig {
     return draftJournalSync()
   },
+  get musicSync(): CosSyncConfig {
+    return draftMusicSync()
+  },
   get dirty(): boolean {
     return (
       normalize(draftImageRoot()) !== normalize(appConfig.imageRoot) ||
       normalize(draftNotesRoot()) !== normalize(appConfig.notesRoot) ||
       normalize(draftJournalRoot()) !== normalize(appConfig.journalRoot) ||
+      normalize(draftMusicRoot()) !== normalize(appConfig.musicRoot) ||
       draftMaxUpload() !== appConfig.maxUploadBytes ||
       normalize(draftDownloadDir()) !== normalize(appConfig.imagingDownloadDir) ||
       signature(draftImageSync()) !== signature(appConfig.imageSync) ||
       signature(draftNotesSync()) !== signature(appConfig.notesSync) ||
-      signature(draftJournalSync()) !== signature(appConfig.journalSync)
+      signature(draftJournalSync()) !== signature(appConfig.journalSync) ||
+      signature(draftMusicSync()) !== signature(appConfig.musicSync)
     )
   },
   get state(): SaveState {
@@ -74,11 +84,13 @@ export function resetDraft(): void {
   setDraftImageRoot(appConfig.imageRoot)
   setDraftNotesRoot(appConfig.notesRoot)
   setDraftJournalRoot(appConfig.journalRoot)
+  setDraftMusicRoot(appConfig.musicRoot)
   setDraftMaxUpload(appConfig.maxUploadBytes)
   setDraftDownloadDir(appConfig.imagingDownloadDir)
   setDraftImageSync({ ...appConfig.imageSync })
   setDraftNotesSync({ ...appConfig.notesSync })
   setDraftJournalSync({ ...appConfig.journalSync })
+  setDraftMusicSync({ ...appConfig.musicSync })
   setState('idle')
 }
 
@@ -94,6 +106,11 @@ export function setNotesRoot(path: string): void {
 
 export function setJournalRoot(path: string): void {
   setDraftJournalRoot(path)
+  setState('idle')
+}
+
+export function setMusicRoot(path: string): void {
+  setDraftMusicRoot(path)
   setState('idle')
 }
 
@@ -115,6 +132,7 @@ export function setSyncField<K extends keyof CosSyncConfig>(
 ): void {
   if (target === 'notes') setDraftNotesSync((current) => ({ ...current, [key]: value }))
   else if (target === 'journal') setDraftJournalSync((current) => ({ ...current, [key]: value }))
+  else if (target === 'music') setDraftMusicSync((current) => ({ ...current, [key]: value }))
   else setDraftImageSync((current) => ({ ...current, [key]: value }))
   setState('idle')
 }
@@ -146,6 +164,10 @@ export async function pickJournalRoot(): Promise<void> {
   await pickInto('选择日记仓库目录', setJournalRoot)
 }
 
+export async function pickMusicRoot(): Promise<void> {
+  await pickInto('选择音乐目录', setMusicRoot)
+}
+
 export async function pickDownloadDir(): Promise<void> {
   await pickInto('选择成品输出目录', setDownloadDir)
 }
@@ -173,7 +195,8 @@ export async function commitDraft(): Promise<boolean> {
       },
       imaging: { downloadDir: draftDownloadDir().trim() },
       notes: { rootDir: draftNotesRoot().trim(), sync: trimmed(draftNotesSync()) },
-      journal: { rootDir: draftJournalRoot().trim(), sync: trimmed(draftJournalSync()) }
+      journal: { rootDir: draftJournalRoot().trim(), sync: trimmed(draftJournalSync()) },
+      music: { rootDir: draftMusicRoot().trim(), sync: trimmed(draftMusicSync()) }
     })
     resetDraft()
     setState('saved')
