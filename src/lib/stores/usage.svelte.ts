@@ -27,6 +27,7 @@ const FALLBACK: UsageState = {
   notesFontSize: EDITOR_FONT.default,
   journalFontSize: EDITOR_FONT.default,
   musicFade: false,
+  musicVolume: 100,
   outline: true,
   lineNumbers: true,
   blankLineHeight: false,
@@ -87,6 +88,9 @@ export const preference = {
   },
   get musicFade(): boolean {
     return state.musicFade
+  },
+  get musicVolume(): number {
+    return state.musicVolume
   },
   get notesFontSize(): number {
     return state.notesFontSize

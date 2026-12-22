@@ -225,7 +225,7 @@ export interface UsageState {
   readonly sidebarCollapsed: boolean
   /** 图像管理里最后停留的目录；为空表示回到根目录。 */
   readonly imageDir: string
-  /** 图库卡片的尺寸档位，0 最小、4 最大。 */
+  /** 图库卡片的尺寸档位，2 最小（7 列）、5 最大（4 列）。 */
   readonly cardSize: number
   /** 图库的排列方式，下次进来沿用。 */
   readonly sort: LibrarySort
@@ -243,6 +243,8 @@ export interface UsageState {
   readonly journalFontSize: number
   /** 音乐播放：音乐结尾 3 秒是否淡出。 */
   readonly musicFade: boolean
+  /** 音乐播放：音量，0 到 100。 */
+  readonly musicVolume: number
   /** 知识仓库：悬浮目录是否展开。 */
   readonly outline: boolean
   /** 知识仓库：是否显示行号。 */

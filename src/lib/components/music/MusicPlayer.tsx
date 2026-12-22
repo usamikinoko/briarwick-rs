@@ -6,7 +6,10 @@ import {
   RotateCcw,
   RotateCw,
   SkipBack,
-  SkipForward
+  SkipForward,
+  Volume1,
+  Volume2,
+  VolumeX
 } from 'lucide-solid'
 import { createMemo, For, Show } from 'solid-js'
 import { Dynamic } from 'solid-js/web'
@@ -18,11 +21,13 @@ import { MODE_ICONS, MODE_LABELS } from './mode'
 
 export default function MusicPlayer() {
   const playlistSize = createMemo(() => music.playlistOf(music.current).length)
+  const volumeIcon = () =>
+    music.volume <= 0 ? VolumeX : music.volume < 50 ? Volume1 : Volume2
 
   return (
     <div class="flex min-h-0 flex-1 flex-col overflow-hidden">
       <div class="mx-auto flex h-full w-full max-w-[720px] flex-col items-center justify-center gap-6 px-8 py-8">
-        <div class="grid size-44 shrink-0 place-items-center rounded-full border border-line bg-accent/70 shadow-floating">
+        <div class="mx-auto grid size-44 shrink-0 place-items-center rounded-full border border-line bg-accent/70 shadow-floating">
           <div
             class="grid size-36 animate-spin place-items-center rounded-full bg-surface shadow-soft motion-reduce:animate-none"
             style={{ 'animation-duration': '18s', 'animation-play-state': music.playing ? 'running' : 'paused' }}
@@ -36,7 +41,7 @@ export default function MusicPlayer() {
           </div>
         </div>
 
-        <div class="w-full text-center">
+        <div class="mx-auto w-full text-center">
           <p class="truncate text-[20px] font-semibold leading-7 text-foreground">
             {music.current?.name ?? '未在播放'}
           </p>
@@ -47,7 +52,7 @@ export default function MusicPlayer() {
           </p>
         </div>
 
-        <div class="flex w-full items-center gap-4">
+        <div class="mx-auto flex w-full items-center gap-4">
           <span class="w-14 shrink-0 text-right text-[13px] tabular-nums leading-5 text-muted-foreground">
             {formatTime(music.time)}
           </span>
@@ -67,7 +72,7 @@ export default function MusicPlayer() {
           </span>
         </div>
 
-        <div class="flex items-center justify-center gap-2.5">
+        <div class="mx-auto flex items-center justify-center gap-2.5">
           <Button
             variant="ghost"
             size="icon"
@@ -127,7 +132,7 @@ export default function MusicPlayer() {
           </Button>
         </div>
 
-        <div class="flex items-center gap-1 rounded-[4px] bg-muted/60 p-1.5" role="group" aria-label="播放倍速">
+        <div class="mx-auto flex items-center gap-1 rounded-[4px] bg-muted/60 p-1.5" role="group" aria-label="播放倍速">
           <For each={PLAYBACK_SPEEDS}>
             {(rate) => (
               <button
@@ -145,6 +150,31 @@ export default function MusicPlayer() {
               </button>
             )}
           </For>
+        </div>
+
+        <div class="mx-auto flex w-full max-w-[360px] items-center gap-3">
+          <Button
+            variant="ghost"
+            size="icon"
+            class="text-muted-foreground"
+            tooltip={music.volume === 0 ? '恢复音量' : '静音'}
+            onClick={() => music.toggleMute()}
+          >
+            <Dynamic component={volumeIcon()} class="size-[18px]" strokeWidth={1.9} />
+          </Button>
+          <input
+            type="range"
+            class="min-w-0 flex-1"
+            min="0"
+            max="100"
+            step="1"
+            value={music.volume}
+            aria-label="音量"
+            onInput={(event) => music.setVolume(Number(event.currentTarget.value))}
+          />
+          <span class="w-9 shrink-0 text-right text-[13px] tabular-nums leading-5 text-muted-foreground">
+            {music.volume}
+          </span>
         </div>
       </div>
     </div>

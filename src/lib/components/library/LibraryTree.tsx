@@ -233,7 +233,7 @@ export default function LibraryTree() {
 
           <span
             class={cn(
-              'min-w-[24px] shrink-0 rounded-[4px] px-1.5 text-center text-[13px] leading-5 tabular-nums',
+              'min-w-[22px] shrink-0 rounded-[4px] px-1.5 text-center text-[12px] leading-5 tabular-nums',
               active()
                 ? 'bg-accent text-foreground'
                 : folder.imageCount > 0
@@ -297,7 +297,7 @@ export default function LibraryTree() {
         </Button>
       </header>
 
-      <div class="min-h-0 flex-1 space-y-0.5 overflow-y-auto px-2.5 py-2.5" role="tree" aria-label="目录树" tabindex="-1">
+      <div class="min-h-0 flex-1 space-y-0.5 overflow-y-auto p-2" role="tree" aria-label="目录树" tabindex="-1">
         <Show
           when={library.root}
           fallback={<p class="px-2 py-3 text-[13px] text-muted-foreground">未设置图像资源目录</p>}
@@ -332,7 +332,7 @@ export default function LibraryTree() {
             </button>
             <span
               class={cn(
-                'min-w-[24px] shrink-0 rounded-[4px] px-2 text-center text-[13px] leading-5 tabular-nums',
+                'min-w-[22px] shrink-0 rounded-[4px] px-2 text-center text-[12px] leading-5 tabular-nums',
                 isActive(library.root)
                   ? 'bg-accent text-foreground'
                   : 'bg-muted text-muted-foreground'

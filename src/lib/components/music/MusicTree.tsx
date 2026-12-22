@@ -293,7 +293,7 @@ export default function MusicTree() {
           </button>
 
           <Show when={isFolder && (node.tracks ?? 0) > 0}>
-            <span class="shrink-0 pl-1 text-[13px] tabular-nums text-muted-foreground/60">
+            <span class="shrink-0 pl-1 text-[12px] leading-5 tabular-nums text-muted-foreground/60">
               {node.tracks}
             </span>
           </Show>
@@ -377,7 +377,7 @@ export default function MusicTree() {
       </header>
 
       <div
-        class="bw-no-scrollbar min-h-0 flex-1 space-y-0.5 overflow-y-auto px-2.5 py-2.5"
+        class="bw-no-scrollbar min-h-0 flex-1 space-y-0.5 overflow-y-auto p-2"
         data-no-overlay-scroll="true"
         role="tree"
         aria-label="音乐文件树"

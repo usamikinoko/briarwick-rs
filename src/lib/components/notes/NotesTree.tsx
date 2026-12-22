@@ -311,7 +311,7 @@ export default function NotesTree(props: { store: NotesStore }) {
           </button>
 
           <Show when={notesPrefs.treeWords && node.words}>
-            <span class="shrink-0 pl-1 text-[13px] tabular-nums text-muted-foreground/45">
+            <span class="shrink-0 pl-1 text-[12px] leading-5 tabular-nums text-muted-foreground/45">
               {formatWords(node.words ?? 0)}
             </span>
           </Show>
@@ -399,7 +399,7 @@ export default function NotesTree(props: { store: NotesStore }) {
       </header>
 
       <div
-        class="bw-no-scrollbar min-h-0 flex-1 space-y-0.5 overflow-y-auto px-2.5 py-2.5"
+        class="bw-no-scrollbar min-h-0 flex-1 space-y-0.5 overflow-y-auto p-2"
         data-no-overlay-scroll="true"
         role="tree"
         aria-label={`${props.store.label}文件树`}

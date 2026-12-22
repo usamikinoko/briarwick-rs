@@ -33,6 +33,7 @@ pub struct UsageState {
     pub notes_font_size: i64,
     pub journal_font_size: i64,
     pub music_fade: bool,
+    pub music_volume: i64,
     pub outline: bool,
     pub line_numbers: bool,
     pub blank_line_height: bool,
@@ -71,6 +72,7 @@ impl Default for UsageState {
             notes_font_size: 14,
             journal_font_size: 14,
             music_fade: false,
+            music_volume: 100,
             outline: true,
             line_numbers: true,
             blank_line_height: false,
@@ -125,7 +127,7 @@ fn number_of(value: Option<&Value>) -> Option<f64> {
 
 fn card_size(value: Option<&Value>) -> i64 {
     match number_of(value) {
-        Some(parsed) if parsed.is_finite() => (parsed.round() as i64).clamp(0, 5),
+        Some(parsed) if parsed.is_finite() => (parsed.round() as i64).clamp(0, 5).max(2),
         _ => 2,
     }
 }
@@ -297,6 +299,7 @@ fn normalize(raw: &Value) -> UsageState {
         notes_font_size: clamp_value(get("notesFontSize"), 14, 12, 24),
         journal_font_size: clamp_value(get("journalFontSize"), 14, 12, 24),
         music_fade: bool_of(get("musicFade"), defaults.music_fade),
+        music_volume: clamp_value(get("musicVolume"), defaults.music_volume, 0, 100),
         outline: bool_of(get("outline"), defaults.outline),
         line_numbers: bool_of(get("lineNumbers"), defaults.line_numbers),
         blank_line_height: bool_of(get("blankLineHeight"), defaults.blank_line_height),

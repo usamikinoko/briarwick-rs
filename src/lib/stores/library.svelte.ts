@@ -26,7 +26,9 @@ export type LibraryPhase = 'idle' | 'loading' | 'ready' | 'error'
 export type { LibrarySort }
 
 const NOTICE_MS = 3000
-const CARD_COLUMNS = [9, 8, 7, 6, 5, 4] as const
+const CARD_COLUMNS = [7, 6, 5, 4] as const
+const CARD_MIN = 2
+const CARD_MAX = CARD_MIN + CARD_COLUMNS.length - 1
 const SORT_ORDER: readonly LibrarySort[] = ['name-asc', 'name-desc', 'count-asc', 'count-desc']
 const SORT_LABELS: Record<LibrarySort, string> = {
   'name-asc': '按名称正序',
@@ -49,6 +51,11 @@ const [children, setChildren] = createSignal<Record<string, readonly LibraryFold
 const [expanded, setExpanded] = createSignal<Record<string, boolean>>({})
 
 let token = 0
+
+function clampCardSize(value: number): number {
+  const rounded = Number.isFinite(value) ? Math.round(value) : CARD_MIN
+  return Math.min(Math.max(rounded, CARD_MIN), CARD_MAX)
+}
 
 function flash(message: string, tone: MessageTone = 'success'): void {
   pushMessage({ title: message, tone, duration: NOTICE_MS })
@@ -317,10 +324,10 @@ export const library = {
     return cardSize()
   },
   get columnTarget(): number {
-    return CARD_COLUMNS[cardSize()] ?? CARD_COLUMNS[2]
+    return CARD_COLUMNS[clampCardSize(cardSize()) - CARD_MIN] ?? CARD_COLUMNS[0]
   },
   get cardSizeLabel(): string {
-    return `卡片尺寸 ${cardSize() + 1}/${CARD_COLUMNS.length}`
+    return `卡片尺寸 ${clampCardSize(cardSize()) - CARD_MIN + 1}/${CARD_COLUMNS.length}`
   },
   get layout(): LibraryLayout {
     return layout()
@@ -395,7 +402,7 @@ export async function openLibrary(): Promise<void> {
     setRoot(configured)
     setSort(usage.sort)
     setLayout(usage.layout)
-    setCardSize(usage.cardSize)
+    setCardSize(clampCardSize(usage.cardSize))
 
     if (!configured) {
       setChildren({})
@@ -755,8 +762,10 @@ export function cycleSort(): void {
 }
 
 export function cycleCardSize(): void {
-  setCardSize((cardSize() + 1) % CARD_COLUMNS.length)
-  rememberUsage({ cardSize: cardSize() })
+  const current = clampCardSize(cardSize())
+  const next = current >= CARD_MAX ? CARD_MIN : current + 1
+  setCardSize(next)
+  rememberUsage({ cardSize: next })
 }
 
 export function toggleLayout(): void {

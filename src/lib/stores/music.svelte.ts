@@ -122,6 +122,7 @@ let mutating = false
 let audio: HTMLAudioElement | null = null
 let loadedPath = ''
 let fadeFrame = 0
+let mutedLevel = 100
 
 function flash(message: string, tone: MessageTone = 'success'): void {
   pushMessage({ title: message, tone, duration: NOTICE_MS })
@@ -182,32 +183,37 @@ function stopFade(): void {
   }
 }
 
+function baseVolume(): number {
+  return Math.max(0, Math.min(1, preference.musicVolume / 100))
+}
+
 function updateFade(): void {
   stopFade()
   const element = audio
   if (!element) return
   if (!preference.musicFade) {
-    element.volume = 1
+    element.volume = baseVolume()
     return
   }
   const total = duration()
   if (!Number.isFinite(total) || total <= 0) {
-    element.volume = 1
+    element.volume = baseVolume()
     return
   }
   const apply = (): boolean => {
     if (!audio) return false
+    const level = baseVolume()
     const length = duration()
     if (!preference.musicFade || !Number.isFinite(length) || length <= 0) {
-      audio.volume = 1
+      audio.volume = level
       return false
     }
     const remaining = length - audio.currentTime
     if (remaining > 3) {
-      audio.volume = 1
+      audio.volume = level
       return false
     }
-    audio.volume = Math.max(0, Math.min(1, remaining / 3))
+    audio.volume = level * Math.max(0, Math.min(1, remaining / 3))
     return remaining > 0 && !audio.paused
   }
   if (!apply()) return
@@ -223,7 +229,7 @@ function handleEnded(): void {
   const track = current()
   if (!track || !audio) return
   stopFade()
-  audio.volume = 1
+  audio.volume = baseVolume()
   if (mode() === 'single') {
     audio.currentTime = 0
     setCurrentTime(0)
@@ -258,6 +264,7 @@ function ensureAudio(): HTMLAudioElement {
   if (audio) return audio
   const element = new Audio()
   element.preload = 'metadata'
+  element.volume = baseVolume()
   element.addEventListener('loadedmetadata', () => {
     setDuration(Number.isFinite(element.duration) ? element.duration : 0)
     setLoading(false)
@@ -284,7 +291,7 @@ function ensureAudio(): HTMLAudioElement {
   element.addEventListener('ended', handleEnded)
   element.addEventListener('error', () => {
     stopFade()
-    element.volume = 1
+    element.volume = baseVolume()
     setPlaying(false)
     setLoading(false)
     if (current()) flash('无法播放这张音乐', 'error')
@@ -308,7 +315,7 @@ function startPlayback(): void {
   }
   if (loaded) {
     element.playbackRate = speed()
-    element.volume = 1
+    element.volume = baseVolume()
     stopFade()
     setLoading(true)
   }
@@ -336,7 +343,7 @@ function playTrack(path: string): void {
   const element = ensureAudio()
   element.pause()
   stopFade()
-  element.volume = 1
+  element.volume = baseVolume()
   element.src = musicMediaUrl(track.path)
   loadedPath = lowered(track.path)
   element.playbackRate = speed()
@@ -380,7 +387,7 @@ function nextTrack(auto = false): void {
   if (auto && mode() === 'single') {
     const element = ensureAudio()
     stopFade()
-    element.volume = 1
+    element.volume = baseVolume()
     element.currentTime = 0
     setCurrentTime(0)
     void element.play().catch(() => undefined)
@@ -438,6 +445,22 @@ function setSpeedRate(rate: number): void {
   ensureAudio().playbackRate = rate
 }
 
+function setVolumeLevel(next: number): void {
+  const value = Math.min(100, Math.max(0, Math.round(next)))
+  if (value > 0) mutedLevel = value
+  rememberUsage({ musicVolume: value })
+  updateFade()
+}
+
+function toggleMute(): void {
+  if (preference.musicVolume > 0) {
+    mutedLevel = preference.musicVolume
+    setVolumeLevel(0)
+    return
+  }
+  setVolumeLevel(mutedLevel > 0 ? mutedLevel : 100)
+}
+
 function cycleMode(): void {
   const index = PLAY_MODES.indexOf(mode())
   setMode(PLAY_MODES[(index + 1) % PLAY_MODES.length]!)
@@ -447,7 +470,7 @@ function stopPlayback(clear: boolean): void {
   const element = ensureAudio()
   element.pause()
   stopFade()
-  element.volume = 1
+  element.volume = baseVolume()
   if (clear) {
     element.removeAttribute('src')
     loadedPath = ''
@@ -729,6 +752,11 @@ export const music = {
     rememberUsage({ musicFade: next })
     updateFade()
   },
+  get volume(): number {
+    return preference.musicVolume
+  },
+  setVolume: setVolumeLevel,
+  toggleMute,
   childrenOf(node: MusicNode): MusicNode[] {
     return sortedNodes(node.children ?? [], sort())
   },
