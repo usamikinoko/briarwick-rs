@@ -51,7 +51,7 @@ export default function SyncSettings(props: {
     <>
       <Show when={title()}>
         <div class="border-y border-line bg-accent/60 px-4 py-2">
-          <span class="text-[14px] font-medium tracking-wide text-muted-foreground">
+          <span class="text-[13px] font-medium tracking-wide text-muted-foreground">
             {title()}
           </span>
         </div>

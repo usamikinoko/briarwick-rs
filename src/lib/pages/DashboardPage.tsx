@@ -16,6 +16,7 @@ import HeatmapGrid from '$lib/components/dashboard/HeatmapGrid'
 import SummaryCard from '$lib/components/dashboard/SummaryCard'
 import { formatCount, formatSigned, longestStreak } from '$lib/components/dashboard/heat'
 import { Button, buttonVariants } from '$lib/components/ui/button'
+import { PageHeader } from '$lib/components/ui/page-header'
 import { DropdownMenu } from '$lib/components/ui/dropdown-menu'
 import { Tooltip } from '$lib/components/ui/tooltip'
 import { dashboard, loadDashboard, recollect } from '$lib/stores/dashboard.svelte'
@@ -85,18 +86,17 @@ export default function DashboardPage() {
 
   return (
     <section class="flex min-h-0 flex-1 flex-col bg-surface" aria-label="全量看板">
-      <header class="flex h-11 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
-        <div class="flex min-w-0 items-center gap-2">
-          <LayoutDashboard class="size-[18px] shrink-0 text-muted-foreground" strokeWidth={1.9} />
-          <h1 class="shrink-0 text-base font-semibold leading-6 text-foreground">全量看板</h1>
-          <Show when={collectedAt() > 0}>
-            <span class="truncate text-[14px] leading-5 text-muted-foreground">
+      <PageHeader
+        icon={LayoutDashboard}
+        title="全量看板"
+        meta={
+          collectedAt() > 0 ? (
+            <span class="truncate text-[13px] leading-5 text-muted-foreground">
               上次统计 {formatStamp(collectedAt())}
             </span>
-          </Show>
-        </div>
-
-        <div class="flex shrink-0 items-center gap-2.5">
+          ) : undefined
+        }
+      >
           <Button
             variant="outline"
             size="icon"
@@ -137,8 +137,7 @@ export default function DashboardPage() {
               </For>
             </DropdownMenu.Content>
           </DropdownMenu.Root>
-        </div>
-      </header>
+      </PageHeader>
 
       <div class="min-h-0 flex-1 overflow-y-auto">
         <div
@@ -153,7 +152,7 @@ export default function DashboardPage() {
               <Show
                 when={ready()}
                 keyed
-                fallback={<p class="py-8 text-center text-[14px] text-muted-foreground">正在读取看板…</p>}
+                fallback={<p class="py-8 text-center text-[13px] text-muted-foreground">正在读取看板…</p>}
               >
                 {(info) => (
                   <Show
@@ -272,14 +271,14 @@ export default function DashboardPage() {
                   >
                     <div class="flex flex-col items-center gap-3 text-center">
                       <Inbox class="size-8 text-muted-foreground/40" strokeWidth={1.4} />
-                      <p class="text-[14px] text-muted-foreground">无可展示数据</p>
+                      <p class="text-[13px] text-muted-foreground">无可展示数据</p>
                     </div>
                   </Show>
                 )}
               </Show>
             }
           >
-            <p class="py-8 text-center text-[14px] text-muted-foreground">
+            <p class="py-8 text-center text-[13px] text-muted-foreground">
               看板数据读取失败，稍后再试或点右上角重新统计。
             </p>
           </Show>

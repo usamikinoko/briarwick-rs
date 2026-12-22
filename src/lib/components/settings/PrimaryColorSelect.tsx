@@ -16,7 +16,7 @@ export default function PrimaryColorSelect(props: {
     <div class="flex shrink-0 items-center gap-2">
       <DropdownMenu.Root>
         <DropdownMenu.Trigger
-          class="flex h-8 w-32 shrink-0 items-center justify-between gap-2.5 rounded-[4px] border border-line bg-surface px-2.5 text-[14px] leading-5 text-foreground outline-none transition-colors hover:border-line-strong focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15 data-[expanded]:border-ring data-[expanded]:ring-2 data-[expanded]:ring-ring/15"
+          class="flex h-8 w-32 shrink-0 items-center justify-between gap-2.5 rounded-[4px] border border-line bg-surface px-2.5 text-[13px] leading-5 text-foreground outline-none transition-colors hover:border-line-strong focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15 data-[expanded]:border-ring data-[expanded]:ring-2 data-[expanded]:ring-ring/15"
           aria-label="主题色"
         >
           <span class="flex min-w-0 items-center gap-2">

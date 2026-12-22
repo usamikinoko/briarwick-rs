@@ -187,8 +187,8 @@ export default function ImageViewer() {
 
             <div class="flex shrink-0 flex-col gap-2 border-t border-line bg-surface px-4 py-2">
               <div class="flex items-center gap-3">
-                <p class="min-w-0 flex-1 truncate text-[14px] font-medium text-foreground">{current().name}</p>
-                <span class="shrink-0 font-mono text-[14px] tabular-nums text-muted-foreground">
+                <p class="min-w-0 flex-1 truncate text-[13px] font-medium text-foreground">{current().name}</p>
+                <span class="shrink-0 font-mono text-[13px] tabular-nums text-muted-foreground">
                   {formatFileSize(current().size)}
                 </span>
               </div>
@@ -233,7 +233,7 @@ export default function ImageViewer() {
                   >
                     +
                   </button>
-                  <span class="w-10 shrink-0 text-right font-mono text-[14px] tabular-nums text-muted-foreground">
+                  <span class="w-10 shrink-0 text-right font-mono text-[13px] tabular-nums text-muted-foreground">
                     {scalePercent()}%
                   </span>
                 </div>

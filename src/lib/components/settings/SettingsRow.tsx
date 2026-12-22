@@ -19,7 +19,7 @@ export default function SettingsRow(props: {
       )}
     >
       <div class="flex min-w-0 items-center gap-1.5">
-        <span class="truncate text-[14px] font-medium leading-5 text-foreground">{props.label}</span>
+        <span class="truncate text-[13px] font-medium leading-5 text-foreground">{props.label}</span>
         <Show when={hint()}>
           <Tooltip label={hint()} class="shrink-0">
             <button

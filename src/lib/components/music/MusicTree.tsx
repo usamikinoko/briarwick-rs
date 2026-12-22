@@ -243,7 +243,7 @@ export default function MusicTree() {
           tabindex="-1"
           data-music-drop={isFolder ? node.path : undefined}
           class={cn(
-            'flex h-8 items-center gap-1.5 rounded-[4px] pr-2.5 text-[14px] leading-5 transition-colors',
+            'flex h-8 items-center gap-1.5 rounded-[4px] pr-2.5 text-[13px] leading-5 transition-colors',
             active() || marked()
               ? 'bg-accent font-medium text-foreground'
               : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground',
@@ -293,7 +293,7 @@ export default function MusicTree() {
           </button>
 
           <Show when={isFolder && (node.tracks ?? 0) > 0}>
-            <span class="shrink-0 pl-1 text-[14px] tabular-nums text-muted-foreground/60">
+            <span class="shrink-0 pl-1 text-[13px] tabular-nums text-muted-foreground/60">
               {node.tracks}
             </span>
           </Show>
@@ -311,7 +311,7 @@ export default function MusicTree() {
   return (
     <aside
       class={cn(
-        'flex h-full w-60 shrink-0 flex-col border-r border-line bg-surface',
+        'flex h-full w-[280px] shrink-0 flex-col border-r border-line bg-surface', 
         dragging() && 'select-none'
       )}
       aria-label="音乐文件树"
@@ -389,7 +389,7 @@ export default function MusicTree() {
           fallback={
             <Show
               when={music.phase === 'ready'}
-              fallback={<p class="px-2 py-3 text-[14px] text-muted-foreground">正在读取目录…</p>}
+              fallback={<p class="px-2 py-3 text-[13px] text-muted-foreground">正在读取目录…</p>}
             >
               <div
                 role="treeitem"
@@ -399,7 +399,7 @@ export default function MusicTree() {
                 tabindex="-1"
                 data-music-drop={music.root}
                 class={cn(
-                  'flex h-8 items-center gap-1.5 rounded-[4px] px-2.5 text-[14px] leading-5 text-foreground',
+                  'flex h-8 items-center gap-1.5 rounded-[4px] px-2.5 text-[13px] leading-5 text-foreground',
                   dropping() === music.root && 'bg-accent ring-1 ring-inset ring-ring/40'
                 )}
                 onContextMenu={(event) => contextMenu.show(event, rootMenu())}
@@ -413,7 +413,7 @@ export default function MusicTree() {
               </div>
 
               <Show when={music.nodes.length === 0}>
-                <p class="px-2 py-2 text-[14px] leading-relaxed text-muted-foreground">
+                <p class="px-2 py-2 text-[13px] leading-relaxed text-muted-foreground">
                   目录里还没有音乐文件
                 </p>
               </Show>
@@ -422,7 +422,7 @@ export default function MusicTree() {
             </Show>
           }
         >
-          <p class="px-2 py-3 text-[14px] leading-relaxed text-muted-foreground">
+          <p class="px-2 py-3 text-[13px] leading-relaxed text-muted-foreground">
             {music.reason === 'no-root' ? '未设置音乐目录，请到设置页选择' : '目录不存在或无法访问'}
           </p>
         </Show>
@@ -433,7 +433,7 @@ export default function MusicTree() {
           <Show when={cursor()}>
             {(pos) => (
               <div
-                class="pointer-events-none fixed z-50 flex items-center gap-2 rounded-[4px] border border-line bg-surface px-2.5 py-1.5 text-[14px] leading-5 text-foreground shadow-floating"
+                class="pointer-events-none fixed z-50 flex items-center gap-2 rounded-[4px] border border-line bg-surface px-2.5 py-1.5 text-[13px] leading-5 text-foreground shadow-floating"
                 style={{ left: `${pos().x + 14}px`, top: `${pos().y + 10}px` }}
               >
                 <Show

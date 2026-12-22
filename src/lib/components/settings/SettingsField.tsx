@@ -26,7 +26,7 @@ export default function SettingsField(props: {
     >
       <input
         class={cn(
-          'h-full w-full min-w-0 bg-transparent px-2.5 font-mono text-[14px] leading-5 text-foreground outline-none',
+          'h-full w-full min-w-0 bg-transparent px-2.5 font-mono text-[13px] leading-5 text-foreground outline-none',
           'text-ellipsis placeholder:font-sans placeholder:text-muted-foreground',
           align() === 'right' && 'text-right',
           type() === 'number' &&
@@ -43,7 +43,7 @@ export default function SettingsField(props: {
       />
 
       <Show when={suffix()}>
-        <span class="shrink-0 text-[14px] leading-5 text-muted-foreground">{suffix()}</span>
+        <span class="shrink-0 text-[13px] leading-5 text-muted-foreground">{suffix()}</span>
       </Show>
 
       <Show when={props.trailing}>

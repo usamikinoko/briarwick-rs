@@ -241,6 +241,8 @@ export interface UsageState {
   readonly markdownTheme: string
   readonly notesFontSize: number
   readonly journalFontSize: number
+  /** 音乐播放：音乐结尾 3 秒是否淡出。 */
+  readonly musicFade: boolean
   /** 知识仓库：悬浮目录是否展开。 */
   readonly outline: boolean
   /** 知识仓库：是否显示行号。 */

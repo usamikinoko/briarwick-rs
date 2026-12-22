@@ -25,7 +25,7 @@ export default function DashboardSection() {
       </SettingsRow>
 
       <SettingsRow label="立即统计" hint="重扫知识仓库与图像目录，统计完看板立刻刷新。" last>
-        <span class="text-[14px] leading-4 tabular-nums text-muted-foreground">
+        <span class="text-[13px] leading-4 tabular-nums text-muted-foreground">
           {collected() > 0 ? formatStamp(collected()) : '还没统计过'}
         </span>
         <Button

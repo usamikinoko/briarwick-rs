@@ -23,7 +23,7 @@ export default function UpscaleTool() {
 
   return (
     <div class="flex min-h-0 flex-1">
-      <aside class="flex w-60 shrink-0 flex-col border-r border-line" aria-label="提升参数">
+      <aside class="flex w-[280px] shrink-0 flex-col border-r border-line" aria-label="提升参数">
         <div class="min-h-0 flex-1 overflow-y-auto">
           <UpscalePanel session={session} />
         </div>
@@ -33,7 +33,7 @@ export default function UpscaleTool() {
         <UpscaleStage session={session} />
 
         <footer class="flex h-11 shrink-0 items-center justify-between gap-4 border-t border-line px-4">
-          <span class="truncate text-[14px] leading-5 tabular-nums text-muted-foreground">{info()}</span>
+          <span class="truncate text-[13px] leading-5 tabular-nums text-muted-foreground">{info()}</span>
 
           <div class="flex shrink-0 items-center gap-2.5">
             <Button variant="outline" size="sm" disabled={empty()} onClick={() => session.clear()}>

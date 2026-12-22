@@ -9,6 +9,7 @@ import { IMAGING_TOOLS, type ImagingToolId } from '$lib/components/imaging/tools
 import UpscaleTool from '$lib/components/imaging/UpscaleTool'
 import { disposeImaging, imagingView } from '$lib/components/imaging/view.svelte'
 import { cropSession } from '$lib/components/imaging/crop-session.svelte'
+import { PageHeader } from '$lib/components/ui/page-header'
 import { Tooltip } from '$lib/components/ui/tooltip'
 import { cn } from '$lib/utils/cn'
 import { route } from '$lib/stores/route.svelte'
@@ -33,12 +34,7 @@ export default function ImageEditorPage() {
 
   return (
     <section class="flex min-h-0 flex-1 flex-col bg-surface" aria-label="图像编辑">
-      <header class="flex h-11 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
-        <div class="flex min-w-0 items-center gap-2">
-          <WandSparkles class="size-[18px] shrink-0 text-muted-foreground" strokeWidth={1.9} />
-          <h1 class="shrink-0 text-base font-semibold leading-6 text-foreground">图像编辑</h1>
-        </div>
-
+      <PageHeader icon={WandSparkles} title="图像编辑">
         <nav class="flex shrink-0 items-center gap-1.5" aria-label="图像编辑工具">
           <For each={IMAGING_TOOLS}>
             {(tool) => (
@@ -62,7 +58,7 @@ export default function ImageEditorPage() {
             )}
           </For>
         </nav>
-      </header>
+      </PageHeader>
 
       <Switch fallback={<ImagingPlaceholder tool={current()} />}>
         <Match when={active() === 'crop'}>

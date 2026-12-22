@@ -72,7 +72,7 @@ export function ContextMenu() {
                     role="menuitem"
                     disabled={item.disabled}
                     class={cn(
-                      'flex h-8 w-full items-center gap-2.5 rounded-[4px] px-2.5 text-left text-[14px] leading-5 text-popover-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent',
+                      'flex h-8 w-full items-center gap-2.5 rounded-[4px] px-2.5 text-left text-[13px] leading-5 text-popover-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent',
                       item.disabled && 'pointer-events-none opacity-50'
                     )}
                     onClick={() => {

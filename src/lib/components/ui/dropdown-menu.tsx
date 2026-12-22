@@ -7,7 +7,7 @@ const contentClass =
   'z-[75] min-w-44 overflow-hidden rounded-[4px] border border-line bg-popover p-1.5 text-popover-foreground shadow-floating outline-none'
 
 const itemClass =
-  'relative flex h-8 cursor-default select-none items-center gap-2 rounded-[4px] px-2.5 text-left text-[14px] leading-5 text-foreground outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground'
+  'relative flex h-8 cursor-default select-none items-center gap-2 rounded-[4px] px-2.5 text-left text-[13px] leading-5 text-foreground outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground'
 
 function Trigger(props: ComponentProps<typeof KDropdownMenu.Trigger>) {
   return <KDropdownMenu.Trigger {...props} />

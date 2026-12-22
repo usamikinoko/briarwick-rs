@@ -5,7 +5,7 @@ import { LOG_LEVELS, LEVEL_TONES } from './level-tone'
 
 export default function LevelFilter() {
   return (
-    <div class="flex items-center gap-5" role="group" aria-label="日志等级筛选">
+    <div class="flex items-center gap-4" role="group" aria-label="日志等级筛选">
       <For each={LOG_LEVELS}>
         {(level) => {
           const tone = LEVEL_TONES[level]
@@ -14,13 +14,13 @@ export default function LevelFilter() {
             <label class="flex cursor-pointer select-none items-center gap-2.5">
               <input
                 type="checkbox"
-                class="size-[16px] cursor-pointer rounded-[3px] accent-primary"
+                class="size-[15px] cursor-pointer rounded-[3px] accent-primary"
                 checked={checked()}
                 onChange={() => toggleLevel(level)}
               />
               <span
                 class={cn(
-                  'text-[14px] tracking-wide transition-colors',
+                  'text-[13px] tracking-wide transition-colors',
                   checked() ? cn(tone.text, 'font-semibold') : 'font-medium text-muted-foreground'
                 )}
               >

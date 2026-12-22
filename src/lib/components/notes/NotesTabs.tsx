@@ -58,7 +58,7 @@ export default function NotesTabs(props: { store: NotesStore }) {
           return (
             <div
               class={cn(
-                'group flex h-8 shrink-0 items-center gap-1.5 rounded-[4px] pl-3 pr-1.5 text-[14px] leading-5 transition-colors',
+                'group flex h-8 shrink-0 items-center gap-1.5 rounded-[4px] pl-3 pr-1.5 text-[13px] leading-5 transition-colors',
                 active()
                   ? 'bg-accent font-medium text-foreground'
                   : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground',

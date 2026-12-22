@@ -23,7 +23,7 @@ export function Modal(props: {
           <div class="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-line px-5">
             <KDialog.Title class="truncate text-base font-semibold leading-6 text-foreground">{props.title}</KDialog.Title>
           </div>
-          <div class="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-[14px] leading-6 text-muted-foreground">
+          <div class="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-[13px] leading-6 text-muted-foreground">
             {props.children}
           </div>
           <Show when={props.footer}>

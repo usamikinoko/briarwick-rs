@@ -90,7 +90,7 @@ export default function ColorPicker(props: {
         role="dialog"
         aria-label="自定义主题色"
       >
-        <p class="text-[15px] font-semibold leading-6 text-foreground">自定义主题色</p>
+        <p class="text-[14px] font-semibold leading-6 text-foreground">自定义主题色</p>
 
         <div
           ref={(el) => {
@@ -151,7 +151,7 @@ export default function ColorPicker(props: {
             style={`background: ${hex()}`}
           ></span>
           <input
-            class="h-8 w-32 min-w-0 rounded-[4px] border border-line bg-surface px-2.5 font-mono text-[14px] leading-5 uppercase tabular-nums text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15"
+            class="h-8 w-32 min-w-0 rounded-[4px] border border-line bg-surface px-2.5 font-mono text-[13px] leading-5 uppercase tabular-nums text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15"
             value={draft()}
             aria-label="十六进制色号"
             placeholder="#66CCFF"
@@ -170,7 +170,7 @@ export default function ColorPicker(props: {
               confirm()
             }}
           />
-          <p class="min-w-0 truncate text-[14px] leading-4 text-muted-foreground">3 位或 6 位</p>
+          <p class="min-w-0 truncate text-[13px] leading-4 text-muted-foreground">3 位或 6 位</p>
         </div>
 
         <div class="mt-5 flex justify-end gap-2.5">

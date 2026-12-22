@@ -127,7 +127,7 @@ export default function CropPanel(props: { session: CropSession }) {
                       value={params().ratioW}
                       onchange={(value) => props.session.setRatioValue('ratioW', value)}
                     />
-                    <span class="shrink-0 text-[14px] text-muted-foreground">:</span>
+                    <span class="shrink-0 text-[13px] text-muted-foreground">:</span>
                     <PanelField
                       label="高"
                       value={params().ratioH}
@@ -150,7 +150,7 @@ export default function CropPanel(props: { session: CropSession }) {
 
       <PanelSection title="输出">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[14px] leading-5 text-muted-foreground">压缩图像</span>
+          <span class="text-[13px] leading-5 text-muted-foreground">压缩图像</span>
           <Switch
             checked={params().compress}
             label="压缩图像"

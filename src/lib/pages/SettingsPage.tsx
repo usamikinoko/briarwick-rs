@@ -74,7 +74,7 @@ export default function SettingsPage() {
         <footer class="flex h-11 shrink-0 items-center justify-between gap-4 border-t border-line px-4">
           <p
             class={cn(
-              'text-[14px] leading-5',
+              'text-[13px] leading-5',
               saveState() === 'error' ? 'text-destructive' : 'text-muted-foreground'
             )}
             aria-live="polite"

@@ -51,7 +51,7 @@ html[data-theme='dark'] {
 .dash-card__label {
   min-width: 0;
   overflow: hidden;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 20px;
   color: rgb(var(--muted-foreground));
   white-space: nowrap;
@@ -83,13 +83,13 @@ html[data-theme='dark'] {
 
 .dash-card__unit {
   color: rgb(var(--muted-foreground));
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
 }
 
 .dash-card__foot {
   color: rgb(var(--muted-foreground));
-  font-size: 14px;
+  font-size: 13px;
   line-height: 20px;
   font-variant-numeric: tabular-nums;
 }
@@ -133,7 +133,7 @@ html[data-theme='dark'] {
 
 .dash-legend__cap {
   color: rgb(var(--muted-foreground) / 0.7);
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .dash-legend__cell {
@@ -161,7 +161,7 @@ html[data-theme='dark'] {
 .dash-heat__month {
   justify-self: start;
   color: rgb(var(--muted-foreground) / 0.7);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1;
   white-space: nowrap;
   pointer-events: none;
@@ -187,7 +187,7 @@ html[data-theme='dark'] {
   overflow: hidden;
   padding-right: 4px;
   color: rgb(var(--muted-foreground) / 0.6);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1;
 }
 
@@ -290,7 +290,7 @@ html[data-theme='dark'] {
 
 .dash-tip__date {
   color: rgb(var(--popover-foreground));
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 20px;
 }
@@ -300,7 +300,7 @@ html[data-theme='dark'] {
   gap: 8px;
   margin-top: 4px;
   color: rgb(var(--muted-foreground));
-  font-size: 14px;
+  font-size: 13px;
   line-height: 20px;
   font-variant-numeric: tabular-nums;
 
@@ -331,7 +331,7 @@ html[data-theme='dark'] {
   flex: none;
   width: 52px;
   color: rgb(var(--muted-foreground));
-  font-size: 14px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -375,7 +375,7 @@ html[data-theme='dark'] {
 .dash-bar-num {
   flex: none;
   width: 48px;
-  font-size: 14px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
   text-align: center;
   color: rgb(var(--muted-foreground));

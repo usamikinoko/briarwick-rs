@@ -254,7 +254,7 @@ export default function NotesTree(props: { store: NotesStore }) {
           tabindex="-1"
           data-note-drop={isFolder ? node.path : undefined}
           class={cn(
-            'flex h-8 items-center gap-1.5 rounded-[4px] pr-2.5 text-[14px] leading-5 transition-colors',
+            'flex h-8 items-center gap-1.5 rounded-[4px] pr-2.5 text-[13px] leading-5 transition-colors',
             active()
               ? 'bg-accent font-medium text-foreground'
               : marked()
@@ -311,7 +311,7 @@ export default function NotesTree(props: { store: NotesStore }) {
           </button>
 
           <Show when={notesPrefs.treeWords && node.words}>
-            <span class="shrink-0 pl-1 text-[14px] tabular-nums text-muted-foreground/45">
+            <span class="shrink-0 pl-1 text-[13px] tabular-nums text-muted-foreground/45">
               {formatWords(node.words ?? 0)}
             </span>
           </Show>
@@ -333,7 +333,7 @@ export default function NotesTree(props: { store: NotesStore }) {
   return (
     <aside
       class={cn(
-        'flex h-full w-60 shrink-0 flex-col border-r border-line bg-surface',
+        'flex h-full w-[280px] shrink-0 flex-col border-r border-line bg-surface', 
         dragging() && 'select-none'
       )}
       aria-label={props.store.label}
@@ -412,7 +412,7 @@ export default function NotesTree(props: { store: NotesStore }) {
             <Show
               when={props.store.phase === 'ready'}
               fallback={
-                <p class="px-2 py-3 text-[14px] text-muted-foreground">正在读取目录…</p>
+                <p class="px-2 py-3 text-[13px] text-muted-foreground">正在读取目录…</p>
               }
             >
               <div
@@ -423,7 +423,7 @@ export default function NotesTree(props: { store: NotesStore }) {
                 tabindex="-1"
                 data-note-drop={props.store.root}
                 class={cn(
-                  'flex h-8 items-center gap-1.5 rounded-[4px] px-2.5 text-[14px] leading-5 text-foreground',
+                  'flex h-8 items-center gap-1.5 rounded-[4px] px-2.5 text-[13px] leading-5 text-foreground',
                   dropping() === props.store.root && 'bg-accent ring-1 ring-inset ring-ring/40'
                 )}
                 onContextMenu={(event) => contextMenu.show(event, rootMenu())}
@@ -437,7 +437,7 @@ export default function NotesTree(props: { store: NotesStore }) {
               </div>
 
               <Show when={props.store.nodes.length === 0}>
-                <p class="px-2 py-2 text-[14px] leading-relaxed text-muted-foreground">
+                <p class="px-2 py-2 text-[13px] leading-relaxed text-muted-foreground">
                   目录里还没有文件，右键根目录即可新建
                 </p>
               </Show>
@@ -446,7 +446,7 @@ export default function NotesTree(props: { store: NotesStore }) {
             </Show>
           }
         >
-          <p class="px-2 py-3 text-[14px] leading-relaxed text-muted-foreground">
+          <p class="px-2 py-3 text-[13px] leading-relaxed text-muted-foreground">
             {props.store.reason === 'no-root'
               ? `未设置${props.store.label}目录，请到设置页选择`
               : '目录不存在或无法访问'}
@@ -459,7 +459,7 @@ export default function NotesTree(props: { store: NotesStore }) {
           <Show when={cursor()}>
             {(pos) => (
               <div
-                class="pointer-events-none fixed z-50 flex items-center gap-2 rounded-[4px] border border-line bg-surface px-2.5 py-1.5 text-[14px] leading-5 text-foreground shadow-floating"
+                class="pointer-events-none fixed z-50 flex items-center gap-2 rounded-[4px] border border-line bg-surface px-2.5 py-1.5 text-[13px] leading-5 text-foreground shadow-floating"
                 style={{ left: `${pos().x + 14}px`, top: `${pos().y + 10}px` }}
               >
                 <Show

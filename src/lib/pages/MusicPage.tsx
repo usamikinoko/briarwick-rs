@@ -30,7 +30,7 @@ export default function MusicPage() {
             fallback={
               <div class="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 text-center">
                 <Music class="size-9 text-muted-foreground/40" strokeWidth={1.4} />
-                <p class="text-[14px] leading-6 text-muted-foreground">
+                <p class="text-[13px] leading-6 text-muted-foreground">
                   {music.reason === 'no-root' ? '还没有设置音乐目录' : '目录不存在或无法访问'}
                 </p>
                 <Show when={music.reason === 'no-root'}>

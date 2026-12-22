@@ -81,7 +81,7 @@ export default function UpscalePanel(props: { session: UpscaleSession }) {
         </div>
 
         <Show when={outcome()}>
-          <p class={cn('text-[14px] tabular-nums text-muted-foreground/80', !plan()?.ok && 'text-destructive')}>
+          <p class={cn('text-[13px] tabular-nums text-muted-foreground/80', !plan()?.ok && 'text-destructive')}>
             {outcome()}
           </p>
         </Show>
@@ -89,7 +89,7 @@ export default function UpscalePanel(props: { session: UpscaleSession }) {
 
       <PanelSection title="输出">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[14px] leading-5 text-muted-foreground">压缩体积</span>
+          <span class="text-[13px] leading-5 text-muted-foreground">压缩体积</span>
           <Switch
             checked={params().compress}
             label="压缩体积"

@@ -49,11 +49,11 @@ function MessageBox(props: { item: MessageItem }) {
             </span>
             <div class="min-w-0 flex-1">
               <div class="flex items-baseline gap-2">
-                <p class="min-w-0 truncate text-[15px] font-semibold leading-6 tracking-[-0.01em] text-foreground">
+                <p class="min-w-0 truncate text-[14px] font-semibold leading-6 tracking-[-0.01em] text-foreground">
                   {props.item.title}
                 </p>
                 <Show when={props.item.timing || props.item.elapsed > 0}>
-                  <span class="ml-auto shrink-0 font-mono text-[14px] tabular-nums leading-5 text-muted-foreground">
+                  <span class="ml-auto shrink-0 font-mono text-[13px] tabular-nums leading-5 text-muted-foreground">
                     {elapsedText()}
                   </span>
                 </Show>
@@ -61,7 +61,7 @@ function MessageBox(props: { item: MessageItem }) {
               <Show when={props.item.description}>
                 <p
                   class={cn(
-                    'mt-1 line-clamp-2 whitespace-pre-line break-words text-[14px] leading-5 text-muted-foreground',
+                    'mt-1 line-clamp-2 whitespace-pre-line break-words text-[13px] leading-5 text-muted-foreground',
                     props.item.timing && 'min-h-[2.9em]'
                   )}
                 >

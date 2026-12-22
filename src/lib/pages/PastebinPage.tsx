@@ -1,9 +1,10 @@
 import { createSignal, onCleanup, onMount } from 'solid-js'
 import type { PastebinDraft, PastebinEntry } from '@ipc/contract'
-import { Copy, Pin, PinOff, Plus, Trash } from 'lucide-solid'
+import { ClipboardList, Copy, Pin, PinOff, Plus, Trash } from 'lucide-solid'
 import PastebinEditor, { type PastebinEditorHandle } from '$lib/components/pastebin/PastebinEditor'
 import PastebinList from '$lib/components/pastebin/PastebinList'
 import { Button } from '$lib/components/ui/button'
+import { PageHeader } from '$lib/components/ui/page-header'
 import { askConfirm } from '$lib/stores/dialog.svelte'
 import { route } from '$lib/stores/route.svelte'
 import { contextMenu, type ContextMenuEntry } from '$lib/stores/context-menu.svelte'
@@ -118,14 +119,15 @@ export default function PastebinPage() {
 
   return (
     <section class="flex min-h-0 flex-1 flex-col bg-surface" aria-label="贴文简仓">
-      <header class="flex h-11 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
-        <div class="flex items-baseline gap-2">
-          <h1 class="text-base font-semibold leading-6 text-foreground">贴文简仓</h1>
-          <span class="text-[14px] text-muted-foreground">
+      <PageHeader
+        icon={ClipboardList}
+        title="贴文简仓"
+        meta={
+          <span class="text-[13px] leading-5 text-muted-foreground">
             {pastebin.total} 条{pastebin.query ? ` · 筛选出 ${pastebin.filtered.length} 条` : ''}
           </span>
-        </div>
-
+        }
+      >
         <Button
           variant="solid"
           size="icon"
@@ -136,7 +138,7 @@ export default function PastebinPage() {
         >
           <Plus class="size-[18px]" strokeWidth={2.2} />
         </Button>
-      </header>
+      </PageHeader>
 
       <div class="flex min-h-0 flex-1">
         <PastebinList

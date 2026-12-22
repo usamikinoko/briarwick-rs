@@ -26,6 +26,7 @@ const FALLBACK: UsageState = {
   markdownTheme: 'default',
   notesFontSize: EDITOR_FONT.default,
   journalFontSize: EDITOR_FONT.default,
+  musicFade: false,
   outline: true,
   lineNumbers: true,
   blankLineHeight: false,
@@ -83,6 +84,9 @@ export const preference = {
   },
   get markdownTheme(): string {
     return state.markdownTheme
+  },
+  get musicFade(): boolean {
+    return state.musicFade
   },
   get notesFontSize(): number {
     return state.notesFontSize

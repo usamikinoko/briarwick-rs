@@ -84,13 +84,13 @@ export default function StitchStage(props: { session: StitchSession }) {
       <Show when={images().length === 0}>
         <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2">
           <ImagePlus class="size-8 text-muted-foreground/25" strokeWidth={1.4} />
-          <p class="text-[14px] leading-5 text-muted-foreground/70">还没有图像</p>
+          <p class="text-[13px] leading-5 text-muted-foreground/70">还没有图像</p>
         </div>
       </Show>
 
       <Show when={images().length > 0 && props.session.busy}>
         <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <p class="rounded-[4px] bg-surface/90 px-4 py-2.5 text-[14px] leading-5 text-muted-foreground shadow-sm">正在处理…</p>
+          <p class="rounded-[4px] bg-surface/90 px-4 py-2.5 text-[13px] leading-5 text-muted-foreground shadow-sm">正在处理…</p>
         </div>
       </Show>
     </div>

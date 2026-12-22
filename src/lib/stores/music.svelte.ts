@@ -3,6 +3,7 @@ import type { MusicErrorCode, MusicNode, MusicTree, MusicTreeResult } from '@ipc
 import { bridge } from '$lib/bridge'
 import { appConfig } from '$lib/stores/app-config.svelte'
 import { pushMessage, type MessageTone } from '$lib/stores/message.svelte'
+import { preference, rememberUsage } from '$lib/stores/usage.svelte'
 import { musicMediaUrl } from '$lib/utils/media'
 
 export type MusicPhase = 'idle' | 'loading' | 'ready' | 'error'
@@ -119,6 +120,8 @@ let loadedRoot = ''
 let loadToken = 0
 let mutating = false
 let audio: HTMLAudioElement | null = null
+let loadedPath = ''
+let fadeFrame = 0
 
 function flash(message: string, tone: MessageTone = 'success'): void {
   pushMessage({ title: message, tone, duration: NOTICE_MS })
@@ -172,9 +175,55 @@ function setCurrentTrack(track: MusicTrack | null): void {
   setCurrent(track)
 }
 
+function stopFade(): void {
+  if (fadeFrame) {
+    cancelAnimationFrame(fadeFrame)
+    fadeFrame = 0
+  }
+}
+
+function updateFade(): void {
+  stopFade()
+  const element = audio
+  if (!element) return
+  if (!preference.musicFade) {
+    element.volume = 1
+    return
+  }
+  const total = duration()
+  if (!Number.isFinite(total) || total <= 0) {
+    element.volume = 1
+    return
+  }
+  const apply = (): boolean => {
+    if (!audio) return false
+    const length = duration()
+    if (!preference.musicFade || !Number.isFinite(length) || length <= 0) {
+      audio.volume = 1
+      return false
+    }
+    const remaining = length - audio.currentTime
+    if (remaining > 3) {
+      audio.volume = 1
+      return false
+    }
+    audio.volume = Math.max(0, Math.min(1, remaining / 3))
+    return remaining > 0 && !audio.paused
+  }
+  if (!apply()) return
+  const tick = (): void => {
+    fadeFrame = 0
+    if (!apply()) return
+    fadeFrame = requestAnimationFrame(tick)
+  }
+  fadeFrame = requestAnimationFrame(tick)
+}
+
 function handleEnded(): void {
   const track = current()
   if (!track || !audio) return
+  stopFade()
+  audio.volume = 1
   if (mode() === 'single') {
     audio.currentTime = 0
     setCurrentTime(0)
@@ -212,19 +261,30 @@ function ensureAudio(): HTMLAudioElement {
   element.addEventListener('loadedmetadata', () => {
     setDuration(Number.isFinite(element.duration) ? element.duration : 0)
     setLoading(false)
+    updateFade()
   })
   element.addEventListener('durationchange', () => {
     if (Number.isFinite(element.duration)) setDuration(element.duration)
+    updateFade()
   })
   element.addEventListener('timeupdate', () => {
     if (!element.seeking) setCurrentTime(element.currentTime)
+    if (preference.musicFade && !fadeFrame) updateFade()
   })
-  element.addEventListener('play', () => setPlaying(true))
-  element.addEventListener('pause', () => setPlaying(false))
+  element.addEventListener('play', () => {
+    setPlaying(true)
+    if (preference.musicFade) updateFade()
+  })
+  element.addEventListener('pause', () => {
+    setPlaying(false)
+    stopFade()
+  })
   element.addEventListener('playing', () => setLoading(false))
   element.addEventListener('canplay', () => setLoading(false))
   element.addEventListener('ended', handleEnded)
   element.addEventListener('error', () => {
+    stopFade()
+    element.volume = 1
     setPlaying(false)
     setLoading(false)
     if (current()) flash('无法播放这张音乐', 'error')
@@ -240,14 +300,18 @@ function startPlayback(): void {
     return
   }
   const element = ensureAudio()
-  if (!element.src) {
+  let loaded = false
+  if (!element.src || loadedPath !== lowered(track.path)) {
     element.src = musicMediaUrl(track.path)
-    element.playbackRate = speed()
-  } else if (lowered(element.src).indexOf(lowered(track.path)) < 0) {
-    element.src = musicMediaUrl(track.path)
-    element.playbackRate = speed()
+    loadedPath = lowered(track.path)
+    loaded = true
   }
-  setLoading(true)
+  if (loaded) {
+    element.playbackRate = speed()
+    element.volume = 1
+    stopFade()
+    setLoading(true)
+  }
   void element.play().catch((error: unknown) => {
     setLoading(false)
     if (error instanceof DOMException && error.name === 'AbortError') return
@@ -270,7 +334,11 @@ function playTrack(path: string): void {
   setCurrentTime(0)
   setDuration(0)
   const element = ensureAudio()
+  element.pause()
+  stopFade()
+  element.volume = 1
   element.src = musicMediaUrl(track.path)
+  loadedPath = lowered(track.path)
   element.playbackRate = speed()
   setLoading(true)
   void element.play().catch((error: unknown) => {
@@ -311,6 +379,8 @@ function nextTrack(auto = false): void {
   if (playlist.length === 0) return
   if (auto && mode() === 'single') {
     const element = ensureAudio()
+    stopFade()
+    element.volume = 1
     element.currentTime = 0
     setCurrentTime(0)
     void element.play().catch(() => undefined)
@@ -355,6 +425,7 @@ function seek(seconds: number): void {
   const target = Math.min(Math.max(seconds, 0), total > 0 ? total : 0)
   element.currentTime = target
   setCurrentTime(target)
+  updateFade()
 }
 
 function seekBy(delta: number): void {
@@ -375,8 +446,11 @@ function cycleMode(): void {
 function stopPlayback(clear: boolean): void {
   const element = ensureAudio()
   element.pause()
+  stopFade()
+  element.volume = 1
   if (clear) {
     element.removeAttribute('src')
+    loadedPath = ''
     element.load()
     setCurrentTrack(null)
     setCurrentTime(0)
@@ -647,6 +721,13 @@ export const music = {
   },
   get mode(): PlayMode {
     return mode()
+  },
+  get fade(): boolean {
+    return preference.musicFade
+  },
+  setFade(next: boolean): void {
+    rememberUsage({ musicFade: next })
+    updateFade()
   },
   childrenOf(node: MusicNode): MusicNode[] {
     return sortedNodes(node.children ?? [], sort())

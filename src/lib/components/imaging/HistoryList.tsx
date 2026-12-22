@@ -17,7 +17,7 @@ export function HistoryList(props: {
   return (
     <div class="flex flex-col gap-1.5">
       <Show when={props.items.length === 0}>
-        <p class="px-2 py-2.5 text-[14px] leading-5 text-muted-foreground">还没有上传记录</p>
+        <p class="px-2 py-2.5 text-[13px] leading-5 text-muted-foreground">还没有上传记录</p>
       </Show>
 
       <For each={props.items}>
@@ -35,8 +35,8 @@ export function HistoryList(props: {
               draggable={false}
             />
             <span class="flex min-w-0 flex-col">
-              <span class="truncate text-[14px] leading-5 tabular-nums text-foreground">{item.width}×{item.height}</span>
-              <span class="truncate text-[14px] leading-5 tabular-nums text-muted-foreground">{shortDate(item.at)}</span>
+              <span class="truncate text-[13px] leading-5 tabular-nums text-foreground">{item.width}×{item.height}</span>
+              <span class="truncate text-[13px] leading-5 tabular-nums text-muted-foreground">{shortDate(item.at)}</span>
             </span>
           </button>
         )}

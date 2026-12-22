@@ -175,12 +175,12 @@ export default function FolderCard(props: {
       </span>
 
       <span class="pointer-events-none relative z-30 flex w-full shrink-0 items-center justify-center gap-2 px-1">
-        <span class="inline-flex h-7 min-w-0 max-w-[calc(100%-3.5rem)] items-center rounded-[4px] border border-line-strong bg-muted px-2.5 shadow-[0_2px_8px_-2px_hsl(0_0%_0%/0.32)] backdrop-blur-sm">
-          <span class="truncate text-[14px] font-medium leading-none text-foreground">
+        <span class="inline-flex h-6 min-w-0 max-w-[calc(100%-3.5rem)] items-center rounded-[4px] border border-line-strong bg-muted px-2 shadow-[0_2px_8px_-2px_hsl(0_0%_0%/0.32)] backdrop-blur-sm">
+          <span class="truncate text-[13px] font-medium leading-none text-foreground">
             {props.folder.name}
           </span>
         </span>
-        <span class="inline-flex h-7 shrink-0 items-center rounded-[4px] border border-line-strong bg-muted px-2.5 text-[14px] leading-none tabular-nums text-foreground/80 shadow-[0_2px_8px_-2px_hsl(0_0%_0%/0.32)] backdrop-blur-sm">
+        <span class="inline-flex h-6 shrink-0 items-center rounded-[4px] border border-line-strong bg-muted px-2 text-[13px] leading-none tabular-nums text-foreground/80 shadow-[0_2px_8px_-2px_hsl(0_0%_0%/0.32)] backdrop-blur-sm">
           {props.folder.imageCount}
         </span>
       </span>

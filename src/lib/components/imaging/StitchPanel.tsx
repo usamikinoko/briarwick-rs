@@ -99,7 +99,7 @@ export default function StitchPanel(props: { session: StitchSession }) {
 
       <PanelSection title="输出">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[14px] leading-5 text-muted-foreground">压缩图像</span>
+          <span class="text-[13px] leading-5 text-muted-foreground">压缩图像</span>
           <Switch
             checked={params().compress}
             label="压缩图像"

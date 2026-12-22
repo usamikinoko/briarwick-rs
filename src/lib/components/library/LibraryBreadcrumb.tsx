@@ -18,7 +18,7 @@ export default function LibraryBreadcrumb() {
               </Show>
               <button
                 class={cn(
-                  'flex h-8 max-w-[200px] items-center truncate rounded-[4px] px-2.5 text-[14px] leading-5 transition-colors',
+                  'flex h-8 max-w-[200px] items-center truncate rounded-[4px] px-2.5 text-[13px] leading-5 transition-colors',
                   last()
                     ? 'font-medium text-foreground'
                     : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground'

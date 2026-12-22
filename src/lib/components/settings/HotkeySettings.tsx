@@ -20,7 +20,7 @@ export default function HotkeySettings() {
             <>
               <p
                 class={cn(
-                  'mb-2 text-[14px] font-medium leading-5 tracking-wide text-muted-foreground/70',
+                  'mb-2 text-[13px] font-medium leading-5 tracking-wide text-muted-foreground/70',
                   !entry.first && 'mt-3'
                 )}
               >
@@ -29,7 +29,7 @@ export default function HotkeySettings() {
               <For each={entry.items}>
                 {(item) => (
                   <div class="flex min-w-0 items-center justify-between gap-3 py-1.5">
-                    <span class="truncate text-[14px] leading-5 text-muted-foreground">{item.label}</span>
+                    <span class="truncate text-[13px] leading-5 text-muted-foreground">{item.label}</span>
                     <HotkeyField id={item.id} label={item.label} />
                   </div>
                 )}

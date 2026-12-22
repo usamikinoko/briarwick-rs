@@ -17,7 +17,7 @@ export default function StitchThumbs(props: {
               alt=""
               draggable={false}
             />
-            <span class="min-w-0 flex-1 truncate text-[14px] tabular-nums text-muted-foreground">
+            <span class="min-w-0 flex-1 truncate text-[13px] tabular-nums text-muted-foreground">
               {image.width}×{image.height}
             </span>
             <button

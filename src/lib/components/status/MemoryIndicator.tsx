@@ -8,7 +8,7 @@ export function MemoryIndicator() {
     <Tooltip label="应用当前内存占用" placement="top">
       <div class="flex items-center gap-2">
         <MemoryStick class="size-[18px] text-muted-foreground" strokeWidth={1.9} />
-        <span class="text-[14px] leading-4 tabular-nums">
+        <span class="text-[13px] leading-4 tabular-nums">
           <span class="text-muted-foreground">Mem</span>
           <span class="ml-1 font-mono font-medium text-foreground">
             {formatMegabytes(memoryMeter.bytes)}

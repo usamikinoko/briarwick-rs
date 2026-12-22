@@ -48,7 +48,7 @@ function runEdit(command: 'copy' | 'cut' | 'paste'): void {
 
 function MenuKeycap(props: { label: string }) {
   return (
-    <span class="flex h-6 min-w-6 items-center justify-center rounded-[3px] bg-keycap px-2 text-[14px] font-medium leading-none text-keycap-foreground">
+    <span class="flex h-6 min-w-6 items-center justify-center rounded-[3px] bg-keycap px-2 text-[13px] font-medium leading-none text-keycap-foreground">
       {props.label}
     </span>
   )

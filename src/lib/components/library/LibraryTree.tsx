@@ -188,7 +188,7 @@ export default function LibraryTree() {
           aria-level={depth + 2}
           tabindex="-1"
           class={cn(
-            'flex h-8 items-center gap-1.5 rounded-[4px] pr-2.5 text-[14px] leading-5 transition-colors',
+            'flex h-8 items-center gap-1.5 rounded-[4px] pr-2.5 text-[13px] leading-5 transition-colors',
             active()
               ? 'bg-accent font-medium text-foreground'
               : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground',
@@ -233,7 +233,7 @@ export default function LibraryTree() {
 
           <span
             class={cn(
-              'min-w-[24px] shrink-0 rounded-[4px] px-1.5 text-center text-[14px] leading-5 tabular-nums',
+              'min-w-[24px] shrink-0 rounded-[4px] px-1.5 text-center text-[13px] leading-5 tabular-nums',
               active()
                 ? 'bg-accent text-foreground'
                 : folder.imageCount > 0
@@ -255,7 +255,7 @@ export default function LibraryTree() {
   }
 
   return (
-    <aside class="flex h-full w-60 shrink-0 flex-col border-r border-line bg-surface" aria-label="文件树">
+    <aside class="flex h-full w-[280px] shrink-0 flex-col border-r border-line bg-surface" aria-label="文件树">
       <header class="flex h-11 shrink-0 items-center justify-center gap-1 border-b border-line px-2">
         <Button
           size="icon"
@@ -300,7 +300,7 @@ export default function LibraryTree() {
       <div class="min-h-0 flex-1 space-y-0.5 overflow-y-auto px-2.5 py-2.5" role="tree" aria-label="目录树" tabindex="-1">
         <Show
           when={library.root}
-          fallback={<p class="px-2 py-3 text-[14px] text-muted-foreground">未设置图像资源目录</p>}
+          fallback={<p class="px-2 py-3 text-[13px] text-muted-foreground">未设置图像资源目录</p>}
         >
           <div
             role="treeitem"
@@ -309,7 +309,7 @@ export default function LibraryTree() {
             aria-level={1}
             tabindex="-1"
             class={cn(
-              'flex h-8 items-center gap-1.5 rounded-[4px] px-2.5 text-[14px] leading-5 transition-colors',
+              'flex h-8 items-center gap-1.5 rounded-[4px] px-2.5 text-[13px] leading-5 transition-colors',
               isActive(library.root)
                 ? 'bg-accent font-medium text-foreground'
                 : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground',
@@ -332,7 +332,7 @@ export default function LibraryTree() {
             </button>
             <span
               class={cn(
-                'min-w-[24px] shrink-0 rounded-[4px] px-2 text-center text-[14px] leading-5 tabular-nums',
+                'min-w-[24px] shrink-0 rounded-[4px] px-2 text-center text-[13px] leading-5 tabular-nums',
                 isActive(library.root)
                   ? 'bg-accent text-foreground'
                   : 'bg-muted text-muted-foreground'

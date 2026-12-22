@@ -20,16 +20,8 @@ export default function MusicPlayer() {
   const playlistSize = createMemo(() => music.playlistOf(music.current).length)
 
   return (
-    <div class="relative flex min-h-0 flex-1 flex-col overflow-hidden">
-      <div
-        class="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(circle at 28% 18%, rgb(var(--accent) / 0.75), transparent 54%), radial-gradient(circle at 78% 82%, rgb(var(--primary) / 0.1), transparent 48%)'
-        }}
-      />
-
-      <div class="relative z-0 mx-auto flex h-full w-full max-w-[720px] flex-col items-center justify-center gap-6 px-8 py-8">
+    <div class="flex min-h-0 flex-1 flex-col overflow-hidden">
+      <div class="mx-auto flex h-full w-full max-w-[720px] flex-col items-center justify-center gap-6 px-8 py-8">
         <div class="grid size-44 shrink-0 place-items-center rounded-full border border-line bg-accent/70 shadow-floating">
           <div
             class="grid size-36 animate-spin place-items-center rounded-full bg-surface shadow-soft motion-reduce:animate-none"
@@ -48,7 +40,7 @@ export default function MusicPlayer() {
           <p class="truncate text-[20px] font-semibold leading-7 text-foreground">
             {music.current?.name ?? '未在播放'}
           </p>
-          <p class="mt-1 truncate text-[14px] leading-5 text-muted-foreground">
+          <p class="mt-1 truncate text-[13px] leading-5 text-muted-foreground">
             {music.current
               ? `${music.current.dirName} · 当前目录 ${playlistSize()} 首`
               : ' '}
@@ -56,7 +48,7 @@ export default function MusicPlayer() {
         </div>
 
         <div class="flex w-full items-center gap-4">
-          <span class="w-14 shrink-0 text-right text-[14px] tabular-nums leading-5 text-muted-foreground">
+          <span class="w-14 shrink-0 text-right text-[13px] tabular-nums leading-5 text-muted-foreground">
             {formatTime(music.time)}
           </span>
           <input
@@ -70,7 +62,7 @@ export default function MusicPlayer() {
             aria-label="播放进度"
             onInput={(event) => music.seek(Number(event.currentTarget.value))}
           />
-          <span class="w-14 shrink-0 text-[14px] tabular-nums leading-5 text-muted-foreground">
+          <span class="w-14 shrink-0 text-[13px] tabular-nums leading-5 text-muted-foreground">
             {formatTime(music.duration)}
           </span>
         </div>
@@ -141,7 +133,7 @@ export default function MusicPlayer() {
               <button
                 type="button"
                 class={cn(
-                  'flex h-8 items-center rounded-[4px] px-3 text-[14px] font-medium leading-none transition-colors',
+                  'flex h-8 items-center rounded-[4px] px-3 text-[13px] font-medium leading-none transition-colors',
                   music.speed === rate
                     ? 'bg-surface text-foreground shadow-soft'
                     : 'text-muted-foreground hover:text-foreground'
