@@ -5,13 +5,13 @@ import { LOG_LEVELS, LEVEL_TONES } from './level-tone'
 
 export default function LevelFilter() {
   return (
-    <div class="flex items-center gap-4" role="group" aria-label="日志等级筛选">
+    <div class="flex items-center gap-5" role="group" aria-label="日志等级筛选">
       <For each={LOG_LEVELS}>
         {(level) => {
           const tone = LEVEL_TONES[level]
           const checked = () => logFeed.activeLevels.has(level)
           return (
-            <label class="flex cursor-pointer select-none items-center gap-2">
+            <label class="flex cursor-pointer select-none items-center gap-2.5">
               <input
                 type="checkbox"
                 class="size-[16px] cursor-pointer rounded-[3px] accent-primary"

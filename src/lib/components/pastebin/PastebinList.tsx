@@ -18,10 +18,10 @@ export default function PastebinList(props: {
 
   return (
     <aside class="flex w-60 shrink-0 flex-col border-r border-line bg-surface" aria-label="贴文列表">
-      <div class="border-b border-line p-2">
+      <div class="border-b border-line p-2.5">
         <div class="relative">
           <Search
-            class="pointer-events-none absolute left-2 top-1/2 size-[18px] -translate-y-1/2 text-muted-foreground/70"
+            class="pointer-events-none absolute left-2.5 top-1/2 size-[18px] -translate-y-1/2 text-muted-foreground/70"
             strokeWidth={1.9}
           />
           <input
@@ -36,19 +36,19 @@ export default function PastebinList(props: {
           <Show when={props.query}>
             <button
               type="button"
-              class="absolute right-1.5 top-1/2 grid size-5 -translate-y-1/2 place-items-center rounded-[4px] text-muted-foreground/70 transition-colors hover:bg-accent/60 hover:text-foreground"
+              class="absolute right-2 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-[4px] text-muted-foreground/70 transition-colors hover:bg-accent/60 hover:text-foreground"
               aria-label="清空搜索"
               onClick={() => props.onQuery('')}
             >
-              <X class="size-4" strokeWidth={2.2} />
+              <X class="size-[18px]" strokeWidth={2.2} />
             </button>
           </Show>
         </div>
       </div>
 
-      <div class="min-h-0 flex-1 overflow-y-auto p-2" role="listbox" aria-label="贴文">
+      <div class="min-h-0 flex-1 overflow-y-auto p-2.5" role="listbox" aria-label="贴文">
         <Show when={props.creating}>
-          <div class="mb-1 rounded-[4px] border border-dashed border-line-strong/50 bg-muted/40 px-2 py-2">
+          <div class="mb-1.5 rounded-[4px] border border-dashed border-line-strong/50 bg-muted/40 px-3 py-2.5">
             <p class="truncate text-[15px] font-medium text-foreground">新贴文</p>
             <p class="mt-1 text-[14px] text-muted-foreground">尚未保存</p>
           </div>
@@ -59,7 +59,7 @@ export default function PastebinList(props: {
             <button
               type="button"
               class={cn(
-                'group mb-1 flex w-full flex-col gap-1 rounded-[4px] px-2 py-2 text-left outline-none transition-colors',
+                'group mb-1.5 flex w-full flex-col gap-1.5 rounded-[4px] px-3 py-2.5 text-left outline-none transition-colors',
                 entry.id === activeId() ? 'bg-accent' : 'hover:bg-accent/60'
               )}
               role="option"
@@ -67,7 +67,7 @@ export default function PastebinList(props: {
               onClick={() => props.onSelect(entry.id)}
               onContextMenu={(event) => props.onMenu(entry, event)}
             >
-              <span class="flex w-full items-center gap-2">
+              <span class="flex w-full items-center gap-2.5">
                 <span class="min-w-0 flex-1 truncate text-[15px] font-medium text-foreground">
                   {entry.title}
                 </span>
@@ -76,7 +76,7 @@ export default function PastebinList(props: {
                 </Show>
               </span>
 
-              <span class="flex w-full items-center gap-2">
+              <span class="flex w-full items-center gap-2.5">
                 <span
                   class={cn(
                     'rounded-[3px] border px-1.5 py-0.5 text-[14px] leading-none',

@@ -285,7 +285,7 @@ export default function CropStage(props: { session: CropSession }) {
 
       <Show when={image() && props.session.busy}>
         <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <p class="rounded-[4px] bg-surface/90 px-3 py-2 text-[14px] text-muted-foreground shadow-sm">正在处理…</p>
+          <p class="rounded-[4px] bg-surface/90 px-4 py-2.5 text-[14px] leading-5 text-muted-foreground shadow-sm">正在处理…</p>
         </div>
       </Show>
     </div>

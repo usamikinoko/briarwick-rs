@@ -4,10 +4,10 @@ import { Show, splitProps, type ComponentProps } from 'solid-js'
 import { cn } from '$lib/utils/cn'
 
 const contentClass =
-  'z-[75] min-w-40 overflow-hidden rounded-[4px] border border-line bg-popover p-1 text-popover-foreground shadow-floating outline-none'
+  'z-[75] min-w-44 overflow-hidden rounded-[4px] border border-line bg-popover p-1.5 text-popover-foreground shadow-floating outline-none'
 
 const itemClass =
-  'relative flex h-7 cursor-default select-none items-center rounded-[4px] px-2 text-left text-[14px] text-foreground outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground'
+  'relative flex h-8 cursor-default select-none items-center gap-2 rounded-[4px] px-2.5 text-left text-[14px] leading-5 text-foreground outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground'
 
 function Trigger(props: ComponentProps<typeof KDropdownMenu.Trigger>) {
   return <KDropdownMenu.Trigger {...props} />
@@ -48,10 +48,32 @@ function CheckboxItem(
     checkedIcon?: LucideIcon
   }
 ) {
-  const [local, others] = splitProps(props, ['class', 'onCheckedChange', 'children', 'checkedIcon'])
+  const [local, others] = splitProps(props, [
+    'class',
+    'onCheckedChange',
+    'onSelect',
+    'onClick',
+    'children',
+    'checkedIcon'
+  ])
+  let selected = false
+  const select = () => {
+    if (selected) return
+    selected = true
+    local.onSelect?.()
+    setTimeout(() => {
+      selected = false
+    }, 0)
+  }
   return (
     <KDropdownMenu.CheckboxItem
       {...others}
+      onSelect={select}
+      onClick={(event) => {
+        const handler = local.onClick as ((target: MouseEvent) => void) | undefined
+        handler?.(event)
+        select()
+      }}
       onChange={(checked) => local.onCheckedChange?.(checked)}
       class={cn(itemClass, 'group gap-3 data-[checked]:text-foreground', local.class)}
     >

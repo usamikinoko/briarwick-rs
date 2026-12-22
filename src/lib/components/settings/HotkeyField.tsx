@@ -32,7 +32,7 @@ export default function HotkeyField(props: { id: string; label: string }) {
     <button
       type="button"
       class={cn(
-        'h-7 w-24 shrink-0 rounded-[4px] border bg-surface px-2 text-[14px] leading-4 tabular-nums outline-none transition-colors',
+        'h-8 w-28 shrink-0 rounded-[4px] border bg-surface px-2.5 text-[14px] leading-5 tabular-nums outline-none transition-colors',
         listening()
           ? 'border-ring bg-accent text-foreground ring-2 ring-ring/15'
           : 'border-line text-foreground hover:border-line-strong focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15',

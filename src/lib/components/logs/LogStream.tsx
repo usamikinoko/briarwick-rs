@@ -102,7 +102,7 @@ export default function LogStream(props: { entries: readonly LogEntry[] }) {
     >
       <Show when={hidden() > 0}>
         <button
-          class="mb-1 block w-full px-4 py-2 text-left text-[14px] text-muted-foreground transition-colors hover:text-foreground"
+          class="mb-1 block w-full px-4 py-2.5 text-left text-[14px] leading-5 text-muted-foreground transition-colors hover:text-foreground"
           onClick={expand}
         >
           更早还有 {hidden()} 行，滚到顶部或点此展开
@@ -120,7 +120,7 @@ export default function LogStream(props: { entries: readonly LogEntry[] }) {
       </For>
 
       <Show when={props.entries.length === 0}>
-        <p class="px-4 py-6 text-[15px] text-muted-foreground">当前筛选条件下没有日志</p>
+        <p class="px-4 py-8 text-[15px] leading-6 text-muted-foreground">当前筛选条件下没有日志</p>
       </Show>
     </div>
   )

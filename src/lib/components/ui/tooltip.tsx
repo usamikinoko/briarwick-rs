@@ -36,7 +36,7 @@ export function Tooltip(props: {
         </KTooltip.Trigger>
         <KTooltip.Portal>
           <KTooltip.Content
-            class="bw-tooltip-in z-[90] max-w-[260px] rounded-[4px] bg-tip px-2 py-1 text-[14px] leading-4 text-tip-foreground shadow-floating outline-none"
+            class="bw-tooltip-in z-[90] max-w-[260px] rounded-[4px] bg-tip px-2.5 py-1.5 text-[14px] leading-5 text-tip-foreground shadow-floating outline-none"
             style={{ 'transform-origin': 'var(--kb-popper-content-transform-origin)' }}
           >
             {label()}

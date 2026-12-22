@@ -4,15 +4,15 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  height: 40px;
-  padding: 0 12px;
+  height: 44px;
+  padding: 0 16px;
   border-bottom: 1px solid rgb(var(--line) / 0.55);
 }
 
 .note-tools {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
 }
 
 .note-tools__sep {
@@ -26,8 +26,8 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 4px;
   color: rgb(var(--muted-foreground));
   transition:
@@ -60,8 +60,8 @@
   }
 
   svg {
-    width: 17px;
-    height: 17px;
+    width: 18px;
+    height: 18px;
     stroke-width: 2.1;
   }
 }
@@ -91,7 +91,7 @@
 .note-controls {
   position: absolute;
   top: 0;
-  right: 12px;
+  right: 16px;
   bottom: 0;
   display: flex;
   align-items: center;
@@ -100,14 +100,14 @@
 
 .note-stats {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
+  right: 16px;
+  bottom: 16px;
   z-index: 6;
   display: flex;
-  height: 30px;
+  height: 32px;
   align-items: center;
-  gap: 12px;
-  padding: 0 10px;
+  gap: 14px;
+  padding: 0 12px;
   border: 1px solid rgb(var(--line-strong));
   border-radius: 4px;
   background: rgb(var(--surface-raised));
@@ -136,15 +136,15 @@
 .note-outline {
   position: absolute;
   top: 16%;
-  right: 12px;
+  right: 16px;
   z-index: 5;
   display: flex;
   flex-direction: column;
-  width: 56px;
-  max-width: calc(100% - 24px);
-  max-height: min(54%, calc(100% - 112px));
+  width: 60px;
+  max-width: calc(100% - 32px);
+  max-height: min(54%, calc(100% - 120px));
   overflow: hidden;
-  padding: 5px;
+  padding: 6px;
   border: 1px solid rgb(var(--line-strong));
   border-radius: 4px;
   background: rgb(var(--surface-raised));
@@ -158,7 +158,7 @@
 
   &:hover,
   &:focus-within {
-    width: 232px;
+    width: 240px;
     box-shadow:
       0 12px 26px -10px rgb(0 0 0 / 0.3),
       0 2px 6px rgb(0 0 0 / 0.08);
@@ -171,7 +171,7 @@
   flex: none;
   align-items: center;
   gap: 6px;
-  height: 30px;
+  height: 32px;
   padding: 0 4px 4px;
   color: rgb(var(--muted-foreground));
   font-size: 14px;
@@ -224,7 +224,7 @@
   display: flex;
   align-items: center;
   width: 100%;
-  height: 30px;
+  height: 32px;
   overflow: hidden;
   padding: 0 8px 0 calc(6px + (var(--level) - 1) * 12px);
   border-radius: 4px;

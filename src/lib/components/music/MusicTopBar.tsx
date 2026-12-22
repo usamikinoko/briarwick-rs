@@ -16,8 +16,8 @@ import { MODE_ICONS, MODE_LABELS } from './mode'
 
 export default function MusicTopBar() {
   return (
-    <header class="flex h-12 shrink-0 items-center justify-between gap-4 border-b border-line bg-surface px-4">
-      <div class="flex min-w-0 items-center gap-2.5">
+    <header class="flex h-12 shrink-0 items-center justify-between gap-4 border-b border-line bg-surface px-5">
+      <div class="flex min-w-0 items-center gap-3">
         <span class="grid size-8 shrink-0 place-items-center rounded-[4px] bg-accent text-foreground">
           <Music2 class="size-[18px]" strokeWidth={1.9} />
         </span>
@@ -35,7 +35,7 @@ export default function MusicTopBar() {
         </div>
       </div>
 
-      <div class="flex shrink-0 items-center gap-1">
+      <div class="flex shrink-0 items-center gap-1.5">
         <Button
           variant="ghost"
           size="icon"

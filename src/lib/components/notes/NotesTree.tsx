@@ -254,7 +254,7 @@ export default function NotesTree(props: { store: NotesStore }) {
           tabindex="-1"
           data-note-drop={isFolder ? node.path : undefined}
           class={cn(
-            'flex h-7 items-center gap-1 rounded-[4px] pr-2 text-[14px] transition-colors',
+            'flex h-8 items-center gap-1.5 rounded-[4px] pr-2.5 text-[14px] leading-5 transition-colors',
             active()
               ? 'bg-accent font-medium text-foreground'
               : marked()
@@ -263,7 +263,7 @@ export default function NotesTree(props: { store: NotesStore }) {
             dropping() === node.path && 'bg-accent ring-1 ring-inset ring-ring/40',
             dragging()?.path === node.path && 'opacity-40'
           )}
-          style={{ 'padding-left': `${4 + depth * 12}px` }}
+          style={{ 'padding-left': `${6 + depth * 14}px` }}
           onPointerDown={(event) => pressRow(event, node)}
           onContextMenu={(event) =>
             contextMenu.show(event, isFolder ? folderMenu(node) : fileMenu(node))
@@ -271,10 +271,10 @@ export default function NotesTree(props: { store: NotesStore }) {
         >
           <Show
             when={isFolder && (node.children?.length ?? 0) > 0}
-            fallback={<span class="size-5 shrink-0" aria-hidden="true"></span>}
+            fallback={<span class="size-6 shrink-0" aria-hidden="true"></span>}
           >
             <button
-              class="grid size-5 shrink-0 place-items-center rounded-[4px] text-muted-foreground/70 transition-colors hover:bg-accent/60 hover:text-foreground"
+              class="grid size-6 shrink-0 place-items-center rounded-[4px] text-muted-foreground/70 transition-colors hover:bg-accent/60 hover:text-foreground"
               aria-label={open() ? `收起 ${node.name}` : `展开 ${node.name}`}
               aria-expanded={open()}
               onClick={() => props.store.toggleExpand(node.path)}
@@ -338,7 +338,7 @@ export default function NotesTree(props: { store: NotesStore }) {
       )}
       aria-label={props.store.label}
     >
-      <header class="flex h-10 shrink-0 items-center justify-center gap-1 border-b border-line px-2">
+      <header class="flex h-11 shrink-0 items-center justify-center gap-1 border-b border-line px-2">
         <Button
           size="icon"
           class="text-muted-foreground"
@@ -399,7 +399,7 @@ export default function NotesTree(props: { store: NotesStore }) {
       </header>
 
       <div
-        class="bw-no-scrollbar min-h-0 flex-1 overflow-y-auto px-2 py-2"
+        class="bw-no-scrollbar min-h-0 flex-1 space-y-0.5 overflow-y-auto px-2.5 py-2.5"
         data-no-overlay-scroll="true"
         role="tree"
         aria-label={`${props.store.label}文件树`}
@@ -423,12 +423,12 @@ export default function NotesTree(props: { store: NotesStore }) {
                 tabindex="-1"
                 data-note-drop={props.store.root}
                 class={cn(
-                  'flex h-7 items-center gap-1 rounded-[4px] px-2 text-[14px] text-foreground',
+                  'flex h-8 items-center gap-1.5 rounded-[4px] px-2.5 text-[14px] leading-5 text-foreground',
                   dropping() === props.store.root && 'bg-accent ring-1 ring-inset ring-ring/40'
                 )}
                 onContextMenu={(event) => contextMenu.show(event, rootMenu())}
               >
-                <span class="grid size-5 shrink-0 place-items-center">
+                <span class="grid size-6 shrink-0 place-items-center">
                   <FolderOpen class="size-[18px]" strokeWidth={1.9} />
                 </span>
                 <span class="min-w-0 flex-1 cursor-default truncate text-left">
@@ -459,7 +459,7 @@ export default function NotesTree(props: { store: NotesStore }) {
           <Show when={cursor()}>
             {(pos) => (
               <div
-                class="pointer-events-none fixed z-50 flex items-center gap-2 rounded-[4px] border border-line bg-surface px-2 py-1 text-[14px] text-foreground shadow-floating"
+                class="pointer-events-none fixed z-50 flex items-center gap-2 rounded-[4px] border border-line bg-surface px-2.5 py-1.5 text-[14px] leading-5 text-foreground shadow-floating"
                 style={{ left: `${pos().x + 14}px`, top: `${pos().y + 10}px` }}
               >
                 <Show

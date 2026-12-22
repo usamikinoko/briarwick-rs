@@ -14,21 +14,21 @@ const groups = HOTKEY_GROUPS.map((group, index) => ({
 export default function HotkeySettings() {
   return (
     <SettingsGroup title="语法快捷键">
-      <div class="flex flex-col px-4 py-2">
+      <div class="flex flex-col px-4 py-3">
         <For each={groups}>
           {(entry) => (
             <>
               <p
                 class={cn(
-                  'mb-1 text-[14px] font-medium tracking-wide text-muted-foreground/70',
-                  !entry.first && 'mt-2'
+                  'mb-2 text-[14px] font-medium leading-5 tracking-wide text-muted-foreground/70',
+                  !entry.first && 'mt-3'
                 )}
               >
                 {entry.group}
               </p>
               <For each={entry.items}>
                 {(item) => (
-                  <div class="flex min-w-0 items-center justify-between gap-2 py-1">
+                  <div class="flex min-w-0 items-center justify-between gap-3 py-1.5">
                     <span class="truncate text-[14px] leading-5 text-muted-foreground">{item.label}</span>
                     <HotkeyField id={item.id} label={item.label} />
                   </div>
@@ -39,7 +39,7 @@ export default function HotkeySettings() {
         </For>
       </div>
 
-      <footer class="flex items-center justify-end border-t border-line px-4 py-2">
+      <footer class="flex items-center justify-end border-t border-line px-4 py-2.5">
         <Button
           variant="ghost"
           size="sm"

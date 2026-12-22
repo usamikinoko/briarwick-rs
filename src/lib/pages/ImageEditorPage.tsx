@@ -33,20 +33,20 @@ export default function ImageEditorPage() {
 
   return (
     <section class="flex min-h-0 flex-1 flex-col bg-surface" aria-label="图像编辑">
-      <header class="flex h-10 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
+      <header class="flex h-11 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
         <div class="flex min-w-0 items-center gap-2">
           <WandSparkles class="size-[18px] shrink-0 text-muted-foreground" strokeWidth={1.9} />
           <h1 class="shrink-0 text-base font-semibold leading-6 text-foreground">图像编辑</h1>
         </div>
 
-        <nav class="flex shrink-0 items-center gap-1" aria-label="图像编辑工具">
+        <nav class="flex shrink-0 items-center gap-1.5" aria-label="图像编辑工具">
           <For each={IMAGING_TOOLS}>
             {(tool) => (
               <Tooltip label={tool.label}>
                 <button
                   type="button"
                   class={cn(
-                    'grid size-7 place-items-center rounded-[4px] border outline-none transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.96]',
+                    'grid size-8 place-items-center rounded-[4px] border outline-none transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.96]',
                     'focus-visible:ring-2 focus-visible:ring-ring/40',
                     active() === tool.id
                       ? 'border-ring bg-accent text-foreground'

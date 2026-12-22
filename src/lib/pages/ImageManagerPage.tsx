@@ -226,8 +226,8 @@ export default function ImageManagerPage() {
         </div>
 
         <div class="flex min-h-0 min-w-0 flex-1 flex-col">
-          <header class="flex h-10 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
-            <div class="flex min-w-0 items-center gap-1">
+          <header class="flex h-11 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
+            <div class="flex min-w-0 items-center gap-2">
               <Show when={!library.treeOpen}>
                 <Button
                   size="icon"
@@ -241,7 +241,7 @@ export default function ImageManagerPage() {
               <LibraryBreadcrumb />
             </div>
 
-            <div class="flex shrink-0 items-center gap-2">
+            <div class="flex shrink-0 items-center gap-2.5">
               <Button
                 variant="outline"
                 size="icon"
@@ -304,7 +304,7 @@ export default function ImageManagerPage() {
               <Match when={library.phase === 'error'}>
                 <div class="flex h-full flex-col items-center justify-center gap-3 text-center">
                   <Images class="size-8 text-muted-foreground/40" strokeWidth={1.4} />
-                  <p class="text-[14px] text-muted-foreground">
+                  <p class="text-[14px] leading-6 text-muted-foreground">
                     {library.reason === 'no-root' ? '还没有设置图像资源目录' : reasonText()}
                   </p>
                   <Show when={library.reason === 'no-root'}>
@@ -316,7 +316,7 @@ export default function ImageManagerPage() {
               </Match>
               <Match when={!library.listing}>
                 <div class="flex h-full items-center justify-center">
-                  <p class="text-[14px] text-muted-foreground">正在读取目录…</p>
+                  <p class="text-[14px] leading-6 text-muted-foreground">正在读取目录…</p>
                 </div>
               </Match>
               <Match when={library.masonry}>
@@ -358,7 +358,7 @@ export default function ImageManagerPage() {
 
                 <Show when={library.isEmpty}>
                   <div class="pointer-events-none flex h-full min-h-[200px] items-center justify-center">
-                    <p class="text-[14px] text-muted-foreground">这个目录还是空的，右键可以新建目录</p>
+                    <p class="text-[14px] leading-6 text-muted-foreground">这个目录还是空的，右键可以新建目录</p>
                   </div>
                 </Show>
               </Match>

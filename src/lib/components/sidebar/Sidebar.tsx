@@ -19,14 +19,14 @@ export function Sidebar() {
         items={NAV_ITEMS}
         label="页面导航"
         collapsed={collapsed()}
-        class="px-[7px] pt-2"
+        class="px-2 pt-2"
       />
       <div class="flex-1" aria-hidden="true" />
       <SidebarNav
         items={SPECIAL_ITEMS}
         label="专题导航"
         collapsed={collapsed()}
-        class="border-t border-line px-[7px] py-2"
+        class="border-t border-line px-2 py-2"
       />
     </aside>
   )

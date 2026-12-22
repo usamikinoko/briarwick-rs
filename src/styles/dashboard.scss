@@ -24,9 +24,9 @@ html[data-theme='dark'] {
 .dash-card {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   min-width: 0;
-  padding: 16px;
+  padding: 18px;
   border: 1px solid rgb(var(--line));
   border-radius: 4px;
   background: rgb(var(--surface));
@@ -37,7 +37,7 @@ html[data-theme='dark'] {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
 }
 
@@ -96,7 +96,7 @@ html[data-theme='dark'] {
 
 .dash-panel {
   min-width: 0;
-  padding: 16px;
+  padding: 18px;
   border: 1px solid rgb(var(--line));
   border-radius: 4px;
   background: rgb(var(--surface));
@@ -109,7 +109,7 @@ html[data-theme='dark'] {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .dash-panel__title {
@@ -278,8 +278,8 @@ html[data-theme='dark'] {
 .dash-tip {
   position: absolute;
   z-index: 30;
-  min-width: 136px;
-  padding: 8px 12px;
+  min-width: 148px;
+  padding: 10px 14px;
   border: 1px solid rgb(var(--line));
   border-radius: 4px;
   background: rgb(var(--popover));
@@ -322,8 +322,8 @@ html[data-theme='dark'] {
 .dash-bar-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 4px 8px;
+  gap: 14px;
+  padding: 6px 10px;
   border-radius: 4px;
 }
 

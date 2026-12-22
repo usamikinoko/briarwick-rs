@@ -85,18 +85,18 @@ export default function DashboardPage() {
 
   return (
     <section class="flex min-h-0 flex-1 flex-col bg-surface" aria-label="全量看板">
-      <header class="flex h-10 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
+      <header class="flex h-11 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
         <div class="flex min-w-0 items-center gap-2">
           <LayoutDashboard class="size-[18px] shrink-0 text-muted-foreground" strokeWidth={1.9} />
           <h1 class="shrink-0 text-base font-semibold leading-6 text-foreground">全量看板</h1>
           <Show when={collectedAt() > 0}>
-            <span class="truncate text-[14px] text-muted-foreground">
+            <span class="truncate text-[14px] leading-5 text-muted-foreground">
               上次统计 {formatStamp(collectedAt())}
             </span>
           </Show>
         </div>
 
-        <div class="flex shrink-0 items-center gap-2">
+        <div class="flex shrink-0 items-center gap-2.5">
           <Button
             variant="outline"
             size="icon"

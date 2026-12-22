@@ -9,13 +9,13 @@ export default function SettingsNav() {
 
   return (
     <aside class="flex w-60 shrink-0 flex-col" aria-label="设置分类">
-      <nav class="flex flex-col gap-1">
+      <nav class="flex flex-col gap-1.5">
         <For each={SETTINGS_SECTIONS}>
           {(section) => (
             <button
               type="button"
               class={cn(
-                'flex h-7 w-full items-center gap-2 rounded-[4px] px-2.5 text-left text-[14px] outline-none transition-colors',
+                'flex h-8 w-full items-center gap-2.5 rounded-[4px] px-3 text-left text-[14px] leading-5 outline-none transition-colors',
                 'focus-visible:ring-2 focus-visible:ring-ring/30',
                 active() === section.id
                   ? 'bg-accent font-medium text-foreground'

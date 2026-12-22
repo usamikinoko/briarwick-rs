@@ -9,7 +9,7 @@ export function Switch(props: { checked: boolean; label: string; onchange: (next
       aria-label={props.label}
       disabled={props.disabled}
       class={cn(
-        'relative inline-flex h-5 w-8 shrink-0 items-center rounded-[3px] outline-none ring-1 ring-inset transition-colors',
+        'relative inline-flex h-6 w-10 shrink-0 items-center rounded-[3px] outline-none ring-1 ring-inset transition-colors',
         'focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50',
         props.checked ? 'bg-primary ring-primary' : 'bg-muted ring-line'
       )}
@@ -17,9 +17,9 @@ export function Switch(props: { checked: boolean; label: string; onchange: (next
     >
       <span
         class={cn(
-          'absolute left-1 top-1/2 size-4 -translate-y-1/2 rounded-[2px] shadow-sm transition-transform',
+          'absolute left-[3px] top-1/2 size-[18px] -translate-y-1/2 rounded-[2px] shadow-sm transition-transform',
           props.checked
-            ? 'translate-x-3 bg-primary-foreground'
+            ? 'translate-x-4 bg-primary-foreground'
             : 'translate-x-0 bg-foreground/50'
         )}
       />

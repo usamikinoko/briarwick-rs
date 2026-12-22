@@ -31,7 +31,7 @@ export default function SettingsPage() {
 
   return (
     <section class="flex min-h-0 flex-1 flex-col bg-surface" aria-label="设置">
-      <header class="flex h-10 shrink-0 items-center border-b border-line px-4">
+      <header class="flex h-11 shrink-0 items-center border-b border-line px-4">
         <h1 class="text-base font-semibold leading-6 text-foreground">设置</h1>
       </header>
 
@@ -71,7 +71,7 @@ export default function SettingsPage() {
       </div>
 
       <Show when={editable()}>
-        <footer class="flex h-10 shrink-0 items-center justify-between gap-4 border-t border-line px-4">
+        <footer class="flex h-11 shrink-0 items-center justify-between gap-4 border-t border-line px-4">
           <p
             class={cn(
               'text-[14px] leading-5',
@@ -85,7 +85,7 @@ export default function SettingsPage() {
             <Show when={saveState() === 'error'}>保存失败，请检查配置文件是否可写</Show>
           </p>
 
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2.5">
             <Button
               variant="outline"
               size="sm"

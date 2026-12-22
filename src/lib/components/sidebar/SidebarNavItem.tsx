@@ -21,8 +21,8 @@ export function SidebarNavItem(props: {
       <button
         type="button"
         class={cn(
-          'relative flex h-8 w-full shrink-0 items-center gap-2 overflow-hidden rounded-[4px] text-left text-[14px] outline-none',
-          props.collapsed ? 'justify-center px-0' : 'px-2',
+          'relative flex h-8 w-full shrink-0 items-center gap-2.5 overflow-hidden rounded-[4px] text-left text-[14px] leading-5 outline-none',
+          props.collapsed ? 'justify-center px-0' : 'px-2.5',
           'transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.98]',
           'focus-visible:ring-2 focus-visible:ring-ring/40',
           props.active

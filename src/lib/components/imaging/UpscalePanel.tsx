@@ -43,7 +43,7 @@ export default function UpscalePanel(props: { session: UpscaleSession }) {
       />
 
       <PanelSection title="图像">
-        <div class="flex gap-2">
+        <div class="flex gap-2.5">
           <Button
             variant="outline"
             size="sm"
@@ -68,7 +68,7 @@ export default function UpscalePanel(props: { session: UpscaleSession }) {
       </PanelSection>
 
       <PanelSection title="放大倍数">
-        <div class="flex gap-2">
+        <div class="flex gap-2.5">
           <For each={UPSCALE_FACTORS}>
             {(factor) => (
               <OptionButton
@@ -89,7 +89,7 @@ export default function UpscalePanel(props: { session: UpscaleSession }) {
 
       <PanelSection title="输出">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[14px] text-muted-foreground">压缩体积</span>
+          <span class="text-[14px] leading-5 text-muted-foreground">压缩体积</span>
           <Switch
             checked={params().compress}
             label="压缩体积"
@@ -98,7 +98,7 @@ export default function UpscalePanel(props: { session: UpscaleSession }) {
         </div>
 
         <Show when={params().compress}>
-          <div class="mt-2 flex gap-2">
+          <div class="mt-3 flex gap-2.5">
             <For each={COMPRESS_LIMITS}>
               {(limit) => (
                 <OptionButton

@@ -29,7 +29,7 @@ export default function MusicPlayer() {
         }}
       />
 
-      <div class="relative z-0 mx-auto flex h-full w-full max-w-[680px] flex-col items-center justify-center gap-6 px-8 py-8">
+      <div class="relative z-0 mx-auto flex h-full w-full max-w-[720px] flex-col items-center justify-center gap-6 px-8 py-8">
         <div class="grid size-44 shrink-0 place-items-center rounded-full border border-line bg-accent/70 shadow-floating">
           <div
             class="grid size-36 animate-spin place-items-center rounded-full bg-surface shadow-soft motion-reduce:animate-none"
@@ -55,8 +55,8 @@ export default function MusicPlayer() {
           </p>
         </div>
 
-        <div class="flex w-full items-center gap-3">
-          <span class="w-12 shrink-0 text-right text-[14px] tabular-nums text-muted-foreground">
+        <div class="flex w-full items-center gap-4">
+          <span class="w-14 shrink-0 text-right text-[14px] tabular-nums leading-5 text-muted-foreground">
             {formatTime(music.time)}
           </span>
           <input
@@ -70,12 +70,12 @@ export default function MusicPlayer() {
             aria-label="播放进度"
             onInput={(event) => music.seek(Number(event.currentTarget.value))}
           />
-          <span class="w-12 shrink-0 text-[14px] tabular-nums text-muted-foreground">
+          <span class="w-14 shrink-0 text-[14px] tabular-nums leading-5 text-muted-foreground">
             {formatTime(music.duration)}
           </span>
         </div>
 
-        <div class="flex items-center justify-center gap-2">
+        <div class="flex items-center justify-center gap-2.5">
           <Button
             variant="ghost"
             size="icon"
@@ -135,13 +135,13 @@ export default function MusicPlayer() {
           </Button>
         </div>
 
-        <div class="flex items-center gap-1 rounded-[4px] bg-muted/60 p-1" role="group" aria-label="播放倍速">
+        <div class="flex items-center gap-1 rounded-[4px] bg-muted/60 p-1.5" role="group" aria-label="播放倍速">
           <For each={PLAYBACK_SPEEDS}>
             {(rate) => (
               <button
                 type="button"
                 class={cn(
-                  'flex h-7 items-center rounded-[4px] px-2.5 text-[14px] font-medium leading-none transition-colors',
+                  'flex h-8 items-center rounded-[4px] px-3 text-[14px] font-medium leading-none transition-colors',
                   music.speed === rate
                     ? 'bg-surface text-foreground shadow-soft'
                     : 'text-muted-foreground hover:text-foreground'

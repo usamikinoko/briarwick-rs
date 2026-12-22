@@ -32,10 +32,10 @@ export default function CropTool() {
       <div class="flex min-h-0 min-w-0 flex-1 flex-col">
         <CropStage session={session} />
 
-        <footer class="flex h-10 shrink-0 items-center justify-between gap-4 border-t border-line px-4">
-          <span class="truncate text-[14px] tabular-nums text-muted-foreground">{info()}</span>
+        <footer class="flex h-11 shrink-0 items-center justify-between gap-4 border-t border-line px-4">
+          <span class="truncate text-[14px] leading-5 tabular-nums text-muted-foreground">{info()}</span>
 
-          <div class="flex shrink-0 items-center gap-2">
+          <div class="flex shrink-0 items-center gap-2.5">
             <Button variant="outline" size="sm" disabled={!image()} onClick={() => session.clear()}>
               <Trash class="size-[18px]" strokeWidth={1.9} />
               清空

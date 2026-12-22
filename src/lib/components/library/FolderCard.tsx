@@ -153,7 +153,7 @@ export default function FolderCard(props: {
     <button
       type="button"
       data-card="folder"
-      class="group relative flex aspect-square flex-col items-center justify-center gap-1.5 rounded-[4px] p-1 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+      class="group relative flex aspect-square flex-col items-center justify-center gap-2 rounded-[4px] p-1.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
       onClick={() => props.onOpen(props.folder.path)}
       onContextMenu={(event) => props.onMenu(event)}
     >
@@ -174,13 +174,13 @@ export default function FolderCard(props: {
         </span>
       </span>
 
-      <span class="pointer-events-none relative z-30 flex w-full shrink-0 items-center justify-center gap-1.5 px-1">
-        <span class="inline-flex h-[22px] min-w-0 max-w-[calc(100%-3rem)] items-center rounded-[4px] border border-line-strong bg-muted px-2 shadow-[0_2px_8px_-2px_hsl(0_0%_0%/0.32)] backdrop-blur-sm">
+      <span class="pointer-events-none relative z-30 flex w-full shrink-0 items-center justify-center gap-2 px-1">
+        <span class="inline-flex h-7 min-w-0 max-w-[calc(100%-3.5rem)] items-center rounded-[4px] border border-line-strong bg-muted px-2.5 shadow-[0_2px_8px_-2px_hsl(0_0%_0%/0.32)] backdrop-blur-sm">
           <span class="truncate text-[14px] font-medium leading-none text-foreground">
             {props.folder.name}
           </span>
         </span>
-        <span class="inline-flex h-[22px] shrink-0 items-center rounded-[4px] border border-line-strong bg-muted px-2 text-[14px] leading-none tabular-nums text-foreground/80 shadow-[0_2px_8px_-2px_hsl(0_0%_0%/0.32)] backdrop-blur-sm">
+        <span class="inline-flex h-7 shrink-0 items-center rounded-[4px] border border-line-strong bg-muted px-2.5 text-[14px] leading-none tabular-nums text-foreground/80 shadow-[0_2px_8px_-2px_hsl(0_0%_0%/0.32)] backdrop-blur-sm">
           {props.folder.imageCount}
         </span>
       </span>

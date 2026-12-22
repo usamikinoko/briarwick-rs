@@ -69,7 +69,7 @@ export function NameDialog() {
               ref={input}
               value={value()}
               onInput={(event) => setValue(event.currentTarget.value)}
-              class="h-7 w-full rounded-[4px] border border-line bg-surface px-2 text-[14px] leading-4 text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/15"
+              class="h-8 w-full rounded-[4px] border border-line bg-surface px-2.5 text-[14px] leading-5 text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/15"
               placeholder={current().placeholder ?? '名称'}
               spellcheck={false}
               autocomplete="off"
@@ -110,7 +110,7 @@ export function ConfirmDialog() {
             </>
           }
         >
-          <p class="whitespace-pre-wrap text-[14px] leading-5 text-foreground">{current().message}</p>
+          <p class="whitespace-pre-wrap text-[14px] leading-6 text-foreground">{current().message}</p>
         </Modal>
       )}
     </Show>
@@ -142,7 +142,7 @@ export function CompressDialog() {
             </>
           }
         >
-          <p class="whitespace-pre-wrap text-[14px] leading-5 text-foreground">{current().message}</p>
+          <p class="whitespace-pre-wrap text-[14px] leading-6 text-foreground">{current().message}</p>
         </Modal>
       )}
     </Show>

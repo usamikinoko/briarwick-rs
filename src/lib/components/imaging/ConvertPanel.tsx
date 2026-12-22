@@ -37,7 +37,7 @@ export default function ConvertPanel(props: { session: ConvertSession }) {
       />
 
       <PanelSection title="图像">
-        <div class="flex gap-2">
+        <div class="flex gap-2.5">
           <Button
             variant="outline"
             size="sm"
@@ -71,7 +71,7 @@ export default function ConvertPanel(props: { session: ConvertSession }) {
       </PanelSection>
 
       <PanelSection title="输出体积">
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-2 gap-2.5">
           <For each={VOLUME_PRESETS}>
             {(preset) => (
               <OptionButton

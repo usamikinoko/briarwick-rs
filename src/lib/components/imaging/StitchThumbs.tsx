@@ -7,12 +7,12 @@ export default function StitchThumbs(props: {
   onRemove: (id: number) => void
 }) {
   return (
-    <div class="flex flex-col gap-1">
+    <div class="flex flex-col gap-1.5">
       <For each={props.images}>
         {(image) => (
-          <div class="flex items-center gap-2 rounded-[4px] bg-accent/60 py-1 pl-1 pr-1">
+          <div class="flex items-center gap-2.5 rounded-[4px] bg-accent/60 py-1.5 pl-1.5 pr-1.5">
             <img
-              class="size-8 shrink-0 rounded-[4px] border border-line object-cover"
+              class="size-10 shrink-0 rounded-[4px] border border-line object-cover"
               src={image.thumb}
               alt=""
               draggable={false}

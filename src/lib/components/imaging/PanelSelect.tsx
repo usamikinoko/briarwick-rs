@@ -14,7 +14,7 @@ export function PanelSelect(props: {
     <DropdownMenu.Root>
       <DropdownMenu.Trigger
         type="button"
-        class="flex h-7 w-full items-center justify-between gap-2 rounded-[4px] border border-line bg-surface px-2 text-[14px] leading-4 text-foreground outline-none transition-colors hover:border-input focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15 data-[expanded]:border-ring data-[expanded]:ring-2 data-[expanded]:ring-ring/15"
+        class="flex h-8 w-full items-center justify-between gap-2.5 rounded-[4px] border border-line bg-surface px-2.5 text-[14px] leading-5 text-foreground outline-none transition-colors hover:border-input focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15 data-[expanded]:border-ring data-[expanded]:ring-2 data-[expanded]:ring-ring/15"
         aria-label={props.ariaLabel}
       >
         <span class="truncate">{current()?.name}</span>

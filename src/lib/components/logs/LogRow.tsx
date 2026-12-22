@@ -15,7 +15,7 @@ export default function LogRow(props: {
   return (
     <div
       class={cn(
-        'group flex cursor-pointer items-start gap-3 border-l-2 border-transparent px-4 py-1.5 transition-colors hover:bg-accent/60',
+        'group flex cursor-pointer items-start gap-4 border-l-2 border-transparent px-4 py-2 transition-colors hover:bg-accent/60',
         props.entry.level === 'error' && 'border-l-destructive/50 bg-destructive/[0.04]',
         props.entry.level === 'warn' && 'border-l-warn/40',
         props.marked && 'bg-accent hover:bg-accent/80'
@@ -33,7 +33,7 @@ export default function LogRow(props: {
 
       <span
         class={cn(
-          'w-16 shrink-0 rounded-[3px] px-1.5 py-0.5 text-center text-[14px] font-semibold leading-5',
+          'w-[72px] shrink-0 rounded-[3px] px-2 py-0.5 text-center text-[14px] font-semibold leading-5',
           tone().badge
         )}
       >

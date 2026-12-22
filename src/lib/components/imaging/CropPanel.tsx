@@ -35,7 +35,7 @@ export default function CropPanel(props: { session: CropSession }) {
       />
 
       <PanelSection title="图像">
-        <div class="flex gap-2">
+        <div class="flex gap-2.5">
           <Button
             variant="outline"
             size="sm"
@@ -60,7 +60,7 @@ export default function CropPanel(props: { session: CropSession }) {
       </PanelSection>
 
       <PanelSection title="裁剪形状">
-        <div class="flex gap-2">
+        <div class="flex gap-2.5">
           <OptionButton
             label="矩形"
             icon={Square}
@@ -89,7 +89,7 @@ export default function CropPanel(props: { session: CropSession }) {
               />
 
               <Show when={custom()}>
-                <div class="mt-2 flex gap-2">
+                <div class="mt-3 flex gap-2.5">
                   <OptionButton
                     label="比例"
                     active={params().custom === 'ratio'}
@@ -105,7 +105,7 @@ export default function CropPanel(props: { session: CropSession }) {
                 <Show
                   when={params().custom === 'ratio'}
                   fallback={
-                    <div class="mt-2 flex flex-col gap-2">
+                    <div class="mt-3 flex flex-col gap-2.5">
                       <PanelField
                         label="宽"
                         suffix="px"
@@ -121,7 +121,7 @@ export default function CropPanel(props: { session: CropSession }) {
                     </div>
                   }
                 >
-                  <div class="mt-2 flex items-center gap-2">
+                  <div class="mt-3 flex items-center gap-2.5">
                     <PanelField
                       label="宽"
                       value={params().ratioW}
@@ -150,7 +150,7 @@ export default function CropPanel(props: { session: CropSession }) {
 
       <PanelSection title="输出">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[14px] text-muted-foreground">压缩图像</span>
+          <span class="text-[14px] leading-5 text-muted-foreground">压缩图像</span>
           <Switch
             checked={params().compress}
             label="压缩图像"
@@ -159,7 +159,7 @@ export default function CropPanel(props: { session: CropSession }) {
         </div>
 
         <Show when={params().compress}>
-          <div class="mt-2 flex gap-2">
+          <div class="mt-3 flex gap-2.5">
             <For each={COMPRESS_LIMITS}>
               {(limit) => (
                 <OptionButton

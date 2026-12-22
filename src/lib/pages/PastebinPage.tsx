@@ -118,7 +118,7 @@ export default function PastebinPage() {
 
   return (
     <section class="flex min-h-0 flex-1 flex-col bg-surface" aria-label="贴文简仓">
-      <header class="flex h-10 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
+      <header class="flex h-11 shrink-0 items-center justify-between gap-4 border-b border-line px-4">
         <div class="flex items-baseline gap-2">
           <h1 class="text-base font-semibold leading-6 text-foreground">贴文简仓</h1>
           <span class="text-[14px] text-muted-foreground">

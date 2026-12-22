@@ -35,7 +35,7 @@ export default function StitchPanel(props: { session: StitchSession }) {
       />
 
       <PanelSection title="图像">
-        <div class="flex gap-2">
+        <div class="flex gap-2.5">
           <Button
             variant="outline"
             size="sm"
@@ -59,21 +59,21 @@ export default function StitchPanel(props: { session: StitchSession }) {
         </div>
 
         <Show when={props.session.images.length > 0}>
-          <div class="mt-2">
+          <div class="mt-3">
             <StitchThumbs images={props.session.images} onRemove={(id) => props.session.remove(id)} />
           </div>
         </Show>
       </PanelSection>
 
       <PanelSection title="拼接布局">
-        <div class="flex gap-2">
+        <div class="flex gap-2.5">
           <For each={STITCH_LAYOUTS}>
             {(layout) => (
               <Tooltip label={layout.name} class="flex-1 min-w-0">
                 <button
                   type="button"
                   class={cn(
-                    'grid h-7 min-w-0 flex-1 place-items-center rounded-[4px] border outline-none transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.98]',
+                    'grid h-8 min-w-0 flex-1 place-items-center rounded-[4px] border outline-none transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.98]',
                     'focus-visible:ring-2 focus-visible:ring-ring/25',
                     props.session.layout === layout.id
                       ? 'border-ring bg-accent text-foreground'
@@ -99,7 +99,7 @@ export default function StitchPanel(props: { session: StitchSession }) {
 
       <PanelSection title="输出">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[14px] text-muted-foreground">压缩图像</span>
+          <span class="text-[14px] leading-5 text-muted-foreground">压缩图像</span>
           <Switch
             checked={params().compress}
             label="压缩图像"
@@ -108,7 +108,7 @@ export default function StitchPanel(props: { session: StitchSession }) {
         </div>
 
         <Show when={params().compress}>
-          <div class="mt-2 flex gap-2">
+          <div class="mt-3 flex gap-2.5">
             <For each={COMPRESS_LIMITS}>
               {(limit) => (
                 <OptionButton

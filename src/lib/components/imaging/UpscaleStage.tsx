@@ -184,13 +184,13 @@ export default function UpscaleStage(props: { session: UpscaleSession }) {
       <Show when={!source()}>
         <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2">
           <ImagePlus class="size-8 text-muted-foreground/25" strokeWidth={1.4} />
-          <p class="text-[14px] text-muted-foreground/70">还没有图像</p>
+          <p class="text-[14px] leading-5 text-muted-foreground/70">还没有图像</p>
         </div>
       </Show>
 
       <Show when={result()}>
-        <span class="pointer-events-none absolute left-3 top-2 rounded-[4px] bg-surface/85 px-2 py-1 text-[14px] leading-4 text-muted-foreground">原图</span>
-        <span class="pointer-events-none absolute right-3 top-2 rounded-[4px] bg-surface/85 px-2 py-1 text-[14px] leading-4 text-foreground">
+        <span class="pointer-events-none absolute left-3 top-2 rounded-[4px] bg-surface/85 px-2.5 py-1.5 text-[14px] leading-5 text-muted-foreground">原图</span>
+        <span class="pointer-events-none absolute right-3 top-2 rounded-[4px] bg-surface/85 px-2.5 py-1.5 text-[14px] leading-5 text-foreground">
           提升 {props.session.factor}×
         </span>
       </Show>

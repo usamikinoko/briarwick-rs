@@ -20,14 +20,14 @@ export function Modal(props: {
             props.class
           )}
         >
-          <div class="flex h-10 shrink-0 items-center justify-between gap-3 border-b border-line px-4">
-            <KDialog.Title class="truncate text-base font-semibold text-foreground">{props.title}</KDialog.Title>
+          <div class="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-line px-5">
+            <KDialog.Title class="truncate text-base font-semibold leading-6 text-foreground">{props.title}</KDialog.Title>
           </div>
-          <div class="min-h-0 flex-1 overflow-y-auto px-4 py-3 text-[14px] leading-5 text-muted-foreground">
+          <div class="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-[14px] leading-6 text-muted-foreground">
             {props.children}
           </div>
           <Show when={props.footer}>
-            <div class="flex shrink-0 items-center justify-end gap-2 border-t border-line px-4 py-2">
+            <div class="flex shrink-0 items-center justify-end gap-2.5 border-t border-line px-5 py-2.5">
               {props.footer}
             </div>
           </Show>
