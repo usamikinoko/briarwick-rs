@@ -21,7 +21,7 @@ export default function ThemeChoice() {
         <Sun class="absolute left-[5px] top-1/2 size-3 -translate-y-1/2 text-primary-foreground/80" strokeWidth={2} />
       </Show>
       <span
-        class={`absolute left-[3px] top-1/2 size-[18px] -translate-y-1/2 rounded-[2px] shadow-sm transition-transform ${dark() ? 'translate-x-4 bg-primary-foreground' : 'translate-x-0 bg-foreground/50'}`}
+        class={`absolute left-[3px] top-1/2 size-[18px] -translate-y-1/2 rounded-[2px] transition-transform ${dark() ? 'translate-x-4 bg-primary-foreground' : 'translate-x-0 bg-foreground/50'}`}
       />
     </button>
   )

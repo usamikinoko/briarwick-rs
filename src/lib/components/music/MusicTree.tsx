@@ -243,7 +243,7 @@ export default function MusicTree() {
           tabindex="-1"
           data-music-drop={isFolder ? node.path : undefined}
           class={cn(
-            'flex h-8 items-center gap-1.5 rounded-[4px] pr-2.5 text-[13px] leading-5 transition-colors',
+            'flex h-8 items-center gap-2 rounded-[4px] pr-3 text-[13px] leading-5 transition-colors',
             active() || marked()
               ? 'bg-accent font-medium text-foreground'
               : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground',
@@ -267,7 +267,7 @@ export default function MusicTree() {
               onClick={() => music.toggleExpand(node.path)}
             >
               <ChevronRight
-                class={cn('size-[18px] transition-transform', open() && 'rotate-90')}
+                class={cn('size-4 transition-transform', open() && 'rotate-90')}
                 strokeWidth={2.2}
               />
             </button>
@@ -280,13 +280,13 @@ export default function MusicTree() {
           >
             <Show
               when={isFolder}
-              fallback={<Music2 class="size-[18px] shrink-0" strokeWidth={1.9} />}
+              fallback={<Music2 class="size-4 shrink-0" strokeWidth={1.9} />}
             >
               <Show
                 when={open()}
-                fallback={<Folder class="size-[18px] shrink-0" strokeWidth={1.9} />}
+                fallback={<Folder class="size-4 shrink-0" strokeWidth={1.9} />}
               >
-                <FolderOpen class="size-[18px] shrink-0" strokeWidth={1.9} />
+                <FolderOpen class="size-4 shrink-0" strokeWidth={1.9} />
               </Show>
             </Show>
             <span class="truncate">{node.name}</span>
@@ -311,7 +311,7 @@ export default function MusicTree() {
   return (
     <aside
       class={cn(
-        'flex h-full w-[280px] shrink-0 flex-col border-r border-line bg-surface', 
+        'flex h-full w-60 shrink-0 flex-col border-r border-line bg-surface', 
         dragging() && 'select-none'
       )}
       aria-label="音乐文件树"
@@ -323,7 +323,7 @@ export default function MusicTree() {
           tooltip="新建目录"
           onClick={() => void askNew(music.targetDir || music.root)}
         >
-          <FolderPlus class="size-[18px]" strokeWidth={1.9} />
+          <FolderPlus class="size-4" strokeWidth={1.9} />
         </Button>
         <Button
           size="icon"
@@ -333,7 +333,7 @@ export default function MusicTree() {
           onClick={() => void music.refresh()}
         >
           <RefreshCw
-            class={cn('size-[18px]', music.phase === 'loading' && 'animate-spin')}
+            class={cn('size-4', music.phase === 'loading' && 'animate-spin')}
             strokeWidth={1.9}
           />
         </Button>
@@ -343,7 +343,7 @@ export default function MusicTree() {
           tooltip={music.sortLabel}
           onClick={() => music.cycleSort()}
         >
-          <ArrowUpDown class="size-[18px]" strokeWidth={1.9} />
+          <ArrowUpDown class="size-4" strokeWidth={1.9} />
         </Button>
         <Button
           size="icon"
@@ -353,9 +353,9 @@ export default function MusicTree() {
         >
           <Show
             when={music.anyExpanded}
-            fallback={<ChevronsUpDown class="size-[18px]" strokeWidth={1.9} />}
+            fallback={<ChevronsUpDown class="size-4" strokeWidth={1.9} />}
           >
-            <ChevronsDownUp class="size-[18px]" strokeWidth={1.9} />
+            <ChevronsDownUp class="size-4" strokeWidth={1.9} />
           </Show>
         </Button>
         <Button
@@ -369,9 +369,9 @@ export default function MusicTree() {
         >
           <Show
             when={sync.running}
-            fallback={<CloudUpload class="size-[18px]" strokeWidth={1.9} />}
+            fallback={<CloudUpload class="size-4" strokeWidth={1.9} />}
           >
-            <Square class="size-[18px]" strokeWidth={2} />
+            <Square class="size-4" strokeWidth={2} />
           </Show>
         </Button>
       </header>
@@ -399,13 +399,13 @@ export default function MusicTree() {
                 tabindex="-1"
                 data-music-drop={music.root}
                 class={cn(
-                  'flex h-8 items-center gap-1.5 rounded-[4px] px-2.5 text-[13px] leading-5 text-foreground',
+                  'flex h-8 items-center gap-2 rounded-[4px] px-3 text-[13px] leading-5 text-foreground',
                   dropping() === music.root && 'bg-accent ring-1 ring-inset ring-ring/40'
                 )}
                 onContextMenu={(event) => contextMenu.show(event, rootMenu())}
               >
                 <span class="grid size-6 shrink-0 place-items-center">
-                  <FolderOpen class="size-[18px]" strokeWidth={1.9} />
+                  <FolderOpen class="size-4" strokeWidth={1.9} />
                 </span>
                 <span class="min-w-0 flex-1 cursor-default truncate text-left">
                   {music.rootName}
@@ -433,14 +433,14 @@ export default function MusicTree() {
           <Show when={cursor()}>
             {(pos) => (
               <div
-                class="pointer-events-none fixed z-50 flex items-center gap-2 rounded-[4px] border border-line bg-surface px-2.5 py-1.5 text-[13px] leading-5 text-foreground shadow-floating"
+                class="pointer-events-none fixed z-50 flex items-center gap-2 rounded-[4px] border border-line bg-surface px-3 py-1.5 text-[13px] leading-5 text-foreground shadow-floating"
                 style={{ left: `${pos().x + 14}px`, top: `${pos().y + 10}px` }}
               >
                 <Show
                   when={item().kind === 'folder'}
-                  fallback={<Music2 class="size-[18px] shrink-0" strokeWidth={1.9} />}
+                  fallback={<Music2 class="size-4 shrink-0" strokeWidth={1.9} />}
                 >
-                  <Folder class="size-[18px] shrink-0" strokeWidth={1.9} />
+                  <Folder class="size-4 shrink-0" strokeWidth={1.9} />
                 </Show>
                 <span class="max-w-[150px] truncate">{item().name}</span>
               </div>

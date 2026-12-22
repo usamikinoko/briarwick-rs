@@ -32,14 +32,14 @@ export default function SettingsPage() {
   return (
     <section class="flex min-h-0 flex-1 flex-col bg-surface" aria-label="设置">
       <header class="flex h-11 shrink-0 items-center border-b border-line px-4">
-        <h1 class="text-base font-semibold leading-6 text-foreground">设置</h1>
+        <h1 class="text-[18px] font-bold leading-7 text-foreground">设置</h1>
       </header>
 
       <div class="min-h-0 flex-1 overflow-y-auto">
         <div class="mx-auto flex w-full max-w-[980px] items-start gap-8 px-6 py-8">
           <SettingsNav />
 
-          <div class="flex min-w-0 flex-1 flex-col gap-6">
+          <div class="flex min-w-0 flex-1 flex-col gap-8">
             <Switch fallback={<SectionPlaceholder title={sectionLabel(section())} />}>
               <Match when={section() === 'general'}>
                 <GeneralSection />
@@ -85,11 +85,11 @@ export default function SettingsPage() {
             <Show when={saveState() === 'error'}>保存失败，请检查配置文件是否可写</Show>
           </p>
 
-          <div class="flex items-center gap-2.5">
+          <div class="flex items-center gap-2">
             <Button
               variant="outline"
               size="sm"
-              class="min-w-14"
+              class="h-8 min-w-14 px-4 text-[13px]"
               disabled={!dirty() || saveState() === 'saving'}
               onClick={cancelDraft}
             >
@@ -98,7 +98,7 @@ export default function SettingsPage() {
             <Button
               variant="solid"
               size="sm"
-              class="min-w-14"
+              class="h-8 min-w-14 px-4 text-[13px]"
               disabled={!dirty() || saveState() === 'saving'}
               onClick={() => void commitDraft()}
             >

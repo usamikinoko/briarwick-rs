@@ -27,9 +27,9 @@ export default function MusicPlayer() {
   return (
     <div class="flex min-h-0 flex-1 flex-col overflow-hidden">
       <div class="mx-auto flex h-full w-full max-w-[720px] flex-col items-center justify-center gap-6 px-8 py-8">
-        <div class="mx-auto grid size-44 shrink-0 place-items-center rounded-full border border-line bg-accent/70 shadow-floating">
+        <div class="mx-auto grid size-44 shrink-0 place-items-center rounded-full border border-line bg-accent/70 shadow-soft">
           <div
-            class="grid size-36 animate-spin place-items-center rounded-full bg-surface shadow-soft motion-reduce:animate-none"
+            class="grid size-36 animate-spin place-items-center rounded-full bg-surface motion-reduce:animate-none"
             style={{ 'animation-duration': '18s', 'animation-play-state': music.playing ? 'running' : 'paused' }}
           >
             <Show
@@ -72,7 +72,7 @@ export default function MusicPlayer() {
           </span>
         </div>
 
-        <div class="mx-auto flex items-center justify-center gap-2.5">
+        <div class="mx-auto flex items-center justify-center gap-2">
           <Button
             variant="ghost"
             size="icon"
@@ -80,7 +80,7 @@ export default function MusicPlayer() {
             tooltip={MODE_LABELS[music.mode]}
             onClick={() => music.cycleMode()}
           >
-            <Dynamic component={MODE_ICONS[music.mode]} class="size-[18px]" strokeWidth={1.9} />
+            <Dynamic component={MODE_ICONS[music.mode]} class="size-4" strokeWidth={1.9} />
           </Button>
           <Button
             variant="ghost"
@@ -89,7 +89,7 @@ export default function MusicPlayer() {
             tooltip="上一首"
             onClick={() => music.previous()}
           >
-            <SkipBack class="size-[18px]" strokeWidth={2} />
+            <SkipBack class="size-4" strokeWidth={2} />
           </Button>
           <Button
             variant="ghost"
@@ -99,11 +99,11 @@ export default function MusicPlayer() {
             disabled={!music.current}
             onClick={() => music.seekBy(-15)}
           >
-            <RotateCcw class="size-[18px]" strokeWidth={1.9} />
+            <RotateCcw class="size-4" strokeWidth={1.9} />
           </Button>
           <button
             type="button"
-            class="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground outline-none transition-transform hover:bg-primary/90 active:scale-95 focus-visible:ring-2 focus-visible:ring-ring/40"
+            class="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground outline-none transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/40"
             aria-label={music.playing ? '暂停' : '播放'}
             onClick={() => music.togglePlay()}
           >
@@ -119,7 +119,7 @@ export default function MusicPlayer() {
             disabled={!music.current}
             onClick={() => music.seekBy(15)}
           >
-            <RotateCw class="size-[18px]" strokeWidth={1.9} />
+            <RotateCw class="size-4" strokeWidth={1.9} />
           </Button>
           <Button
             variant="ghost"
@@ -128,7 +128,7 @@ export default function MusicPlayer() {
             tooltip="下一首"
             onClick={() => music.next()}
           >
-            <SkipForward class="size-[18px]" strokeWidth={2} />
+            <SkipForward class="size-4" strokeWidth={2} />
           </Button>
         </div>
 
@@ -160,7 +160,7 @@ export default function MusicPlayer() {
             tooltip={music.volume === 0 ? '恢复音量' : '静音'}
             onClick={() => music.toggleMute()}
           >
-            <Dynamic component={volumeIcon()} class="size-[18px]" strokeWidth={1.9} />
+            <Dynamic component={volumeIcon()} class="size-4" strokeWidth={1.9} />
           </Button>
           <input
             type="range"

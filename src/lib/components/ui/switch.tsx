@@ -17,7 +17,7 @@ export function Switch(props: { checked: boolean; label: string; onchange: (next
     >
       <span
         class={cn(
-          'absolute left-[3px] top-1/2 size-[18px] -translate-y-1/2 rounded-[2px] shadow-sm transition-transform',
+          'absolute left-[3px] top-1/2 size-[18px] -translate-y-1/2 rounded-[2px] transition-transform',
           props.checked
             ? 'translate-x-4 bg-primary-foreground'
             : 'translate-x-0 bg-foreground/50'

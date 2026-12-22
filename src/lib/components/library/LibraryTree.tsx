@@ -188,7 +188,7 @@ export default function LibraryTree() {
           aria-level={depth + 2}
           tabindex="-1"
           class={cn(
-            'flex h-8 items-center gap-1.5 rounded-[4px] pr-2.5 text-[13px] leading-5 transition-colors',
+            'flex h-8 items-center gap-2 rounded-[4px] pr-3 text-[13px] leading-5 transition-colors',
             active()
               ? 'bg-accent font-medium text-foreground'
               : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground',
@@ -214,7 +214,7 @@ export default function LibraryTree() {
               onClick={() => void toggleExpand(folder.path)}
             >
               <ChevronRight
-                class={cn('size-[18px] transition-transform', open() && 'rotate-90')}
+                class={cn('size-4 transition-transform', open() && 'rotate-90')}
                 strokeWidth={2.2}
               />
             </button>
@@ -225,8 +225,8 @@ export default function LibraryTree() {
             onClick={() => void navigate(folder.path)}
             aria-current={active() ? 'page' : undefined}
           >
-            <Show when={open()} fallback={<Folder class="size-[18px] shrink-0" strokeWidth={1.9} />}>
-              <FolderOpen class="size-[18px] shrink-0" strokeWidth={1.9} />
+            <Show when={open()} fallback={<Folder class="size-4 shrink-0" strokeWidth={1.9} />}>
+              <FolderOpen class="size-4 shrink-0" strokeWidth={1.9} />
             </Show>
             <span class="truncate">{folder.name}</span>
           </button>
@@ -255,7 +255,7 @@ export default function LibraryTree() {
   }
 
   return (
-    <aside class="flex h-full w-[280px] shrink-0 flex-col border-r border-line bg-surface" aria-label="文件树">
+    <aside class="flex h-full w-60 shrink-0 flex-col border-r border-line bg-surface" aria-label="文件树">
       <header class="flex h-11 shrink-0 items-center justify-center gap-1 border-b border-line px-2">
         <Button
           size="icon"
@@ -263,10 +263,10 @@ export default function LibraryTree() {
           tooltip="新建目录"
           onClick={() => void createInside(library.currentPath || library.root)}
         >
-          <FolderPlus class="size-[18px]" strokeWidth={1.9} />
+          <FolderPlus class="size-4" strokeWidth={1.9} />
         </Button>
         <Button size="icon" class="text-muted-foreground" tooltip={library.sortLabel} onClick={() => cycleSort()}>
-          <ArrowUpDown class="size-[18px]" strokeWidth={1.9} />
+          <ArrowUpDown class="size-4" strokeWidth={1.9} />
         </Button>
         <Button
           size="icon"
@@ -276,9 +276,9 @@ export default function LibraryTree() {
         >
           <Show
             when={allOpen()}
-            fallback={<ChevronsUpDown class="size-[18px]" strokeWidth={1.9} />}
+            fallback={<ChevronsUpDown class="size-4" strokeWidth={1.9} />}
           >
-            <ChevronsDownUp class="size-[18px]" strokeWidth={1.9} />
+            <ChevronsDownUp class="size-4" strokeWidth={1.9} />
           </Show>
         </Button>
         <Button
@@ -288,12 +288,12 @@ export default function LibraryTree() {
           disabled={!library.root}
           onClick={() => (sync.running ? cancelSync() : void startSync())}
         >
-          <Show when={sync.running} fallback={<CloudUpload class="size-[18px]" strokeWidth={1.9} />}>
-            <Square class="size-[18px]" strokeWidth={2} />
+          <Show when={sync.running} fallback={<CloudUpload class="size-4" strokeWidth={1.9} />}>
+            <Square class="size-4" strokeWidth={2} />
           </Show>
         </Button>
         <Button size="icon" class="text-muted-foreground" tooltip="收起文件树" onClick={() => toggleTree()}>
-          <PanelLeftClose class="size-[18px]" strokeWidth={1.9} />
+          <PanelLeftClose class="size-4" strokeWidth={1.9} />
         </Button>
       </header>
 
@@ -309,7 +309,7 @@ export default function LibraryTree() {
             aria-level={1}
             tabindex="-1"
             class={cn(
-              'flex h-8 items-center gap-1.5 rounded-[4px] px-2.5 text-[13px] leading-5 transition-colors',
+              'flex h-8 items-center gap-2 rounded-[4px] px-3 text-[13px] leading-5 transition-colors',
               isActive(library.root)
                 ? 'bg-accent font-medium text-foreground'
                 : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground',
@@ -321,7 +321,7 @@ export default function LibraryTree() {
             onDrop={(event) => void drop(event, library.root)}
           >
             <span class="grid size-6 shrink-0 place-items-center">
-              <FolderOpen class="size-[18px]" strokeWidth={1.9} />
+              <FolderOpen class="size-4" strokeWidth={1.9} />
             </span>
             <button
               class="min-w-0 flex-1 truncate text-left leading-5"

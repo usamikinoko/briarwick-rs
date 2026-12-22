@@ -122,7 +122,7 @@ export default function PageHost() {
 
       <Show when={!activeMounted()}>
         <div class="flex min-h-0 flex-1 items-center justify-center">
-          <LoaderCircle class="size-[18px] animate-spin text-muted-foreground/60" strokeWidth={1.9} />
+          <LoaderCircle class="size-4 animate-spin text-muted-foreground/60" strokeWidth={1.9} />
         </div>
       </Show>
     </div>

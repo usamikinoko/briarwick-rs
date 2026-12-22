@@ -16,7 +16,7 @@ export default function MusicTopBar() {
             class={buttonVariants({ variant: 'outline', size: 'icon' })}
             aria-label="更多"
           >
-            <Ellipsis class="size-[18px]" strokeWidth={1.9} />
+            <Ellipsis class="size-4" strokeWidth={1.9} />
           </DropdownMenu.Trigger>
         </Tooltip>
         <DropdownMenu.Content align="end" class="w-48">

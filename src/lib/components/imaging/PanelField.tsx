@@ -17,7 +17,7 @@ export function PanelField(props: {
       >
         <input
           class={cn(
-            'h-full w-full min-w-0 bg-transparent px-2.5 font-mono text-[13px] leading-5 text-foreground outline-none',
+            'h-full w-full min-w-0 bg-transparent px-3 font-mono text-[13px] leading-5 text-foreground outline-none',
             'text-ellipsis placeholder:font-sans placeholder:text-muted-foreground',
             'text-right',
             '[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none'

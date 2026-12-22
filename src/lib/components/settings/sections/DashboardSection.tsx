@@ -38,7 +38,7 @@ export default function DashboardSection() {
           onClick={() => void recollect()}
         >
           <RefreshCw
-            class={cn('size-[18px]', dashboard.collecting && 'animate-spin')}
+            class={cn('size-4', dashboard.collecting && 'animate-spin')}
             strokeWidth={1.9}
           />
         </Button>

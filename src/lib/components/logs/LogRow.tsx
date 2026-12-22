@@ -15,7 +15,7 @@ export default function LogRow(props: {
   return (
     <div
       class={cn(
-        'group grid cursor-pointer grid-cols-[40px_84px_72px_104px_minmax(0,1fr)] items-start gap-3.5 border-l-2 border-transparent px-4 py-2 transition-colors hover:bg-accent/60',
+        'group grid cursor-pointer grid-cols-[40px_84px_72px_104px_minmax(0,1fr)] items-start gap-3 border-l-2 border-transparent px-4 py-2 transition-colors hover:bg-accent/60',
         props.entry.level === 'error' && 'border-l-destructive/50 bg-destructive/[0.04]',
         props.entry.level === 'warn' && 'border-l-warn/40',
         props.marked && 'bg-accent hover:bg-accent/80'

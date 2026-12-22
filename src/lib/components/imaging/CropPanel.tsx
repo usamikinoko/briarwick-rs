@@ -35,7 +35,7 @@ export default function CropPanel(props: { session: CropSession }) {
       />
 
       <PanelSection title="图像">
-        <div class="flex gap-2.5">
+        <div class="flex gap-2">
           <Button
             variant="outline"
             size="sm"
@@ -43,7 +43,7 @@ export default function CropPanel(props: { session: CropSession }) {
             disabled={props.session.busy}
             onClick={() => picker?.click()}
           >
-            <Upload class="size-[18px]" strokeWidth={1.9} />
+            <Upload class="size-4" strokeWidth={1.9} />
             上传
           </Button>
           <Button
@@ -53,14 +53,14 @@ export default function CropPanel(props: { session: CropSession }) {
             disabled={props.session.busy}
             onClick={() => void props.session.paste()}
           >
-            <ClipboardPaste class="size-[18px]" strokeWidth={1.9} />
+            <ClipboardPaste class="size-4" strokeWidth={1.9} />
             粘贴
           </Button>
         </div>
       </PanelSection>
 
       <PanelSection title="裁剪形状">
-        <div class="flex gap-2.5">
+        <div class="flex gap-2">
           <OptionButton
             label="矩形"
             icon={Square}
@@ -89,7 +89,7 @@ export default function CropPanel(props: { session: CropSession }) {
               />
 
               <Show when={custom()}>
-                <div class="mt-3 flex gap-2.5">
+                <div class="mt-3 flex gap-2">
                   <OptionButton
                     label="比例"
                     active={params().custom === 'ratio'}
@@ -105,7 +105,7 @@ export default function CropPanel(props: { session: CropSession }) {
                 <Show
                   when={params().custom === 'ratio'}
                   fallback={
-                    <div class="mt-3 flex flex-col gap-2.5">
+                    <div class="mt-3 flex flex-col gap-2">
                       <PanelField
                         label="宽"
                         suffix="px"
@@ -121,7 +121,7 @@ export default function CropPanel(props: { session: CropSession }) {
                     </div>
                   }
                 >
-                  <div class="mt-3 flex items-center gap-2.5">
+                  <div class="mt-3 flex items-center gap-2">
                     <PanelField
                       label="宽"
                       value={params().ratioW}
@@ -159,7 +159,7 @@ export default function CropPanel(props: { session: CropSession }) {
         </div>
 
         <Show when={params().compress}>
-          <div class="mt-3 flex gap-2.5">
+          <div class="mt-3 flex gap-2">
             <For each={COMPRESS_LIMITS}>
               {(limit) => (
                 <OptionButton

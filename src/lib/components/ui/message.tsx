@@ -22,17 +22,14 @@ function MessageBox(props: { item: MessageItem }) {
       : Math.round(Math.min(Math.max(props.item.progress, 0), 1) * 100)
   const width = () => `${Math.round(Math.min(Math.max(props.item.progress ?? 0, 0), 1) * 1000) / 10}%`
   const active = () => props.item.timing && props.item.tone === 'info'
-  const iconBox = () =>
-    cn(
-      'grid size-8 shrink-0 place-items-center rounded-[4px]',
-      props.item.tone === 'success'
-        ? 'bg-accent text-foreground'
-        : props.item.tone === 'error'
-          ? 'bg-destructive/10 text-destructive'
-          : active()
-            ? 'bg-accent text-foreground'
-            : 'bg-muted text-muted-foreground'
-    )
+  const tone = () =>
+    props.item.tone === 'success'
+      ? 'text-foreground'
+      : props.item.tone === 'error'
+        ? 'text-destructive'
+        : active()
+          ? 'text-foreground'
+          : 'text-muted-foreground'
 
   return (
     <div
@@ -42,13 +39,13 @@ function MessageBox(props: { item: MessageItem }) {
       <div class="min-h-0 overflow-hidden">
         <div
           class={cn(
-            'group relative mb-2.5 overflow-hidden rounded-[4px] border border-line bg-popover shadow-floating',
+            'group relative overflow-hidden rounded-[4px] border border-line bg-card shadow-floating',
             'transition-[opacity,transform] duration-200 ease-out',
             shown() ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none translate-y-2 opacity-0'
           )}
         >
-          <div class="flex items-start gap-3 px-3.5 py-3">
-            <span class={iconBox()}>
+          <div class="flex items-start gap-2 px-3 py-2.5">
+            <span class={cn('mt-0.5 shrink-0', tone())}>
               <Show
                 when={props.item.tone === 'success'}
                 fallback={
@@ -72,8 +69,8 @@ function MessageBox(props: { item: MessageItem }) {
             </span>
 
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 pr-7">
-                <p class="min-w-0 flex-1 truncate text-[14px] font-semibold leading-5 tracking-[-0.01em] text-foreground">
+              <div class="flex items-center gap-2 pr-5">
+                <p class="min-w-0 flex-1 truncate text-[13px] font-semibold leading-5 text-foreground">
                   {props.item.title}
                 </p>
                 <Show when={determinate() && props.item.timing}>
@@ -82,20 +79,20 @@ function MessageBox(props: { item: MessageItem }) {
                   </span>
                 </Show>
                 <Show when={props.item.timing || props.item.elapsed > 0}>
-                  <span class="inline-flex h-5 shrink-0 items-center rounded-[3px] bg-muted px-1.5 font-mono text-[12px] tabular-nums leading-none text-muted-foreground">
+                  <span class="inline-flex h-4 shrink-0 items-center rounded-[3px] bg-muted px-1.5 font-mono text-[11px] tabular-nums leading-none text-muted-foreground">
                     {elapsedText()}
                   </span>
                 </Show>
               </div>
 
               <Show when={props.item.description}>
-                <p class="mt-1.5 line-clamp-2 whitespace-pre-line break-words text-[14px] leading-5 text-muted-foreground">
+                <p class="mt-1 line-clamp-2 whitespace-pre-line break-words text-[13px] leading-5 text-muted-foreground">
                   {props.item.description}
                 </p>
               </Show>
 
               <Show when={determinate()}>
-                <div class="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-accent">
+                <div class="mt-2 h-1 w-full overflow-hidden rounded-full bg-accent">
                   <div
                     class="h-full rounded-full bg-primary transition-[width] duration-200 ease-out"
                     style={{ width: width() }}
@@ -107,11 +104,11 @@ function MessageBox(props: { item: MessageItem }) {
 
           <button
             type="button"
-            class="absolute right-2 top-2 grid size-6 place-items-center rounded-[3px] text-muted-foreground opacity-55 outline-none transition hover:bg-accent hover:text-foreground hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/40"
+            class="absolute right-1.5 top-1.5 flex size-5 place-items-center rounded-[3px] text-muted-foreground opacity-0 outline-none transition-opacity hover:bg-accent hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/40 group-hover:opacity-100"
             aria-label="关闭提示"
             onClick={() => dismissMessage(props.item.id)}
           >
-            <X class="size-3.5" strokeWidth={2.2} />
+            <X class="size-3" strokeWidth={2} />
           </button>
 
           <Show when={!determinate() && props.item.duration > 0}>
@@ -131,7 +128,7 @@ function MessageBox(props: { item: MessageItem }) {
 export function MessageStack() {
   return (
     <div
-      class="pointer-events-none fixed bottom-4 right-4 z-message flex w-[348px] max-w-[calc(100vw-32px)] flex-col items-stretch"
+      class="pointer-events-none fixed bottom-4 right-4 z-message flex w-[320px] max-w-[calc(100vw-32px)] flex-col items-stretch gap-2"
       role="region"
       aria-label="消息提示"
       aria-live="polite"

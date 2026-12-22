@@ -96,7 +96,7 @@ function PreviewSlot(props: { image?: FolderPreviewImage; class: string }) {
     <span
       ref={slot}
       class={cn(
-        'absolute left-1/2 top-1/2 aspect-[3/4] overflow-hidden rounded-[4px] border border-line bg-surface shadow-[0_3px_8px_-3px_hsl(0_0%_0%/0.35)]',
+        'absolute left-1/2 top-1/2 aspect-[3/4] overflow-hidden rounded-[4px] border border-line bg-surface shadow-soft',
         props.class
       )}
     >
@@ -175,12 +175,12 @@ export default function FolderCard(props: {
       </span>
 
       <span class="pointer-events-none relative z-30 flex w-full shrink-0 items-center justify-center gap-2 px-1">
-        <span class="inline-flex h-6 min-w-0 max-w-[calc(100%-3.5rem)] items-center rounded-[4px] border border-line-strong bg-muted px-2 shadow-[0_2px_8px_-2px_hsl(0_0%_0%/0.32)] backdrop-blur-sm">
+        <span class="inline-flex h-6 min-w-0 max-w-[calc(100%-3.5rem)] items-center rounded-[4px] border border-line-strong bg-muted px-2 shadow-soft backdrop-blur-sm">
           <span class="truncate text-[13px] font-medium leading-none text-foreground">
             {props.folder.name}
           </span>
         </span>
-        <span class="inline-flex h-6 shrink-0 items-center rounded-[4px] border border-line-strong bg-muted px-2 text-[13px] leading-none tabular-nums text-foreground/80 shadow-[0_2px_8px_-2px_hsl(0_0%_0%/0.32)] backdrop-blur-sm">
+        <span class="inline-flex h-6 shrink-0 items-center rounded-[4px] border border-line-strong bg-muted px-2 text-[13px] leading-none tabular-nums text-foreground/80 shadow-soft backdrop-blur-sm">
           {props.folder.imageCount}
         </span>
       </span>

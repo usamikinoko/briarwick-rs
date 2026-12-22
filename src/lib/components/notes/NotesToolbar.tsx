@@ -80,7 +80,7 @@ export default function NotesToolbar(props: {
                 >
                   <span>{level === 0 ? '正文' : `标题 ${level}`}</span>
                   <Show when={props.format.level === level}>
-                    <Check class="size-[18px] text-primary" strokeWidth={2.6} />
+                    <Check class="size-4 text-primary" strokeWidth={2.6} />
                   </Show>
                 </DropdownMenu.Item>
               )}
@@ -172,7 +172,7 @@ export default function NotesToolbar(props: {
                   ></span>
                   <span>{entry.label}</span>
                   <Show when={props.format.color === entry.name}>
-                    <Check class="ml-auto size-[18px] shrink-0 text-primary" strokeWidth={2.6} />
+                    <Check class="ml-auto size-4 shrink-0 text-primary" strokeWidth={2.6} />
                   </Show>
                 </DropdownMenu.Item>
               )}

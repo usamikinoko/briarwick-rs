@@ -189,15 +189,15 @@ export default function UpscaleStage(props: { session: UpscaleSession }) {
       </Show>
 
       <Show when={result()}>
-        <span class="pointer-events-none absolute left-3 top-2 rounded-[4px] bg-surface/85 px-2.5 py-1.5 text-[13px] leading-5 text-muted-foreground">原图</span>
-        <span class="pointer-events-none absolute right-3 top-2 rounded-[4px] bg-surface/85 px-2.5 py-1.5 text-[13px] leading-5 text-foreground">
+        <span class="pointer-events-none absolute left-3 top-2 rounded-[4px] bg-surface/85 px-3 py-1.5 text-[13px] leading-5 text-muted-foreground">原图</span>
+        <span class="pointer-events-none absolute right-3 top-2 rounded-[4px] bg-surface/85 px-3 py-1.5 text-[13px] leading-5 text-foreground">
           提升 {props.session.factor}×
         </span>
       </Show>
 
       <Show when={props.session.busy}>
         <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div class="rounded-[4px] border border-line bg-surface/95 px-4 py-3 shadow-sm">
+          <div class="rounded-[4px] border border-line bg-surface/95 px-4 py-3 shadow-soft">
             <ProgressBar value={props.session.progress} label="正在提升清晰度" />
           </div>
         </div>

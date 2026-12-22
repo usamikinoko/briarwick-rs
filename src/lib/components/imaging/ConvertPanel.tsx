@@ -37,7 +37,7 @@ export default function ConvertPanel(props: { session: ConvertSession }) {
       />
 
       <PanelSection title="图像">
-        <div class="flex gap-2.5">
+        <div class="flex gap-2">
           <Button
             variant="outline"
             size="sm"
@@ -45,7 +45,7 @@ export default function ConvertPanel(props: { session: ConvertSession }) {
             disabled={props.session.busy}
             onClick={() => picker?.click()}
           >
-            <Upload class="size-[18px]" strokeWidth={1.9} />
+            <Upload class="size-4" strokeWidth={1.9} />
             上传
           </Button>
           <Button
@@ -55,7 +55,7 @@ export default function ConvertPanel(props: { session: ConvertSession }) {
             disabled={props.session.busy}
             onClick={() => void props.session.paste()}
           >
-            <ClipboardPaste class="size-[18px]" strokeWidth={1.9} />
+            <ClipboardPaste class="size-4" strokeWidth={1.9} />
             粘贴
           </Button>
         </div>
@@ -71,7 +71,7 @@ export default function ConvertPanel(props: { session: ConvertSession }) {
       </PanelSection>
 
       <PanelSection title="输出体积">
-        <div class="grid grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-2 gap-2">
           <For each={VOLUME_PRESETS}>
             {(preset) => (
               <OptionButton

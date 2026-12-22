@@ -10,7 +10,7 @@
   // 光标落在某行时露出的语法符号：与正文同色，只是不跟随粗体/斜体
   .cm-md-mark {
     color: var(--md-ink);
-    font-weight: 500;
+    font-weight: 400;
     font-style: normal;
     text-decoration: none;
   }
@@ -20,7 +20,7 @@
   // 斜体与删除线（例如粗体里嵌的斜体，露出来的部分不该还是粗的）
   .cm-md-plain {
     color: var(--md-ink);
-    font-weight: 500;
+    font-weight: 400;
     font-style: normal;
     text-decoration: none;
   }
@@ -42,7 +42,7 @@
     padding: 0.08em 0.34em;
     border-radius: 4px;
     background: var(--md-fill);
-    font-family: 'Cascadia Mono', 'JetBrains Mono', 'SF Mono', Consolas, 'Briarwick Sans', monospace;
+    font-family: 'Cascadia Mono', 'JetBrains Mono', 'SF Mono', Consolas, monospace;
     font-size: 0.9em;
     font-weight: 500;
     box-decoration-break: clone;
@@ -171,7 +171,7 @@
   .cm-line.cm-md-codeblock {
     padding: 0 16px;
     background: var(--md-fill-block);
-    font-family: 'Cascadia Mono', 'JetBrains Mono', 'SF Mono', Consolas, 'Briarwick Sans', monospace;
+    font-family: 'Cascadia Mono', 'JetBrains Mono', 'SF Mono', Consolas, monospace;
     font-size: 14px;
     font-weight: 500;
     line-height: 20px;
@@ -227,7 +227,7 @@
     padding: 0 8px 0 16px;
     border-bottom: 1px solid var(--md-line-soft);
     color: var(--md-ink-soft);
-    font-family: 'Cascadia Mono', 'JetBrains Mono', 'SF Mono', Consolas, 'Briarwick Sans', monospace;
+    font-family: 'Cascadia Mono', 'JetBrains Mono', 'SF Mono', Consolas, monospace;
     font-size: 14px;
     font-weight: 500;
     line-height: 32px;
@@ -271,7 +271,7 @@
   // 表格源码：光标落在表里时露出原文，等宽字体才看得出一列一列的对齐
   .cm-md-table-source {
     color: var(--md-ink-soft);
-    font-family: 'Cascadia Mono', 'JetBrains Mono', 'SF Mono', Consolas, 'Briarwick Sans', monospace;
+    font-family: 'Cascadia Mono', 'JetBrains Mono', 'SF Mono', Consolas, monospace;
     font-size: 14px;
     font-weight: 500;
   }

@@ -30,14 +30,14 @@ export default function App() {
   })
 
   return (
-    <div class="flex h-full w-full flex-col gap-2 overflow-hidden bg-background p-2 text-foreground">
+    <div class="flex h-full w-full flex-col gap-1 overflow-hidden bg-background p-2 text-foreground">
       <TitleBar />
       <main
-        class="relative z-0 flex min-h-0 flex-1 gap-2 overflow-hidden text-foreground"
+        class="relative z-0 flex min-h-0 flex-1 gap-1 overflow-hidden text-foreground"
         aria-label="主区域"
       >
         <Sidebar />
-        <div class="relative z-0 flex min-w-0 flex-1 flex-col overflow-hidden rounded-[4px] border border-line bg-surface shadow-soft">
+        <div class="relative z-0 flex min-w-0 flex-1 flex-col overflow-hidden rounded-[4px] bg-card shadow-soft">
           <PageHost />
         </div>
       </main>

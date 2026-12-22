@@ -120,8 +120,8 @@ export default function SyncSettings(props: {
                 aria-label={revealSecret() ? '隐藏密钥' : '显示密钥'}
                 onClick={() => setRevealSecret(!revealSecret())}
               >
-                <Show when={revealSecret()} fallback={<Eye class="size-[18px]" strokeWidth={1.9} />}>
-                  <EyeOff class="size-[18px]" strokeWidth={1.9} />
+                <Show when={revealSecret()} fallback={<Eye class="size-4" strokeWidth={1.9} />}>
+                  <EyeOff class="size-4" strokeWidth={1.9} />
                 </Show>
               </button>
             </Tooltip>

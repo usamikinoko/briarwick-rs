@@ -7,7 +7,7 @@ import type { TooltipOptions, TooltipPlacement } from './tooltip'
 export const buttonVariants = tv({
   base: [
     'inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[4px] outline-none',
-    'gap-2 text-[13px] font-medium leading-5 transition-[background-color,color,border-color,transform,opacity] duration-150 ease-out active:scale-[0.96]',
+    'gap-2 text-sm font-medium transition-colors',
     'focus-visible:ring-2 focus-visible:ring-ring/40',
     'disabled:pointer-events-none disabled:opacity-50',
     '[&_svg]:pointer-events-none [&_svg]:shrink-0'
@@ -26,10 +26,10 @@ export const buttonVariants = tv({
       secondary: 'bg-muted text-foreground hover:bg-accent'
     },
     size: {
-      sm: 'h-7 px-2.5',
-      md: 'h-8 px-3',
-      lg: 'h-8 px-3.5',
-      icon: 'size-7 p-0'
+      sm: 'h-8 px-3',
+      md: 'h-9 px-4',
+      lg: 'h-10 px-6',
+      icon: 'size-8 p-0'
     }
   },
   defaultVariants: {

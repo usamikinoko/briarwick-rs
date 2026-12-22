@@ -107,7 +107,7 @@ export default function DashboardPage() {
             onClick={() => void recollect()}
           >
             <RefreshCw
-              class={`size-[18px] ${dashboard.collecting ? 'animate-spin' : ''}`}
+              class={`size-4 ${dashboard.collecting ? 'animate-spin' : ''}`}
               strokeWidth={1.9}
             />
           </Button>
@@ -120,7 +120,7 @@ export default function DashboardPage() {
                 class={cn(buttonVariants({ variant: 'outline', size: 'icon' }), 'shrink-0')}
                 aria-label="选择展示内容"
               >
-                <Ellipsis class="size-[18px]" strokeWidth={1.9} />
+                <Ellipsis class="size-4" strokeWidth={1.9} />
               </DropdownMenu.Trigger>
             </Tooltip>
             <DropdownMenu.Content align="end" class="w-44">

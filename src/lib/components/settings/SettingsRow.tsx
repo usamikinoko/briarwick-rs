@@ -14,11 +14,11 @@ export default function SettingsRow(props: {
   return (
     <div
       class={cn(
-        'grid grid-cols-[144px_minmax(0,1fr)] items-center gap-4 border-line px-4 py-2',
+        'grid grid-cols-[144px_minmax(0,1fr)] items-center gap-4 border-line px-4 py-3',
         !props.last && 'border-b'
       )}
     >
-      <div class="flex min-w-0 items-center gap-1.5">
+      <div class="flex min-w-0 items-center gap-2">
         <span class="truncate text-[13px] font-medium leading-5 text-foreground">{props.label}</span>
         <Show when={hint()}>
           <Tooltip label={hint()} class="shrink-0">
@@ -33,7 +33,7 @@ export default function SettingsRow(props: {
         </Show>
       </div>
 
-      <div class="flex min-h-8 min-w-0 items-center justify-end gap-2.5">{props.children}</div>
+      <div class="flex min-h-9 min-w-0 items-center justify-end gap-2">{props.children}</div>
     </div>
   )
 }

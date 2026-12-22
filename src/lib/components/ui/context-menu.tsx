@@ -56,7 +56,7 @@ export function ContextMenu() {
           <div
             ref={panel}
             class={cn(
-              'bw-context-in fixed z-[69] min-w-[172px] overflow-hidden rounded-[4px] border border-line bg-popover p-1.5 text-popover-foreground shadow-floating',
+              'bw-context-in fixed z-[69] min-w-[136px] overflow-hidden rounded-[4px] border border-line bg-popover p-1 text-popover-foreground shadow-floating',
               !placed() && 'invisible'
             )}
             style={{ left: `${position().left}px`, top: `${position().top}px` }}
@@ -72,7 +72,7 @@ export function ContextMenu() {
                     role="menuitem"
                     disabled={item.disabled}
                     class={cn(
-                      'flex h-8 w-full items-center gap-2.5 rounded-[4px] px-2.5 text-left text-[13px] leading-5 text-popover-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent',
+                      'flex h-7 w-full items-center gap-2 rounded-[4px] px-2 text-left text-[13px] leading-5 text-popover-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent',
                       item.disabled && 'pointer-events-none opacity-50'
                     )}
                     onClick={() => {
@@ -82,9 +82,9 @@ export function ContextMenu() {
                     }}
                   >
                     {Icon ? (
-                      <Icon class="size-[18px] shrink-0 text-muted-foreground" strokeWidth={1.9} />
+                      <Icon class="size-4 shrink-0 text-muted-foreground" strokeWidth={1.9} />
                     ) : (
-                      <span class="size-[18px] shrink-0" aria-hidden="true" />
+                      <span class="size-4 shrink-0" aria-hidden="true" />
                     )}
                     <span class="truncate">{item.label}</span>
                   </button>

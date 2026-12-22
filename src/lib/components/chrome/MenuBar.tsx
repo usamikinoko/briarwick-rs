@@ -101,7 +101,7 @@ export function MenuBar() {
         aria-label="菜单"
         class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] p-0 text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring/40 data-[expanded]:bg-accent data-[expanded]:text-accent-foreground"
       >
-        <MenuIcon class="size-[18px]" strokeWidth={2} />
+        <MenuIcon class="size-4" strokeWidth={2} />
       </DropdownMenu.Trigger>
       <DropdownMenu.Content align="start" class="w-44">
         <DropdownMenu.Group>

@@ -102,7 +102,7 @@ export default function LogStream(props: { entries: readonly LogEntry[] }) {
     >
       <Show when={hidden() > 0}>
         <button
-          class="mb-1 block w-full px-4 py-2.5 text-left text-[13px] leading-5 text-muted-foreground transition-colors hover:text-foreground"
+          class="mb-1 block w-full px-4 py-2 text-left text-[13px] leading-5 text-muted-foreground transition-colors hover:text-foreground"
           onClick={expand}
         >
           更早还有 {hidden()} 行，滚到顶部或点此展开

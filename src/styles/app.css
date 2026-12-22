@@ -10,14 +10,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: 'Briarwick Sans';
-  src: url('/fonts/PingFang-SC-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 @layer base {
   :root {
     color-scheme: light;
@@ -122,8 +114,8 @@
 
   body {
     @apply bg-background font-sans text-foreground antialiased;
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 14px;
+    font-weight: 400;
     line-height: 1.5;
     overflow: hidden;
     user-select: none;
@@ -208,21 +200,6 @@
   select,
   textarea {
     -webkit-tap-highlight-color: transparent;
-  }
-}
-
-@layer utilities {
-  .bw-interactive {
-    transition:
-      background-color 140ms ease,
-      color 140ms ease,
-      border-color 140ms ease,
-      opacity 140ms ease,
-      transform 140ms ease;
-  }
-
-  .bw-press:active {
-    transform: scale(0.97);
   }
 }
 

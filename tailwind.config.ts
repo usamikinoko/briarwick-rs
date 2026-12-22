@@ -68,7 +68,7 @@ export default {
         '2xl': '8px'
       },
       fontFamily: {
-        sans: ['Inter', 'Briarwick Sans', 'Microsoft YaHei', 'sans-serif'],
+        sans: ['Inter', 'PingFang SC', 'Microsoft YaHei', 'sans-serif'],
         mono: ['Cascadia Mono', 'JetBrains Mono', 'SF Mono', 'Consolas', 'monospace']
       },
       boxShadow: {

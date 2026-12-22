@@ -35,7 +35,7 @@ export default function StitchPanel(props: { session: StitchSession }) {
       />
 
       <PanelSection title="图像">
-        <div class="flex gap-2.5">
+        <div class="flex gap-2">
           <Button
             variant="outline"
             size="sm"
@@ -43,7 +43,7 @@ export default function StitchPanel(props: { session: StitchSession }) {
             disabled={props.session.busy || props.session.full}
             onClick={() => picker?.click()}
           >
-            <Upload class="size-[18px]" strokeWidth={1.9} />
+            <Upload class="size-4" strokeWidth={1.9} />
             上传
           </Button>
           <Button
@@ -53,7 +53,7 @@ export default function StitchPanel(props: { session: StitchSession }) {
             disabled={props.session.busy || props.session.full}
             onClick={() => void props.session.paste()}
           >
-            <ClipboardPaste class="size-[18px]" strokeWidth={1.9} />
+            <ClipboardPaste class="size-4" strokeWidth={1.9} />
             粘贴
           </Button>
         </div>
@@ -66,14 +66,14 @@ export default function StitchPanel(props: { session: StitchSession }) {
       </PanelSection>
 
       <PanelSection title="拼接布局">
-        <div class="flex gap-2.5">
+        <div class="flex gap-2">
           <For each={STITCH_LAYOUTS}>
             {(layout) => (
               <Tooltip label={layout.name} class="flex-1 min-w-0">
                 <button
                   type="button"
                   class={cn(
-                    'grid h-8 min-w-0 flex-1 place-items-center rounded-[4px] border outline-none transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.98]',
+                    'grid h-8 min-w-0 flex-1 place-items-center rounded-[4px] border outline-none transition-colors',
                     'focus-visible:ring-2 focus-visible:ring-ring/25',
                     props.session.layout === layout.id
                       ? 'border-ring bg-accent text-foreground'
@@ -83,7 +83,7 @@ export default function StitchPanel(props: { session: StitchSession }) {
                   aria-pressed={props.session.layout === layout.id}
                   onClick={() => props.session.setLayout(layout.id)}
                 >
-                  <svg viewBox="0 0 20 20" class="size-[18px]" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" class="size-4" aria-hidden="true">
                     <For each={layout.glyph}>
                       {(cell) => (
                         <rect x={cell[0]} y={cell[1]} width={cell[2]} height={cell[3]} rx="1.6" fill="currentColor" />
@@ -108,7 +108,7 @@ export default function StitchPanel(props: { session: StitchSession }) {
         </div>
 
         <Show when={params().compress}>
-          <div class="mt-3 flex gap-2.5">
+          <div class="mt-3 flex gap-2">
             <For each={COMPRESS_LIMITS}>
               {(limit) => (
                 <OptionButton

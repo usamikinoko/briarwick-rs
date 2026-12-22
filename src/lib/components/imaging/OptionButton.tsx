@@ -14,7 +14,7 @@ export function OptionButton(props: {
     <button
       type="button"
       class={cn(
-        'flex h-8 min-w-0 flex-1 items-center justify-center gap-2 rounded-[4px] border px-2.5 text-[13px] leading-5 font-medium outline-none transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.98]',
+        'flex h-8 min-w-0 flex-1 items-center justify-center gap-2 rounded-[4px] border px-3 text-sm leading-5 font-medium outline-none transition-colors',
         'focus-visible:ring-2 focus-visible:ring-ring/30',
         props.active
           ? 'border-ring bg-accent text-foreground'
@@ -25,7 +25,7 @@ export function OptionButton(props: {
       onClick={() => props.onClick()}
     >
       <Show when={props.icon}>
-        {(icon) => <Dynamic component={icon()} class="size-[18px] shrink-0" strokeWidth={1.9} />}
+        {(icon) => <Dynamic component={icon()} class="size-4 shrink-0" strokeWidth={1.9} />}
       </Show>
       <span class="truncate">{props.label}</span>
     </button>

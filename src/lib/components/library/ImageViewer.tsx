@@ -161,7 +161,7 @@ export default function ImageViewer() {
         >
           <div class="absolute inset-0 bg-black/55" aria-hidden="true" onClick={() => imageViewer.close()} />
 
-          <div class="relative z-10 flex h-[82vh] w-[min(860px,88vw)] flex-col overflow-hidden rounded-[4px] border border-white/10 bg-surface shadow-2xl shadow-black/40">
+          <div class="relative z-10 flex h-[82vh] w-[min(860px,88vw)] flex-col overflow-hidden rounded-[4px] border border-white/10 bg-surface shadow-floating">
             <div
               class="relative min-h-0 flex-1 overflow-hidden bg-stage"
               role="img"
@@ -195,18 +195,18 @@ export default function ImageViewer() {
 
               <div class="flex items-center gap-2">
                 <Button variant="outline" size="icon" tooltip="打开图片位置" onClick={() => void revealInFolder()}>
-                  <FolderOpen class="size-[18px]" strokeWidth={1.9} />
+                  <FolderOpen class="size-4" strokeWidth={1.9} />
                 </Button>
                 <Button variant="outline" size="icon" tooltip="复制图像" onClick={() => void copy()}>
-                  <Copy class="size-[18px]" strokeWidth={1.9} />
+                  <Copy class="size-4" strokeWidth={1.9} />
                 </Button>
                 <Button variant="outline" size="icon" tooltip="图像复位" onClick={reset}>
-                  <RotateCcw class="size-[18px]" strokeWidth={1.9} />
+                  <RotateCcw class="size-4" strokeWidth={1.9} />
                 </Button>
 
                 <div class="ml-auto flex items-center gap-2">
                   <button
-                    class="grid size-7 shrink-0 place-items-center rounded-[4px] text-muted-foreground transition-[background-color,color,transform] duration-150 ease-out hover:bg-accent/60 hover:text-foreground active:scale-[0.96] disabled:opacity-40"
+                    class="grid size-8 shrink-0 place-items-center rounded-[4px] text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground disabled:opacity-40"
                     aria-label="缩小"
                     disabled={!canGoSmaller()}
                     onClick={() => nudge(-SCALE_STEP)}
@@ -226,7 +226,7 @@ export default function ImageViewer() {
                     }}
                   />
                   <button
-                    class="grid size-7 shrink-0 place-items-center rounded-[4px] text-muted-foreground transition-[background-color,color,transform] duration-150 ease-out hover:bg-accent/60 hover:text-foreground active:scale-[0.96] disabled:opacity-40"
+                    class="grid size-8 shrink-0 place-items-center rounded-[4px] text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground disabled:opacity-40"
                     aria-label="放大"
                     disabled={!canGoLarger()}
                     onClick={() => nudge(SCALE_STEP)}

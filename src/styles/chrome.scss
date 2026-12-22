@@ -14,7 +14,7 @@
   flex-shrink: 0;
   overflow: hidden;
   border-radius: 4px;
-  box-shadow: 0 0 0 1px rgb(var(--line)), 0 1px 2px hsl(0 0% 40% / 0.12);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 
 .titlebar__divider {
@@ -76,11 +76,11 @@
   padding: 6px 10px;
   border-radius: 4px;
   background-color: rgb(var(--tip) / 0.97);
-  box-shadow: 0 4px 10px -4px hsl(0 0% 0% / 0.18), 0 0 0 1px rgb(var(--tip) / 0.9);
+  box-shadow: 0 4px 10px -4px hsl(0 0% 0% / 0.12), 0 1px 2px 0 hsl(0 0% 0% / 0.05);
   color: rgb(var(--tip-foreground));
   font-size: 13px;
   line-height: 20px;
-  font-weight: 500;
+  font-weight: 400;
   text-align: center;
   pointer-events: none;
   opacity: 0;
@@ -122,8 +122,4 @@
   }
 }
 
-html[data-theme='dark'] {
-  .brand-mark {
-    box-shadow: 0 0 0 1px rgb(var(--line)), 0 1px 3px hsl(0 0% 0% / 0.45);
-  }
-}
+

@@ -37,9 +37,9 @@
   .cm-scroller {
     justify-content: center;
     padding: 16px 48px 160px 0;
-    font-family: 'Inter', 'Briarwick Sans', 'Microsoft YaHei', sans-serif;
+    font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
     font-size: var(--note-font-size, 14px);
-    font-weight: 500;
+    font-weight: 400;
     line-height: var(--note-line);
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -78,7 +78,7 @@
     border: 0;
     background: transparent;
     color: rgb(var(--muted-foreground) / 0.45);
-    font-family: 'Inter', 'Briarwick Sans', 'Microsoft YaHei', sans-serif;
+    font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
     font-size: 13px;
     line-height: var(--note-line);
     font-variant-numeric: tabular-nums;

@@ -133,7 +133,7 @@ export function OverlayScrollbar() {
     <Show when={visible()}>
       <div
         ref={thumb}
-        class="fixed left-0 top-0 z-[120] w-1 rounded-[2px] bg-foreground/30 opacity-90 shadow-sm transition-[background-color,opacity] duration-150 hover:bg-foreground/45"
+        class="fixed left-0 top-0 z-[120] w-1 rounded-[2px] bg-foreground/30 opacity-90 transition-[background-color,opacity] duration-150 hover:bg-foreground/45"
         style={{ width: `${THUMB_WIDTH}px`, 'will-change': 'transform' }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}

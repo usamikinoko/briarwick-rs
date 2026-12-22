@@ -9,9 +9,9 @@ html[data-theme='dark'] {
 }
 
 .dash-section-title {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
-  line-height: 24px;
+  line-height: 20px;
   color: rgb(var(--foreground));
 }
 
@@ -26,11 +26,11 @@ html[data-theme='dark'] {
   flex-direction: column;
   gap: 6px;
   min-width: 0;
-  padding: 18px;
+  padding: 16px;
   border: 1px solid rgb(var(--line));
   border-radius: 4px;
   background: rgb(var(--surface));
-  box-shadow: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 
 .dash-card__head {
@@ -96,11 +96,11 @@ html[data-theme='dark'] {
 
 .dash-panel {
   min-width: 0;
-  padding: 18px;
+  padding: 16px;
   border: 1px solid rgb(var(--line));
   border-radius: 4px;
   background: rgb(var(--surface));
-  box-shadow: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 
 .dash-panel__head {
@@ -114,9 +114,9 @@ html[data-theme='dark'] {
 
 .dash-panel__title {
   color: rgb(var(--foreground));
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
-  line-height: 22px;
+  line-height: 20px;
 }
 
 .dash-heat {

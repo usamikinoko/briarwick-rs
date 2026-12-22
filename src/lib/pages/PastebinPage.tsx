@@ -136,7 +136,7 @@ export default function PastebinPage() {
           aria-label="新建贴文"
           onClick={() => void startNew()}
         >
-          <Plus class="size-[18px]" strokeWidth={2.2} />
+          <Plus class="size-4" strokeWidth={2.2} />
         </Button>
       </PageHeader>
 

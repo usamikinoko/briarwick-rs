@@ -219,7 +219,7 @@ export default function ImageManagerPage() {
         <div
           class={cn(
             'min-h-0 overflow-hidden',
-            library.treeOpen ? 'w-[280px]' : 'w-0'
+            library.treeOpen ? 'w-60' : 'w-0'
           )}
         >
           <LibraryTree />
@@ -235,13 +235,13 @@ export default function ImageManagerPage() {
                   tooltip="展开文件树"
                   onClick={() => toggleTree()}
                 >
-                  <PanelLeftOpen class="size-[18px]" strokeWidth={1.9} />
+                  <PanelLeftOpen class="size-4" strokeWidth={1.9} />
                 </Button>
               </Show>
               <LibraryBreadcrumb />
             </div>
 
-            <div class="flex shrink-0 items-center gap-2.5">
+            <div class="flex shrink-0 items-center gap-2">
               <Button
                 variant="outline"
                 size="icon"
@@ -249,7 +249,7 @@ export default function ImageManagerPage() {
                 tooltip={library.cardSizeLabel}
                 onClick={() => cycleCardSize()}
               >
-                <Scaling class="size-[18px]" strokeWidth={1.9} />
+                <Scaling class="size-4" strokeWidth={1.9} />
               </Button>
               <Button
                 variant="outline"
@@ -266,9 +266,9 @@ export default function ImageManagerPage() {
               >
                 <Show
                   when={library.layout === 'masonry'}
-                  fallback={<LayoutGrid class="size-[18px]" strokeWidth={1.9} />}
+                  fallback={<LayoutGrid class="size-4" strokeWidth={1.9} />}
                 >
-                  <Columns3 class="size-[18px]" strokeWidth={1.9} />
+                  <Columns3 class="size-4" strokeWidth={1.9} />
                 </Show>
               </Button>
               <Button
@@ -279,7 +279,7 @@ export default function ImageManagerPage() {
                 tooltip="上传图片"
                 onClick={() => void uploadImages()}
               >
-                <ImageUp class="size-[18px]" strokeWidth={1.9} />
+                <ImageUp class="size-4" strokeWidth={1.9} />
               </Button>
               <Button
                 variant="outline"
@@ -289,7 +289,7 @@ export default function ImageManagerPage() {
                 tooltip="粘贴图片"
                 onClick={() => void pasteImage()}
               >
-                <ClipboardPaste class="size-[18px]" strokeWidth={1.9} />
+                <ClipboardPaste class="size-4" strokeWidth={1.9} />
               </Button>
             </div>
           </header>

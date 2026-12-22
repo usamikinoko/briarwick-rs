@@ -18,20 +18,20 @@ export function PageHeader(props: {
         props.class
       )}
     >
-      <div class="flex min-w-0 items-center gap-2.5">
+      <div class="flex min-w-0 items-center gap-2">
         <Dynamic
           component={props.icon}
-          class="size-[18px] shrink-0 text-muted-foreground"
+          class="size-4 shrink-0 text-muted-foreground"
           strokeWidth={1.9}
         />
-        <h1 class="shrink-0 text-base font-semibold leading-6 text-foreground">{props.title}</h1>
+        <h1 class="shrink-0 text-[18px] font-bold leading-7 text-foreground">{props.title}</h1>
         <Show when={props.meta}>
-          <div class="flex min-w-0 items-center gap-2.5">{props.meta}</div>
+          <div class="flex min-w-0 items-center gap-2">{props.meta}</div>
         </Show>
       </div>
 
       <Show when={props.children}>
-        <div class="flex shrink-0 items-center gap-2.5">{props.children}</div>
+        <div class="flex shrink-0 items-center gap-2">{props.children}</div>
       </Show>
     </header>
   )

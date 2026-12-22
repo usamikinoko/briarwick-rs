@@ -35,14 +35,14 @@ export default function ImageEditorPage() {
   return (
     <section class="flex min-h-0 flex-1 flex-col bg-surface" aria-label="图像编辑">
       <PageHeader icon={WandSparkles} title="图像编辑">
-        <nav class="flex shrink-0 items-center gap-1.5" aria-label="图像编辑工具">
+        <nav class="flex shrink-0 items-center gap-2" aria-label="图像编辑工具">
           <For each={IMAGING_TOOLS}>
             {(tool) => (
               <Tooltip label={tool.label}>
                 <button
                   type="button"
                   class={cn(
-                    'grid size-8 place-items-center rounded-[4px] border outline-none transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.96]',
+                    'grid size-8 place-items-center rounded-[4px] border outline-none transition-colors',
                     'focus-visible:ring-2 focus-visible:ring-ring/40',
                     active() === tool.id
                       ? 'border-ring bg-accent text-foreground'
@@ -52,7 +52,7 @@ export default function ImageEditorPage() {
                   aria-current={active() === tool.id ? 'page' : undefined}
                   onClick={() => select(tool.id)}
                 >
-                  <Dynamic component={tool.icon} class="size-[18px]" strokeWidth={1.9} />
+                  <Dynamic component={tool.icon} class="size-4" strokeWidth={1.9} />
                 </button>
               </Tooltip>
             )}

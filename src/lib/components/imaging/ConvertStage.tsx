@@ -81,7 +81,7 @@ export default function ConvertStage(props: { session: ConvertSession }) {
 
       <Show when={props.session.busy}>
         <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div class="rounded-[4px] border border-line bg-surface/95 px-4 py-3 shadow-sm">
+          <div class="rounded-[4px] border border-line bg-surface/95 px-4 py-3 shadow-soft">
             <ProgressBar value={props.session.progress} label="正在转换格式" />
           </div>
         </div>

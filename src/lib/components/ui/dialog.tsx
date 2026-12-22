@@ -1,4 +1,5 @@
 import { Dialog as KDialog } from '@kobalte/core/dialog'
+import { X } from 'lucide-solid'
 import { Show, type JSX } from 'solid-js'
 import { cn } from '$lib/utils/cn'
 
@@ -20,14 +21,20 @@ export function Modal(props: {
             props.class
           )}
         >
-          <div class="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-line px-5">
-            <KDialog.Title class="truncate text-[15px] font-semibold leading-6 text-foreground">{props.title}</KDialog.Title>
+          <div class="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-line px-4">
+            <KDialog.Title class="truncate text-sm font-semibold text-foreground">{props.title}</KDialog.Title>
+            <KDialog.CloseButton
+              aria-label="关闭"
+              class="flex size-7 shrink-0 items-center justify-center rounded-[4px] text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30"
+            >
+              <X class="size-3.5" strokeWidth={2} />
+            </KDialog.CloseButton>
           </div>
-          <div class="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-[14px] leading-6 text-muted-foreground">
+          <div class="min-h-0 flex-1 overflow-y-auto px-4 py-4 text-sm leading-6 text-muted-foreground">
             {props.children}
           </div>
           <Show when={props.footer}>
-            <div class="flex shrink-0 items-center justify-end gap-2.5 border-t border-line px-5 py-3">
+            <div class="flex shrink-0 items-center justify-end gap-2 border-t border-line px-4 py-3">
               {props.footer}
             </div>
           </Show>

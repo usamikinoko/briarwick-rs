@@ -7,10 +7,10 @@ export default function StitchThumbs(props: {
   onRemove: (id: number) => void
 }) {
   return (
-    <div class="flex flex-col gap-1.5">
+    <div class="flex flex-col gap-2">
       <For each={props.images}>
         {(image) => (
-          <div class="flex items-center gap-2.5 rounded-[4px] bg-accent/60 py-1.5 pl-1.5 pr-1.5">
+          <div class="flex items-center gap-2 rounded-[4px] bg-accent/60 py-1.5 pl-1.5 pr-1.5">
             <img
               class="size-10 shrink-0 rounded-[4px] border border-line object-cover"
               src={image.thumb}
@@ -26,7 +26,7 @@ export default function StitchThumbs(props: {
               aria-label={`移除 ${image.width}×${image.height} 这张图`}
               onClick={() => props.onRemove(image.id)}
             >
-              <X class="size-[18px]" strokeWidth={2} />
+              <X class="size-4" strokeWidth={2} />
             </button>
           </div>
         )}

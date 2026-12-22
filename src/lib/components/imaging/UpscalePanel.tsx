@@ -43,7 +43,7 @@ export default function UpscalePanel(props: { session: UpscaleSession }) {
       />
 
       <PanelSection title="图像">
-        <div class="flex gap-2.5">
+        <div class="flex gap-2">
           <Button
             variant="outline"
             size="sm"
@@ -51,7 +51,7 @@ export default function UpscalePanel(props: { session: UpscaleSession }) {
             disabled={props.session.busy}
             onClick={() => picker?.click()}
           >
-            <Upload class="size-[18px]" strokeWidth={1.9} />
+            <Upload class="size-4" strokeWidth={1.9} />
             上传
           </Button>
           <Button
@@ -61,14 +61,14 @@ export default function UpscalePanel(props: { session: UpscaleSession }) {
             disabled={props.session.busy}
             onClick={() => void props.session.paste()}
           >
-            <ClipboardPaste class="size-[18px]" strokeWidth={1.9} />
+            <ClipboardPaste class="size-4" strokeWidth={1.9} />
             粘贴
           </Button>
         </div>
       </PanelSection>
 
       <PanelSection title="放大倍数">
-        <div class="flex gap-2.5">
+        <div class="flex gap-2">
           <For each={UPSCALE_FACTORS}>
             {(factor) => (
               <OptionButton
@@ -98,7 +98,7 @@ export default function UpscalePanel(props: { session: UpscaleSession }) {
         </div>
 
         <Show when={params().compress}>
-          <div class="mt-3 flex gap-2.5">
+          <div class="mt-3 flex gap-2">
             <For each={COMPRESS_LIMITS}>
               {(limit) => (
                 <OptionButton

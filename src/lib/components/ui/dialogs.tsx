@@ -11,7 +11,7 @@ import {
 } from '$lib/stores/dialog.svelte'
 
 function dialogAction(variant: ButtonVariant, extra = ''): string {
-  return buttonVariants({ variant, size: 'md', class: `h-9 px-4 text-[14px] ${extra}`.trim() })
+  return buttonVariants({ variant, size: 'md', class: extra })
 }
 
 export function NameDialog() {
@@ -74,7 +74,7 @@ export function NameDialog() {
               ref={input}
               value={value()}
               onInput={(event) => setValue(event.currentTarget.value)}
-              class="h-9 w-full rounded-[4px] border border-line bg-surface px-3 text-[14px] leading-5 text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/15"
+              class="h-9 w-full rounded-[4px] border border-line bg-surface px-3 text-sm leading-5 text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/15"
               placeholder={current().placeholder ?? '名称'}
               spellcheck={false}
               autocomplete="off"
@@ -111,7 +111,7 @@ export function ConfirmDialog() {
             </>
           }
         >
-          <p class="whitespace-pre-wrap text-[14px] leading-6 text-foreground">{current().message}</p>
+          <p class="whitespace-pre-wrap text-sm leading-6 text-foreground">{current().message}</p>
         </Modal>
       )}
     </Show>
@@ -166,20 +166,20 @@ export function CompressDialog() {
             </>
           }
         >
-          <div class="flex items-center gap-2.5">
+          <div class="flex items-center gap-2">
             <span class="grid size-8 shrink-0 place-items-center rounded-[4px] bg-accent text-foreground">
               <TriangleAlert class="size-4" strokeWidth={1.9} />
             </span>
-            <p class="min-w-0 flex-1 truncate text-[14px] font-medium leading-5 text-foreground">
+            <p class="min-w-0 flex-1 truncate text-sm font-medium leading-5 text-foreground">
               {compressSummary(current())}
             </p>
           </div>
 
           <Show when={current().size || current().limit}>
-            <div class="mt-3.5 flex flex-wrap items-center gap-2">
+            <div class="mt-3 flex flex-wrap items-center gap-2">
               <Show when={current().size}>
                 {(size) => (
-                  <span class="inline-flex h-7 items-center gap-1.5 rounded-[3px] border border-line bg-muted/40 px-2.5 text-[12px] leading-none text-muted-foreground">
+                  <span class="inline-flex h-7 items-center gap-2 rounded-[3px] border border-line bg-muted/40 px-3 text-[12px] leading-none text-muted-foreground">
                     {current().count && current().count! > 1 ? '合计' : '当前'}
                     <b class="font-medium tabular-nums text-foreground">{formatFileSize(size())}</b>
                   </span>
@@ -187,7 +187,7 @@ export function CompressDialog() {
               </Show>
               <Show when={current().limit}>
                 {(limit) => (
-                  <span class="inline-flex h-7 items-center gap-1.5 rounded-[3px] border border-line bg-muted/40 px-2.5 text-[12px] leading-none text-muted-foreground">
+                  <span class="inline-flex h-7 items-center gap-2 rounded-[3px] border border-line bg-muted/40 px-3 text-[12px] leading-none text-muted-foreground">
                     上限
                     <b class="font-medium tabular-nums text-foreground">{formatFileSize(limit())}</b>
                   </span>

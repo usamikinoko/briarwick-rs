@@ -11,7 +11,7 @@ export function SidebarNav(props: {
   collapsed?: boolean
 }) {
   return (
-    <nav class={cn('flex flex-col gap-1.5', props.class)} aria-label={props.label}>
+    <nav class={cn('flex flex-col gap-1', props.class)} aria-label={props.label}>
       <For each={props.items}>
         {(item) => (
           <SidebarNavItem

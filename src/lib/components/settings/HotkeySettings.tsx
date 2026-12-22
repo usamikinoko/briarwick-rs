@@ -39,7 +39,7 @@ export default function HotkeySettings() {
         </For>
       </div>
 
-      <footer class="flex items-center justify-end border-t border-line px-4 py-2.5">
+      <footer class="flex items-center justify-end border-t border-line px-4 py-2">
         <Button
           variant="ghost"
           size="sm"

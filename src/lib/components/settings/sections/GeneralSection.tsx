@@ -33,7 +33,7 @@ export default function GeneralSection() {
           aria-label="打开数据目录"
           onClick={() => void bridge.system.openDataDir()}
         >
-          <FolderOpen class="size-[18px]" strokeWidth={1.9} />
+          <FolderOpen class="size-4" strokeWidth={1.9} />
         </Button>
       </SettingsRow>
     </SettingsGroup>

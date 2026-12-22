@@ -43,7 +43,7 @@ export default function NotesTabs(props: { store: NotesStore }) {
 
   return (
     <div
-      class="flex h-11 shrink-0 items-center gap-1.5 overflow-x-auto border-b border-line px-3"
+      class="flex h-11 shrink-0 items-center gap-2 overflow-x-auto border-b border-line px-3"
       role="tablist"
       aria-label="打开的笔记"
       tabindex="-1"
@@ -58,7 +58,7 @@ export default function NotesTabs(props: { store: NotesStore }) {
           return (
             <div
               class={cn(
-                'group flex h-8 shrink-0 items-center gap-1.5 rounded-[4px] pl-3 pr-1.5 text-[13px] leading-5 transition-colors',
+                'group flex h-8 shrink-0 items-center gap-2 rounded-[4px] pl-3 pr-1.5 text-[13px] leading-5 transition-colors',
                 active()
                   ? 'bg-accent font-medium text-foreground'
                   : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground',
@@ -90,7 +90,7 @@ export default function NotesTabs(props: { store: NotesStore }) {
                 aria-label={`关闭 ${tab.name}`}
                 onClick={() => void props.store.close(tab.path)}
               >
-                <X class="size-[18px]" strokeWidth={2} />
+                <X class="size-4" strokeWidth={2} />
               </button>
             </div>
           )

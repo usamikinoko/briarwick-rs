@@ -15,9 +15,9 @@ export function HistoryList(props: {
   }
 
   return (
-    <div class="flex flex-col gap-1.5">
+    <div class="flex flex-col gap-2">
       <Show when={props.items.length === 0}>
-        <p class="px-2 py-2.5 text-[13px] leading-5 text-muted-foreground">还没有上传记录</p>
+        <p class="px-2 py-2 text-[13px] leading-5 text-muted-foreground">还没有上传记录</p>
       </Show>
 
       <For each={props.items}>
