@@ -178,23 +178,23 @@ export function CompressDialog() {
             </div>
           </Show>
 
-          <div class="mt-3 flex flex-col gap-1.5">
+          <div class="mt-3 flex gap-2">
             <button
               type="button"
-              class="flex h-8 w-full items-center gap-2.5 rounded-[4px] bg-primary px-2.5 text-left text-primary-foreground outline-none transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/40"
+              class="flex h-8 min-w-0 flex-1 items-center justify-center gap-2 rounded-[4px] bg-primary px-2.5 text-primary-foreground outline-none transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/40"
               onClick={() => resolveCompress('compress')}
             >
               <FileDown class="size-4 shrink-0" strokeWidth={1.9} />
-              <span class="text-[13px] font-medium leading-5">压缩后导入</span>
+              <span class="truncate text-[13px] font-medium leading-5">压缩导入</span>
             </button>
 
             <button
               type="button"
-              class="flex h-8 w-full items-center gap-2.5 rounded-[4px] border border-line bg-surface px-2.5 text-left text-foreground outline-none transition-colors hover:border-line-strong hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/40"
+              class="flex h-8 min-w-0 flex-1 items-center justify-center gap-2 rounded-[4px] border border-line bg-surface px-2.5 text-foreground outline-none transition-colors hover:border-line-strong hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/40"
               onClick={() => resolveCompress('original')}
             >
               <ImageIcon class="size-4 shrink-0 text-muted-foreground" strokeWidth={1.9} />
-              <span class="text-[13px] font-medium leading-5">不压缩，原样导入</span>
+              <span class="truncate text-[13px] font-medium leading-5">原样导入</span>
             </button>
           </div>
         </Modal>
